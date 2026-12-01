@@ -1,0 +1,57 @@
+{
+  "phase": "p1",
+  "model": "F:/AI/metatuned/qwen3-vl-4b-instruct",
+  "data": "E:/rtp-qwen3-vl4b-migration-20261201/text-fixtures/p1-atomic-clean-marker/train-sft.jsonl",
+  "train_sha256": "cabbbffb0cf723b554ebf4eedd3a374b0943adb2a8e4993a8f0660dd957b5a6e",
+  "examples": 1024,
+  "base_dtype": "bfloat16",
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "epochs": 1,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 8,
+  "learning_rate": 0.0002,
+  "slot_learning_rate": 0.005,
+  "scheduler": "cosine",
+  "warmup_steps": 8,
+  "data_order": "randperm(seed+epoch)",
+  "seed": 261126,
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.0,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "slots": {
+    "clock": {
+      "id": 151669,
+      "spelling": "<|rt_clock_151669|>"
+    },
+    "rand3": {
+      "id": 151670,
+      "spelling": "<|rt_rand3_151670|>"
+    },
+    "rand4": {
+      "id": 151671,
+      "spelling": "<|rt_rand4_151671|>"
+    },
+    "rand5": {
+      "id": 151672,
+      "spelling": "<|rt_rand5_151672|>"
+    }
+  },
+  "max_train_tokens": 204,
+  "manifest_version": "qwen3-4b-p1-atomic-v2-clean-marker"
+}

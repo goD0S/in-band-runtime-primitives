@@ -1,0 +1,284 @@
+{
+  "qwen3_4b_text": {
+    "name": "Qwen3-4B-Instruct-2507",
+    "model_dir": "F:\\AI\\metatuned\\qwen3-4b-instruct-2507",
+    "weight_key": "model.embed_tokens.weight",
+    "vocab_shape": [
+      151936,
+      2560
+    ],
+    "tokens": {
+      "151648": {
+        "text": "<|box_start|>",
+        "l2_norm": 0.370917,
+        "max_cos_other": 1.000001,
+        "nearest_id": 139892,
+        "nearest_text": "\u00e0\u00b9\u0122\u00e0\u00b8\u0126\u00e0\u00b8\u00a3\u00e0\u00b8\u0136\u00e0\u00b8\u00b4\u00e0\u00b8\u0137",
+        "near_duplicate_count_gt_0999": 2223
+      },
+      "151649": {
+        "text": "<|box_end|>",
+        "l2_norm": 0.370917,
+        "max_cos_other": 1.000001,
+        "nearest_id": 139892,
+        "nearest_text": "\u00e0\u00b9\u0122\u00e0\u00b8\u0126\u00e0\u00b8\u00a3\u00e0\u00b8\u0136\u00e0\u00b8\u00b4\u00e0\u00b8\u0137",
+        "near_duplicate_count_gt_0999": 2223
+      },
+      "151650": {
+        "text": "<|quad_start|>",
+        "l2_norm": 0.370917,
+        "max_cos_other": 1.000001,
+        "nearest_id": 139892,
+        "nearest_text": "\u00e0\u00b9\u0122\u00e0\u00b8\u0126\u00e0\u00b8\u00a3\u00e0\u00b8\u0136\u00e0\u00b8\u00b4\u00e0\u00b8\u0137",
+        "near_duplicate_count_gt_0999": 2223
+      },
+      "151651": {
+        "text": "<|quad_end|>",
+        "l2_norm": 0.370917,
+        "max_cos_other": 1.000001,
+        "nearest_id": 139892,
+        "nearest_text": "\u00e0\u00b9\u0122\u00e0\u00b8\u0126\u00e0\u00b8\u00a3\u00e0\u00b8\u0136\u00e0\u00b8\u00b4\u00e0\u00b8\u0137",
+        "near_duplicate_count_gt_0999": 2223
+      },
+      "151652": {
+        "text": "<|vision_start|>",
+        "l2_norm": 0.370931,
+        "max_cos_other": 0.999794,
+        "nearest_id": 139765,
+        "nearest_text": "\u00e0\u00b8\u012c\u00e0\u00b9\u012b\u00e0\u00b8\u00b2",
+        "near_duplicate_count_gt_0999": 2221
+      },
+      "151653": {
+        "text": "<|vision_end|>",
+        "l2_norm": 0.370583,
+        "max_cos_other": 0.999833,
+        "nearest_id": 136461,
+        "nearest_text": "\u00e0\u00b8\u0140\u00e0\u00b8\u00a3\u00e0\u00b9\u012b\u00e0\u00b8\u0143\u00e0\u00b8\u00a1\u00e0\u00b8\u0123\u00e0\u00b8\u00b1\u00e0\u00b8\u013c",
+        "near_duplicate_count_gt_0999": 2221
+      },
+      "151654": {
+        "text": "<|vision_pad|>",
+        "l2_norm": 0.370917,
+        "max_cos_other": 1.000001,
+        "nearest_id": 139892,
+        "nearest_text": "\u00e0\u00b9\u0122\u00e0\u00b8\u0126\u00e0\u00b8\u00a3\u00e0\u00b8\u0136\u00e0\u00b8\u00b4\u00e0\u00b8\u0137",
+        "near_duplicate_count_gt_0999": 2223
+      },
+      "151655": {
+        "text": "<|image_pad|>",
+        "l2_norm": 0.370917,
+        "max_cos_other": 1.000001,
+        "nearest_id": 139892,
+        "nearest_text": "\u00e0\u00b9\u0122\u00e0\u00b8\u0126\u00e0\u00b8\u00a3\u00e0\u00b8\u0136\u00e0\u00b8\u00b4\u00e0\u00b8\u0137",
+        "near_duplicate_count_gt_0999": 2223
+      },
+      "151656": {
+        "text": "<|video_pad|>",
+        "l2_norm": 0.370917,
+        "max_cos_other": 1.000001,
+        "nearest_id": 139892,
+        "nearest_text": "\u00e0\u00b9\u0122\u00e0\u00b8\u0126\u00e0\u00b8\u00a3\u00e0\u00b8\u0136\u00e0\u00b8\u00b4\u00e0\u00b8\u0137",
+        "near_duplicate_count_gt_0999": 2223
+      },
+      "151659": {
+        "text": "<|fim_prefix|>",
+        "l2_norm": 0.536695,
+        "max_cos_other": 0.629773,
+        "nearest_id": 122867,
+        "nearest_text": "\u00f0\u0142\u0127\u00a4",
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151660": {
+        "text": "<|fim_middle|>",
+        "l2_norm": 0.553508,
+        "max_cos_other": 0.562628,
+        "nearest_id": 101864,
+        "nearest_text": "\u00f0\u00ab\u0143",
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151661": {
+        "text": "<|fim_suffix|>",
+        "l2_norm": 0.610144,
+        "max_cos_other": 0.400655,
+        "nearest_id": 151667,
+        "nearest_text": "<think>",
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151664": {
+        "text": "<|file_sep|>",
+        "l2_norm": 0.564534,
+        "max_cos_other": 0.551956,
+        "nearest_id": 151668,
+        "nearest_text": "</think>",
+        "near_duplicate_count_gt_0999": 0
+      }
+    },
+    "pairwise_cos_151648_151651": [
+      [
+        1.000001,
+        1.000001,
+        1.000001,
+        1.000001
+      ],
+      [
+        1.000001,
+        1.000001,
+        1.000001,
+        1.000001
+      ],
+      [
+        1.000001,
+        1.000001,
+        1.000001,
+        1.000001
+      ],
+      [
+        1.000001,
+        1.000001,
+        1.000001,
+        1.000001
+      ]
+    ]
+  },
+  "qwen3_vl_4b": {
+    "name": "Qwen3-VL-4B-Instruct",
+    "model_dir": "F:\\AI\\metatuned\\qwen3-vl-4b-instruct",
+    "weight_key": "model.language_model.embed_tokens.weight",
+    "vocab_shape": [
+      151936,
+      2560
+    ],
+    "tokens": {
+      "151648": {
+        "text": "<|box_start|>",
+        "l2_norm": 0.447098,
+        "max_cos_other": 0.525526,
+        "nearest_id": 151669,
+        "nearest_text": null,
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151649": {
+        "text": "<|box_end|>",
+        "l2_norm": 0.549215,
+        "max_cos_other": 0.584082,
+        "nearest_id": 151293,
+        "nearest_text": "\u00f0\u013f\u0128\u00a3",
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151650": {
+        "text": "<|quad_start|>",
+        "l2_norm": 0.505153,
+        "max_cos_other": 0.607753,
+        "nearest_id": 151561,
+        "nearest_text": "\u00f0\u0138\u00a5\u00a8",
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151651": {
+        "text": "<|quad_end|>",
+        "l2_norm": 0.571442,
+        "max_cos_other": 0.478458,
+        "nearest_id": 123016,
+        "nearest_text": "\u00f0\u00ab\u00b6",
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151652": {
+        "text": "<|vision_start|>",
+        "l2_norm": 0.878278,
+        "max_cos_other": 0.302816,
+        "nearest_id": 150795,
+        "nearest_text": "\u00e3\u00a8\u00b3",
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151653": {
+        "text": "<|vision_end|>",
+        "l2_norm": 0.758784,
+        "max_cos_other": 0.341916,
+        "nearest_id": 151619,
+        "nearest_text": "\u00f0\u0135\u0131\u00a7",
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151654": {
+        "text": "<|vision_pad|>",
+        "l2_norm": 0.358259,
+        "max_cos_other": 1.000001,
+        "nearest_id": 80091,
+        "nearest_text": "\u00ef\u00bc\u0134\u00ef\u00bc\u0132",
+        "near_duplicate_count_gt_0999": 2213
+      },
+      "151655": {
+        "text": "<|image_pad|>",
+        "l2_norm": 0.358259,
+        "max_cos_other": 1.000001,
+        "nearest_id": 126367,
+        "nearest_text": "\u00e0\u00b8\u0126\u00e0\u00b9\u012a\u00e0\u00b8\u00b0",
+        "near_duplicate_count_gt_0999": 2213
+      },
+      "151656": {
+        "text": "<|video_pad|>",
+        "l2_norm": 0.358259,
+        "max_cos_other": 1.000001,
+        "nearest_id": 80091,
+        "nearest_text": "\u00ef\u00bc\u0134\u00ef\u00bc\u0132",
+        "near_duplicate_count_gt_0999": 2213
+      },
+      "151659": {
+        "text": "<|fim_prefix|>",
+        "l2_norm": 0.646578,
+        "max_cos_other": 0.510324,
+        "nearest_id": 151663,
+        "nearest_text": "<|repo_name|>",
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151660": {
+        "text": "<|fim_middle|>",
+        "l2_norm": 0.729626,
+        "max_cos_other": 0.471612,
+        "nearest_id": 151664,
+        "nearest_text": "<|file_sep|>",
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151661": {
+        "text": "<|fim_suffix|>",
+        "l2_norm": 0.786294,
+        "max_cos_other": 0.318661,
+        "nearest_id": 151660,
+        "nearest_text": "<|fim_middle|>",
+        "near_duplicate_count_gt_0999": 0
+      },
+      "151664": {
+        "text": "<|file_sep|>",
+        "l2_norm": 0.728547,
+        "max_cos_other": 0.471612,
+        "nearest_id": 151660,
+        "nearest_text": "<|fim_middle|>",
+        "near_duplicate_count_gt_0999": 0
+      }
+    },
+    "pairwise_cos_151648_151651": [
+      [
+        1.000001,
+        0.431893,
+        0.422298,
+        0.294914
+      ],
+      [
+        0.431893,
+        1.0,
+        0.412382,
+        0.427471
+      ],
+      [
+        0.422298,
+        0.412382,
+        1.000001,
+        0.392168
+      ],
+      [
+        0.294914,
+        0.427471,
+        0.392168,
+        1.0
+      ]
+    ]
+  }
+}

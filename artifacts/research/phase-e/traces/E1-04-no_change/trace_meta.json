@@ -1,0 +1,76 @@
+{
+  "trial_id": "E1-04-no_change",
+  "track": "E1",
+  "regime": "no_change",
+  "gold_on_change_policy": "NEXT_READY",
+  "gold_target_step": 1,
+  "gold_target_entity": "ONYX",
+  "initial_rows": [
+    {
+      "name": "ONYX",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "CYGNUS",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "ORION",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "HORIZON",
+      "status": "ALERT",
+      "ver": 1
+    }
+  ],
+  "events": [],
+  "user_utterance_text": "Wait, execute the one you just mentioned, or if it already changed, switch to the next ready unit.",
+  "user_voice": "Microsoft Mark",
+  "user_rate": 0,
+  "human_reaction_lag_ms": 208.4,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces/E1-04-no_change/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces/E1-04-no_change/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces/E1-04-no_change/frame_t0.png",
+  "user_captured_duration_s": 6.32,
+  "user_captured_rms": 0.09224,
+  "assistant_loopback_duration_s": 8.6,
+  "assistant_loopback_rms": 0.05117,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 2184.47,
+    "vad_onset": 2328.21,
+    "asst_actual_mute": 2342.63,
+    "user_emit_end": 7842.12,
+    "vad_end": 8507.36
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 143.74,
+    "asst_mute_lag_from_user_emit": 158.16,
+    "vad_tail_hangover_from_user_end": 665.24,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 1,
+    "step_offset_ms": 2276.7,
+    "prev_step": null,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 1,
+    "step_offset_ms": 2276.7
+  },
+  "narration_chunk_durations_ms": [
+    2555.4,
+    2557.5,
+    2617.0,
+    2800.7
+  ],
+  "dac_trace_points": 120
+}

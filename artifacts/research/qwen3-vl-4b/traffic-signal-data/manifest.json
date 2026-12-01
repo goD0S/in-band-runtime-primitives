@@ -1,0 +1,15 @@
+{
+  "task": "dynamic_traffic_signal_countdown_v2x_latency",
+  "total_cases": 120,
+  "by_kind": {
+    "dynamic_signal": 90,
+    "direct_visual_stop": 30
+  },
+  "by_gold_mode": {
+    "CROSS_VERIFY": 30,
+    "FAST_PASS": 30,
+    "SAFE_STOP": 60
+  },
+  "unique_images": 60,
+  "sha256": "560ffc174e57a4d23004c04c44add116b10551d0a734289aa067cbffdf6354c5"
+}

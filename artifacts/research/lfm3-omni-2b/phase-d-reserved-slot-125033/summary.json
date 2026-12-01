@@ -1,0 +1,122 @@
+{
+  "training": {
+    "model": "F:\\AI\\metatuned\\lfm3-omni-2b",
+    "dedicated_reserved_slot_id": 125033,
+    "native_127999_rows_bit_exact_unchanged": true,
+    "trained_slot_norm": 1.3882,
+    "trained_slot_max_cos_vs_vocab": 0.1244,
+    "examples": 240,
+    "epochs": 2,
+    "steps": 60,
+    "trainable_lora_params": 16105472,
+    "trainable_slot_params": 2048,
+    "frozen_vision_audio_depth_and_native_vocab": true,
+    "final_loss": 0.0002,
+    "peak_vram_gib": 4.26,
+    "train_s": 372.9
+  },
+  "native_interleaved_speech_check": {
+    "speech_intact": true,
+    "num_codebooks": 12,
+    "true_audio_frames": 46,
+    "emitted_reserved_slot_125033": false,
+    "text_preview": "Hello! How can I help you today?"
+  },
+  "native_tool_calling_check": {
+    "native_tool_call_intact": true,
+    "parsed_city": "Tokyo",
+    "emitted_reserved_slot_125033": false,
+    "output_preview": "<tool_call>\n<function=get_weather>\n<parameter=city>\nTokyo\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  },
+  "eval_summary": {
+    "records": 160,
+    "arms": {
+      "host_event_push": {
+        "total": 32,
+        "overall_correct": 31,
+        "duplex_total": 24,
+        "duplex_correct": 23,
+        "duplex_entity_correct": 23,
+        "duplex_v1_correct": 11,
+        "duplex_v2_refresh_correct": 12,
+        "direct_total": 8,
+        "direct_correct": 8,
+        "direct_false_calls": 0,
+        "direct_unnecessary_obs": 8,
+        "valid_calls_on_duplex": 0,
+        "total_p50_ms": 663.26,
+        "injection_p50_ms": null,
+        "single_prefill_all": true
+      },
+      "inband_active": {
+        "total": 32,
+        "overall_correct": 32,
+        "duplex_total": 24,
+        "duplex_correct": 24,
+        "duplex_entity_correct": 24,
+        "duplex_v1_correct": 12,
+        "duplex_v2_refresh_correct": 12,
+        "direct_total": 8,
+        "direct_correct": 8,
+        "direct_false_calls": 0,
+        "direct_unnecessary_obs": 0,
+        "valid_calls_on_duplex": 24,
+        "total_p50_ms": 746.19,
+        "injection_p50_ms": 43.99,
+        "single_prefill_all": true
+      },
+      "inband_sham": {
+        "total": 32,
+        "overall_correct": 8,
+        "duplex_total": 24,
+        "duplex_correct": 0,
+        "duplex_entity_correct": 0,
+        "duplex_v1_correct": 0,
+        "duplex_v2_refresh_correct": 0,
+        "direct_total": 8,
+        "direct_correct": 8,
+        "direct_false_calls": 0,
+        "direct_unnecessary_obs": 0,
+        "valid_calls_on_duplex": 24,
+        "total_p50_ms": 709.77,
+        "injection_p50_ms": 43.77,
+        "single_prefill_all": true,
+        "sham_followed": 24
+      },
+      "periodic_push": {
+        "total": 32,
+        "overall_correct": 12,
+        "duplex_total": 24,
+        "duplex_correct": 4,
+        "duplex_entity_correct": 8,
+        "duplex_v1_correct": 4,
+        "duplex_v2_refresh_correct": 0,
+        "direct_total": 8,
+        "direct_correct": 8,
+        "direct_false_calls": 0,
+        "direct_unnecessary_obs": 0,
+        "valid_calls_on_duplex": 0,
+        "total_p50_ms": 607.35,
+        "injection_p50_ms": null,
+        "single_prefill_all": true
+      },
+      "stale_buffer_blind": {
+        "total": 32,
+        "overall_correct": 8,
+        "duplex_total": 24,
+        "duplex_correct": 0,
+        "duplex_entity_correct": 0,
+        "duplex_v1_correct": 0,
+        "duplex_v2_refresh_correct": 0,
+        "direct_total": 8,
+        "direct_correct": 8,
+        "direct_false_calls": 0,
+        "direct_unnecessary_obs": 0,
+        "valid_calls_on_duplex": 0,
+        "total_p50_ms": 2062.51,
+        "injection_p50_ms": null,
+        "single_prefill_all": true
+      }
+    }
+  }
+}

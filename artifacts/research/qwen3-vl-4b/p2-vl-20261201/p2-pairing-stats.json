@@ -1,0 +1,103 @@
+{
+  "source": {
+    "p2": {
+      "runs": "E:/rtp-qwen3-vl4b-migration-20261201/p2-eval/paired/runs.jsonl",
+      "records": 260,
+      "arms": [
+        "active",
+        "auto",
+        "sham",
+        "static"
+      ],
+      "kinds": [
+        "cot_clock",
+        "direct_evidence"
+      ],
+      "arms_by_kind": {
+        "cot_clock": [
+          "active",
+          "auto",
+          "sham",
+          "static"
+        ],
+        "direct_evidence": [
+          "active"
+        ]
+      }
+    }
+  },
+  "comparisons": {
+    "p2:active-vs-static": {
+      "cot_clock": {
+        "both_correct": 27,
+        "only_a": 30,
+        "only_b": 0,
+        "both_wrong": 3,
+        "pairs": 60,
+        "missing": 0,
+        "mcnemar_p_two_sided": 1.862645e-09,
+        "accuracy_a": 0.95,
+        "accuracy_b": 0.45
+      },
+      "direct_evidence": {
+        "both_correct": 0,
+        "only_a": 0,
+        "only_b": 0,
+        "both_wrong": 0,
+        "pairs": 0,
+        "missing": 20,
+        "mcnemar_p_two_sided": 1.0,
+        "accuracy_a": null,
+        "accuracy_b": null
+      }
+    },
+    "p2:active-vs-sham": {
+      "cot_clock": {
+        "both_correct": 0,
+        "only_a": 57,
+        "only_b": 0,
+        "both_wrong": 3,
+        "pairs": 60,
+        "missing": 0,
+        "mcnemar_p_two_sided": 1.387779e-17,
+        "accuracy_a": 0.95,
+        "accuracy_b": 0.0
+      },
+      "direct_evidence": {
+        "both_correct": 0,
+        "only_a": 0,
+        "only_b": 0,
+        "both_wrong": 0,
+        "pairs": 0,
+        "missing": 20,
+        "mcnemar_p_two_sided": 1.0,
+        "accuracy_a": null,
+        "accuracy_b": null
+      }
+    },
+    "p2:active-vs-auto": {
+      "cot_clock": {
+        "both_correct": 57,
+        "only_a": 0,
+        "only_b": 0,
+        "both_wrong": 3,
+        "pairs": 60,
+        "missing": 0,
+        "mcnemar_p_two_sided": 1.0,
+        "accuracy_a": 0.95,
+        "accuracy_b": 0.95
+      },
+      "direct_evidence": {
+        "both_correct": 0,
+        "only_a": 0,
+        "only_b": 0,
+        "both_wrong": 0,
+        "pairs": 0,
+        "missing": 20,
+        "mcnemar_p_two_sided": 1.0,
+        "accuracy_a": null,
+        "accuracy_b": null
+      }
+    }
+  }
+}

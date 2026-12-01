@@ -1,0 +1,139 @@
+{
+  "mode": "fair_equal_budget_dedicated_adapters",
+  "per_track_counterbalanced": true,
+  "block_arm_orders": [
+    [
+      "a4_tool_call_kv",
+      "a5_inband_rpi",
+      "a1_prefill_frozen"
+    ],
+    [
+      "a1_prefill_frozen",
+      "a5_inband_rpi",
+      "a4_tool_call_kv"
+    ]
+  ],
+  "manifest": "artifacts/research/phase-e/traces_v6_blind_manifest.json",
+  "fair_arms_dir": "artifacts/research/phase-e/fair-arms-v6",
+  "deadline_ms": 3500.0,
+  "total_records": 72,
+  "by_track_and_arm": {
+    "E2": {
+      "a1_prefill_frozen": {
+        "n": 24,
+        "correct_within_deadline": 9,
+        "correct_any_time": 9,
+        "deadline_curve_correct": {
+          "D700ms": 9,
+          "D900ms": 9,
+          "D1200ms": 9,
+          "D1500ms": 9,
+          "D3500ms": 9
+        },
+        "deadline_misses": 0,
+        "invalid_parse": 0,
+        "triggered_or_called": 0,
+        "post_read_world_changed": 0,
+        "commit_ms_p50": 653.19,
+        "commit_ms_p95": 737.41,
+        "trigger_ms_p50": null,
+        "inject_or_tool_ms_p50": 0.0,
+        "last_read_to_commit_p50": 653.19
+      },
+      "a4_tool_call_kv": {
+        "n": 24,
+        "correct_within_deadline": 24,
+        "correct_any_time": 24,
+        "deadline_curve_correct": {
+          "D700ms": 0,
+          "D900ms": 0,
+          "D1200ms": 3,
+          "D1500ms": 19,
+          "D3500ms": 24
+        },
+        "deadline_misses": 0,
+        "invalid_parse": 0,
+        "triggered_or_called": 24,
+        "post_read_world_changed": 0,
+        "commit_ms_p50": 1429.03,
+        "commit_ms_p95": 1621.01,
+        "trigger_ms_p50": 1025.99,
+        "inject_or_tool_ms_p50": 68.56,
+        "last_read_to_commit_p50": 421.86
+      },
+      "a5_inband_rpi": {
+        "n": 24,
+        "correct_within_deadline": 21,
+        "correct_any_time": 21,
+        "deadline_curve_correct": {
+          "D700ms": 1,
+          "D900ms": 21,
+          "D1200ms": 21,
+          "D1500ms": 21,
+          "D3500ms": 21
+        },
+        "deadline_misses": 0,
+        "invalid_parse": 0,
+        "triggered_or_called": 21,
+        "post_read_world_changed": 0,
+        "commit_ms_p50": 718.02,
+        "commit_ms_p95": 815.6,
+        "trigger_ms_p50": 315.22,
+        "inject_or_tool_ms_p50": 67.96,
+        "last_read_to_commit_p50": 423.66
+      }
+    }
+  },
+  "paired_comparisons": {
+    "E2:a5_inband_rpi_vs_a4_tool_call_kv": {
+      "n_pairs": 24,
+      "paired_commit_diff_a_minus_b_p50_ms": -709.42,
+      "paired_speedup_b_over_a_p50": 1.974,
+      "by_deadline": {
+        "D900ms": {
+          "a_wins": 21,
+          "b_wins": 0,
+          "ties": 3,
+          "mcnemar_p": 1e-06
+        },
+        "D1200ms": {
+          "a_wins": 19,
+          "b_wins": 1,
+          "ties": 4,
+          "mcnemar_p": 4e-05
+        },
+        "D3500ms": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "ties": 21,
+          "mcnemar_p": 0.25
+        }
+      }
+    },
+    "E2:a5_inband_rpi_vs_a1_prefill_frozen": {
+      "n_pairs": 24,
+      "paired_commit_diff_a_minus_b_p50_ms": 65.48,
+      "paired_speedup_b_over_a_p50": 0.909,
+      "by_deadline": {
+        "D900ms": {
+          "a_wins": 12,
+          "b_wins": 0,
+          "ties": 12,
+          "mcnemar_p": 0.000488
+        },
+        "D1200ms": {
+          "a_wins": 12,
+          "b_wins": 0,
+          "ties": 12,
+          "mcnemar_p": 0.000488
+        },
+        "D3500ms": {
+          "a_wins": 12,
+          "b_wins": 0,
+          "ties": 12,
+          "mcnemar_p": 0.000488
+        }
+      }
+    }
+  }
+}

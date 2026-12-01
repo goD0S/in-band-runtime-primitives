@@ -1,0 +1,12 @@
+{
+  "arm": "a3plus",
+  "steps": 48,
+  "grad_accum": 4,
+  "examples_seen": 192,
+  "lora_params": 14454784,
+  "slot_info": null,
+  "final_loss": 0.0002,
+  "wall_seconds": 143.3,
+  "peak_vram_gib": 4.464,
+  "zero_overlap_verified": true
+}

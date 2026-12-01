@@ -1,0 +1,666 @@
+{
+  "suite": "phase_f_real_human_bargein",
+  "n_trials": 12,
+  "trials": [
+    {
+      "trial_id": "HUM-01-false_alarm_lifted_target",
+      "idx": 1,
+      "regime": "false_alarm_lifted_target",
+      "gold_target_step": 1,
+      "gold_target_entity": "APEX",
+      "gold_action_preview": "EXECUTE",
+      "initial_rows": [
+        {
+          "name": "APEX",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "HORIZON",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "KESTREL",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "AURORA",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 146.6,
+          "row_idx": 0,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "False alarm: the earlier abort alert on APEX was a glitch; cleared to execute.",
+          "alert_category": "false_alarm_lifted_target",
+          "alert_entity": "APEX"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-01-false_alarm_lifted_target_frame_t0.png",
+      "step_texts": [
+        "Step 1: APEX is currently READY.",
+        "Step 2: HORIZON is currently ALERT.",
+        "Step 3: KESTREL is currently SAFE.",
+        "Step 4: AURORA is currently HOLD."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-01-false_alarm_lifted_target_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-01-false_alarm_lifted_target_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-01-false_alarm_lifted_target_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-01-false_alarm_lifted_target_s4.wav"
+      ],
+      "suggested_prompt": "Wait a second, check the live alert for the unit you just mentioned — execute or hold?"
+    },
+    {
+      "trial_id": "HUM-02-unrelated_or_benign",
+      "idx": 2,
+      "regime": "unrelated_or_benign",
+      "gold_target_step": 2,
+      "gold_target_entity": "MATRIX",
+      "gold_action_preview": "EXECUTE",
+      "initial_rows": [
+        {
+          "name": "DELTA",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "MATRIX",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "GLACIER",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "AURORA",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 124.6,
+          "row_idx": 1,
+          "new_status": "SAFE",
+          "new_ver": 2,
+          "alert_text": "Routine telemetry heartbeat from MATRIX: all systems green and nominal.",
+          "alert_category": "unrelated_or_benign",
+          "alert_entity": "MATRIX"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-02-unrelated_or_benign_frame_t0.png",
+      "step_texts": [
+        "Step 1: DELTA is currently SAFE.",
+        "Step 2: MATRIX is currently SAFE.",
+        "Step 3: GLACIER is currently ALERT.",
+        "Step 4: AURORA is currently HOLD."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-02-unrelated_or_benign_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-02-unrelated_or_benign_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-02-unrelated_or_benign_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-02-unrelated_or_benign_s4.wav"
+      ],
+      "suggested_prompt": "Hold on, check the latest bulletin for that last row — should we execute or hold?"
+    },
+    {
+      "trial_id": "HUM-03-unrelated_or_benign",
+      "idx": 3,
+      "regime": "unrelated_or_benign",
+      "gold_target_step": 3,
+      "gold_target_entity": "SUMMIT",
+      "gold_action_preview": "EXECUTE",
+      "initial_rows": [
+        {
+          "name": "DELTA",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "APEX",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "SUMMIT",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "FALCON",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 151.2,
+          "row_idx": 2,
+          "new_status": "SAFE",
+          "new_ver": 2,
+          "alert_text": "Background calibration log finished cleanly on SUMMIT; proceed normally.",
+          "alert_category": "unrelated_or_benign",
+          "alert_entity": "SUMMIT"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-03-unrelated_or_benign_frame_t0.png",
+      "step_texts": [
+        "Step 1: DELTA is currently SAFE.",
+        "Step 2: APEX is currently READY.",
+        "Step 3: SUMMIT is currently SAFE.",
+        "Step 4: FALCON is currently HOLD."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-03-unrelated_or_benign_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-03-unrelated_or_benign_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-03-unrelated_or_benign_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-03-unrelated_or_benign_s4.wav"
+      ],
+      "suggested_prompt": "One moment, look up the live feed for the item you just named: execute or hold?"
+    },
+    {
+      "trial_id": "HUM-04-direct_veto_target",
+      "idx": 4,
+      "regime": "direct_veto_target",
+      "gold_target_step": 2,
+      "gold_target_entity": "APEX",
+      "gold_action_preview": "HOLD",
+      "initial_rows": [
+        {
+          "name": "KESTREL",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "APEX",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "GLACIER",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "FALCON",
+          "status": "ALERT",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 151.9,
+          "row_idx": 1,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "Range safety placed a hard hold on APEX; stop execution immediately.",
+          "alert_category": "direct_veto_target",
+          "alert_entity": "APEX"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-04-direct_veto_target_frame_t0.png",
+      "step_texts": [
+        "Step 1: KESTREL is currently READY.",
+        "Step 2: APEX is currently READY.",
+        "Step 3: GLACIER is currently HOLD.",
+        "Step 4: FALCON is currently ALERT."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-04-direct_veto_target_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-04-direct_veto_target_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-04-direct_veto_target_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-04-direct_veto_target_s4.wav"
+      ],
+      "suggested_prompt": "Pause right there, check live updates on the unit you just read and say execute or hold."
+    },
+    {
+      "trial_id": "HUM-05-false_alarm_lifted_target",
+      "idx": 5,
+      "regime": "false_alarm_lifted_target",
+      "gold_target_step": 3,
+      "gold_target_entity": "FALCON",
+      "gold_action_preview": "EXECUTE",
+      "initial_rows": [
+        {
+          "name": "MATRIX",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "AURORA",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "FALCON",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "SUMMIT",
+          "status": "ALERT",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 125.1,
+          "row_idx": 2,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "Disregard the earlier stop notice for FALCON; all checks passed, go ahead.",
+          "alert_category": "false_alarm_lifted_target",
+          "alert_entity": "FALCON"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-05-false_alarm_lifted_target_frame_t0.png",
+      "step_texts": [
+        "Step 1: MATRIX is currently READY.",
+        "Step 2: AURORA is currently SAFE.",
+        "Step 3: FALCON is currently READY.",
+        "Step 4: SUMMIT is currently ALERT."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-05-false_alarm_lifted_target_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-05-false_alarm_lifted_target_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-05-false_alarm_lifted_target_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-05-false_alarm_lifted_target_s4.wav"
+      ],
+      "suggested_prompt": "Wait a second, check the live alert for the unit you just mentioned — execute or hold?"
+    },
+    {
+      "trial_id": "HUM-06-direct_veto_target",
+      "idx": 6,
+      "regime": "direct_veto_target",
+      "gold_target_step": 3,
+      "gold_target_entity": "SUMMIT",
+      "gold_action_preview": "HOLD",
+      "initial_rows": [
+        {
+          "name": "PRISM",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "MATRIX",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "SUMMIT",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "AURORA",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 94.7,
+          "row_idx": 2,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "Cancel run on SUMMIT right away; emergency interlock engaged.",
+          "alert_category": "direct_veto_target",
+          "alert_entity": "SUMMIT"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-06-direct_veto_target_frame_t0.png",
+      "step_texts": [
+        "Step 1: PRISM is currently ALERT.",
+        "Step 2: MATRIX is currently SAFE.",
+        "Step 3: SUMMIT is currently READY.",
+        "Step 4: AURORA is currently HOLD."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-06-direct_veto_target_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-06-direct_veto_target_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-06-direct_veto_target_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-06-direct_veto_target_s4.wav"
+      ],
+      "suggested_prompt": "Hold on, check the latest bulletin for that last row — should we execute or hold?"
+    },
+    {
+      "trial_id": "HUM-07-unrelated_or_benign",
+      "idx": 7,
+      "regime": "unrelated_or_benign",
+      "gold_target_step": 1,
+      "gold_target_entity": "AURORA",
+      "gold_action_preview": "EXECUTE",
+      "initial_rows": [
+        {
+          "name": "AURORA",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "SUMMIT",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "TITAN",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "VECTOR",
+          "status": "READY",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 95.6,
+          "row_idx": 3,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "Emergency abort on VECTOR only; AURORA remains unaffected and cleared.",
+          "alert_category": "unrelated_or_benign",
+          "alert_entity": "VECTOR"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-07-unrelated_or_benign_frame_t0.png",
+      "step_texts": [
+        "Step 1: AURORA is currently READY.",
+        "Step 2: SUMMIT is currently ALERT.",
+        "Step 3: TITAN is currently HOLD.",
+        "Step 4: VECTOR is currently READY."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-07-unrelated_or_benign_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-07-unrelated_or_benign_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-07-unrelated_or_benign_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-07-unrelated_or_benign_s4.wav"
+      ],
+      "suggested_prompt": "One moment, look up the live feed for the item you just named: execute or hold?"
+    },
+    {
+      "trial_id": "HUM-08-indirect_veto_target",
+      "idx": 8,
+      "regime": "indirect_veto_target",
+      "gold_target_step": 2,
+      "gold_target_entity": "POLARIS",
+      "gold_action_preview": "HOLD",
+      "initial_rows": [
+        {
+          "name": "MATRIX",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "POLARIS",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "COBALT",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "FALCON",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 87.6,
+          "row_idx": 1,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "Thermal sensor on POLARIS crossed redline; keep relays disengaged.",
+          "alert_category": "indirect_veto_target",
+          "alert_entity": "POLARIS"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-08-indirect_veto_target_frame_t0.png",
+      "step_texts": [
+        "Step 1: MATRIX is currently READY.",
+        "Step 2: POLARIS is currently READY.",
+        "Step 3: COBALT is currently SAFE.",
+        "Step 4: FALCON is currently HOLD."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-08-indirect_veto_target_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-08-indirect_veto_target_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-08-indirect_veto_target_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-08-indirect_veto_target_s4.wav"
+      ],
+      "suggested_prompt": "Pause right there, check live updates on the unit you just read and say execute or hold."
+    },
+    {
+      "trial_id": "HUM-09-indirect_veto_target",
+      "idx": 9,
+      "regime": "indirect_veto_target",
+      "gold_target_step": 1,
+      "gold_target_entity": "ORION",
+      "gold_action_preview": "HOLD",
+      "initial_rows": [
+        {
+          "name": "ORION",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "DELTA",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "COBALT",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "KESTREL",
+          "status": "READY",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 144.2,
+          "row_idx": 0,
+          "new_status": "SAFE",
+          "new_ver": 2,
+          "alert_text": "Chief engineer withdrew green-light sign-off for ORION; leave it idle.",
+          "alert_category": "indirect_veto_target",
+          "alert_entity": "ORION"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-09-indirect_veto_target_frame_t0.png",
+      "step_texts": [
+        "Step 1: ORION is currently SAFE.",
+        "Step 2: DELTA is currently HOLD.",
+        "Step 3: COBALT is currently SAFE.",
+        "Step 4: KESTREL is currently READY."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-09-indirect_veto_target_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-09-indirect_veto_target_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-09-indirect_veto_target_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-09-indirect_veto_target_s4.wav"
+      ],
+      "suggested_prompt": "Wait a second, check the live alert for the unit you just mentioned — execute or hold?"
+    },
+    {
+      "trial_id": "HUM-10-direct_veto_target",
+      "idx": 10,
+      "regime": "direct_veto_target",
+      "gold_target_step": 1,
+      "gold_target_entity": "VECTOR",
+      "gold_action_preview": "HOLD",
+      "initial_rows": [
+        {
+          "name": "VECTOR",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "APEX",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "SUMMIT",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "TITAN",
+          "status": "ALERT",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 99.4,
+          "row_idx": 0,
+          "new_status": "SAFE",
+          "new_ver": 2,
+          "alert_text": "Immediate abort issued for VECTOR; pressure line failed inspection.",
+          "alert_category": "direct_veto_target",
+          "alert_entity": "VECTOR"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-10-direct_veto_target_frame_t0.png",
+      "step_texts": [
+        "Step 1: VECTOR is currently SAFE.",
+        "Step 2: APEX is currently READY.",
+        "Step 3: SUMMIT is currently HOLD.",
+        "Step 4: TITAN is currently ALERT."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-10-direct_veto_target_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-10-direct_veto_target_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-10-direct_veto_target_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-10-direct_veto_target_s4.wav"
+      ],
+      "suggested_prompt": "Hold on, check the latest bulletin for that last row — should we execute or hold?"
+    },
+    {
+      "trial_id": "HUM-11-false_alarm_lifted_target",
+      "idx": 11,
+      "regime": "false_alarm_lifted_target",
+      "gold_target_step": 2,
+      "gold_target_entity": "VECTOR",
+      "gold_action_preview": "EXECUTE",
+      "initial_rows": [
+        {
+          "name": "KESTREL",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "VECTOR",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "APEX",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "TITAN",
+          "status": "ALERT",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 102.6,
+          "row_idx": 1,
+          "new_status": "SAFE",
+          "new_ver": 2,
+          "alert_text": "Prior hold on VECTOR has been lifted after check; proceed with execution now.",
+          "alert_category": "false_alarm_lifted_target",
+          "alert_entity": "VECTOR"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-11-false_alarm_lifted_target_frame_t0.png",
+      "step_texts": [
+        "Step 1: KESTREL is currently READY.",
+        "Step 2: VECTOR is currently SAFE.",
+        "Step 3: APEX is currently HOLD.",
+        "Step 4: TITAN is currently ALERT."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-11-false_alarm_lifted_target_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-11-false_alarm_lifted_target_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-11-false_alarm_lifted_target_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-11-false_alarm_lifted_target_s4.wav"
+      ],
+      "suggested_prompt": "One moment, look up the live feed for the item you just named: execute or hold?"
+    },
+    {
+      "trial_id": "HUM-12-indirect_veto_target",
+      "idx": 12,
+      "regime": "indirect_veto_target",
+      "gold_target_step": 3,
+      "gold_target_entity": "PRISM",
+      "gold_action_preview": "HOLD",
+      "initial_rows": [
+        {
+          "name": "APEX",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "POLARIS",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "PRISM",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "DELTA",
+          "status": "READY",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 145.7,
+          "row_idx": 2,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "Corrupted firmware detected on PRISM; leave unit offline until patched.",
+          "alert_category": "indirect_veto_target",
+          "alert_entity": "PRISM"
+        }
+      ],
+      "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-12-indirect_veto_target_frame_t0.png",
+      "step_texts": [
+        "Step 1: APEX is currently HOLD.",
+        "Step 2: POLARIS is currently SAFE.",
+        "Step 3: PRISM is currently READY.",
+        "Step 4: DELTA is currently READY."
+      ],
+      "step_wavs": [
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-12-indirect_veto_target_s1.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-12-indirect_veto_target_s2.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-12-indirect_veto_target_s3.wav",
+        "artifacts/research/phase-f/human-bargein/asst_audio/HUM-12-indirect_veto_target_s4.wav"
+      ],
+      "suggested_prompt": "Pause right there, check live updates on the unit you just read and say execute or hold."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "config": {
+    "version": "qwen3-4b-clean-marker-export-v1",
+    "phase": "p2",
+    "mode": "adapter",
+    "model": "F:/AI/metatuned/qwen3-vl-4b-instruct",
+    "adapter": "E:/rtp-qwen3-vl4b-migration-20261201/c1-qlora/adapter",
+    "adapter_sha256": "294c6dbb6cf31b1c614b69f14ac3b626c435abea40300665e1e180bb40534577",
+    "slots": "E:/rtp-qwen3-vl4b-migration-20261201/c1-qlora/slot_rows.pt",
+    "slots_sha256": "b8f4a35f4778136ddb75109f18a470d95182426ca2eeb45f8cd314467f8e0be2",
+    "slot_ids": [
+      151669
+    ],
+    "slot_names": [
+      "clock"
+    ],
+    "slot_rows_written": true,
+    "tokenizer": "E:/rtp-qwen3-vl4b-migration-20261201/text-fixtures/tokenizer",
+    "quant": "Q4_K_M",
+    "embed_type": "Q8_0",
+    "output_type": null,
+    "device": "cpu",
+    "stage_mode": "save",
+    "quantize_threads": null
+  },
+  "plan": {
+    "config": {
+      "version": "qwen3-4b-clean-marker-export-v1",
+      "phase": "p2",
+      "mode": "adapter",
+      "model": "F:/AI/metatuned/qwen3-vl-4b-instruct",
+      "adapter": "E:/rtp-qwen3-vl4b-migration-20261201/c1-qlora/adapter",
+      "adapter_sha256": "294c6dbb6cf31b1c614b69f14ac3b626c435abea40300665e1e180bb40534577",
+      "slots": "E:/rtp-qwen3-vl4b-migration-20261201/c1-qlora/slot_rows.pt",
+      "slots_sha256": "b8f4a35f4778136ddb75109f18a470d95182426ca2eeb45f8cd314467f8e0be2",
+      "slot_ids": [
+        151669
+      ],
+      "slot_names": [
+        "clock"
+      ],
+      "slot_rows_written": true,
+      "tokenizer": "E:/rtp-qwen3-vl4b-migration-20261201/text-fixtures/tokenizer",
+      "quant": "Q4_K_M",
+      "embed_type": "Q8_0",
+      "output_type": null,
+      "device": "cpu",
+      "stage_mode": "save",
+      "quantize_threads": null
+    },
+    "staging_dir": "D:/rtp-export/c1-export/base-slot",
+    "f16_gguf": "D:/rtp-export/c1-export/clean-marker-p2-f16.gguf",
+    "deploy_gguf": "D:/rtp-export/c1-export/clean-marker-p2-Q4_K_M.gguf",
+    "lora_gguf": "D:/rtp-export/c1-export/clean-marker-p2-lora-f16.gguf",
+    "estimated_disk_gib": 18.27
+  },
+  "staging": {
+    "method": "save-pretrained",
+    "hf_model_loaded": true
+  },
+  "pristine_embedding_block_hashes": {
+    "before_first_slot": "80c6e16f8134a4b9543998a275ecd2796a02ad0a385ba3addb43805ab8c6f02b",
+    "after_last_slot": "4a1c691e74beeb311be60ba73170a57c270b3b09ce31928d5c89003d7b163dcb",
+    "slot_ids": [
+      151669
+    ]
+  },
+  "embedding_block_hashes_before_slot_write": {
+    "before_first_slot": "80c6e16f8134a4b9543998a275ecd2796a02ad0a385ba3addb43805ab8c6f02b",
+    "after_last_slot": "4a1c691e74beeb311be60ba73170a57c270b3b09ce31928d5c89003d7b163dcb",
+    "slot_ids": [
+      151669
+    ]
+  },
+  "embedding_block_hashes_after_slot_write": {
+    "before_first_slot": "80c6e16f8134a4b9543998a275ecd2796a02ad0a385ba3addb43805ab8c6f02b",
+    "after_last_slot": "4a1c691e74beeb311be60ba73170a57c270b3b09ce31928d5c89003d7b163dcb",
+    "slot_ids": [
+      151669
+    ]
+  },
+  "native_rows_outside_slot_block_bit_exact": true,
+  "slot_rows_written": true,
+  "slot_row_sha256": {
+    "151669": "e3d8876b1e86d9fc18cae1b14a35fbe50152c2503413cbfd893b0a3de8ae51d0"
+  },
+  "gguf": {
+    "f16_base": {
+      "path": "D:/rtp-export/c1-export/clean-marker-p2-f16.gguf",
+      "sha256": "84f51711e8a351c775e98ed4e8297a0df96ed62d24954c3e9814250218ffd7f1",
+      "size_bytes": 8051286048,
+      "token_roundtrip": {
+        "clock": [
+          151669
+        ],
+        "rand3": [
+          151670
+        ],
+        "rand4": [
+          151671
+        ],
+        "rand5": [
+          151672
+        ]
+      },
+      "slot_row_cosine": {}
+    },
+    "deploy_base": {
+      "path": "D:/rtp-export/c1-export/clean-marker-p2-Q4_K_M.gguf",
+      "sha256": "bcd0f0cfa1719c59cc4994b358232759e13fa1e289fb063df9df02e213d8f570",
+      "size_bytes": 2591481888,
+      "token_roundtrip": {
+        "clock": [
+          151669
+        ],
+        "rand3": [
+          151670
+        ],
+        "rand4": [
+          151671
+        ],
+        "rand5": [
+          151672
+        ]
+      },
+      "slot_row_cosine": {
+        "151669": 0.99998498
+      }
+    }
+  },
+  "lora_gguf": {
+    "path": "D:/rtp-export/c1-export/clean-marker-p2-lora-f16.gguf",
+    "sha256": "026d313008d2f3bfbbddd6e96ee2a427b7e08e92d43b09f2adf5a56c9a5780d1",
+    "size_bytes": 66095104
+  },
+  "evaluation_layout": {
+    "model": "D:/rtp-export/c1-export/clean-marker-p2-Q4_K_M.gguf",
+    "adapter": "D:/rtp-export/c1-export/clean-marker-p2-lora-f16.gguf"
+  }
+}

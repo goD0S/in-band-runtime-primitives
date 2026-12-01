@@ -1,0 +1,15 @@
+{
+"schema":"rtp-modeltest-v1"
+,"model":"E:/rtp-qwen3-vl4b-migration-20261201/base-export/clean-marker-base-Q4_K_M.gguf"
+,"model_n_ctx":2048
+,"prompt_n_tokens":55
+,"at_step":4,"width":4,"seed":777
+,"baseline":{"sampled":5,"injected":0,"have_logits":true,"invariants":true}
+,"display_only":{"sampled":5,"injected":0,"max_abs_vs_baseline":0,"mean_abs_vs_baseline":0,"argmax_baseline":11340,"argmax_display":11340,"argmax_match":true,"equal_within_1e-6":true}
+,"native":{"sampled":5,"injected":11,"value":1,"payload":"<rt-result name=\"rand\" value=\"1\"/>","payload_tokens":11,"invariants":true,"invariant_error":""}
+,"logits":{"full_max_abs":0.615211486816,"full_mean_abs":0.102763856956,"full_cosine":0.999647116912,"native_argmax":11340,"full_argmax":11340,"full_argmax_match":true,"sep_max_abs":0.554721832275,"sep_mean_abs":0.102786671395,"sep_cosine":0.999689648714,"sep_argmax":11340,"sep_argmax_match":true,"ref_full_ms":27.7324,"ref_sep_ms":174.6406}
+,"repeatability":{"same_value":true,"native_value":1,"repeat_value":1,"other_seed_value":2}
+,"capacity":{"n_ctx":61,"capacity_rejections":1,"injected":0,"invariants":true,"error":""}
+,"technical_pass":true
+,"technical_pass_requires":"display logits equal baseline (<=1e-6 and argmax), co-batch vs separate-step argmax match, capacity rejection, provenance/memory invariants, same RNG seed reproduces the draw"
+}

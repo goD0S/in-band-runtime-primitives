@@ -1,0 +1,124 @@
+{
+  "model": "F:/AI/metatuned/qwen3-vl-4b-gguf/Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+  "seed": 901876,
+  "groups": {
+    "128-short": {
+      "payload_tokens": 1,
+      "token_sha256": "c596c8fcaf2cd64dca2fa863b2cf0e1d63d2fcb12e6104d9162dbf5525541dcb",
+      "cached": {
+        "trials": 2,
+        "host_ms": {
+          "median": 20.573700000000002,
+          "p95": 21.1779
+        },
+        "same_next_as_native": 2,
+        "prefill_ms": {
+          "median": 70.80170000000001,
+          "p95": 73.23
+        },
+        "restore_ms": {
+          "median": 20.489150000000002,
+          "p95": 21.0528
+        },
+        "prepare_ms": {
+          "median": 0.13205,
+          "p95": 0.1454
+        },
+        "forward_ms": {
+          "median": 20.357100000000003,
+          "p95": 20.9341
+        },
+        "minus_native_ms": {
+          "median": 0.78505,
+          "ci95": [
+            -0.17940000000000111,
+            1.7495000000000012
+          ],
+          "positive": 1
+        },
+        "prepare_minus_native_ms": {
+          "median": 0.09540000000000001,
+          "ci95": [
+            0.0853,
+            0.10550000000000001
+          ],
+          "positive": 2
+        }
+      },
+      "http": {
+        "trials": 2,
+        "host_ms": {
+          "median": 20.792299999999997,
+          "p95": 22.0628
+        },
+        "same_next_as_native": 2,
+        "cache_n": [
+          128
+        ],
+        "prompt_n": [
+          2
+        ],
+        "tokens_cached_field": [
+          130
+        ],
+        "difference_of_host_medians_ms": 1.0208999999999975
+      },
+      "native": {
+        "trials": 2,
+        "host_ms": {
+          "median": 19.7714,
+          "p95": 20.1879
+        },
+        "same_next_as_native": 2,
+        "prefill_ms": {
+          "median": 70.18795,
+          "p95": 74.1519
+        },
+        "restore_ms": {
+          "median": 19.7041,
+          "p95": 20.1049
+        },
+        "prepare_ms": {
+          "median": 0.03665,
+          "p95": 0.0399
+        },
+        "forward_ms": {
+          "median": 19.667450000000002,
+          "p95": 20.065
+        }
+      },
+      "replay": {
+        "trials": 2,
+        "host_ms": {
+          "median": 79.3488,
+          "p95": 80.5818
+        },
+        "same_next_as_native": 2,
+        "prefill_ms": {
+          "median": 71.0623,
+          "p95": 73.3908
+        },
+        "restore_ms": {
+          "median": 79.23005,
+          "p95": 80.5052
+        },
+        "prepare_ms": {
+          "median": 0.044700000000000004,
+          "p95": 0.0503
+        },
+        "forward_ms": {
+          "median": 79.18535,
+          "p95": 80.4661
+        },
+        "minus_native_ms": {
+          "median": 59.525949999999995,
+          "ci95": [
+            57.849999999999994,
+            61.2019
+          ],
+          "positive": 2
+        }
+      }
+    }
+  }
+}

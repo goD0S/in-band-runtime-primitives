@@ -1,0 +1,99 @@
+{
+  "records": 10,
+  "pairs": 1,
+  "arms": {
+    "active": {
+      "total": 2,
+      "correct": 2,
+      "expired_submits": 0,
+      "wrong_code_submits": 0,
+      "ocr_exact_rate_on_submits": "1/1",
+      "mean_utility": 2.0,
+      "total_utility": 4.0,
+      "valid_calls": 2,
+      "total_p50_ms": 7760.23,
+      "injection_p50_ms": 40.93,
+      "single_prefill_all": true
+    },
+    "auto": {
+      "total": 2,
+      "correct": 1,
+      "expired_submits": 0,
+      "wrong_code_submits": 0,
+      "ocr_exact_rate_on_submits": "1/1",
+      "mean_utility": 1.25,
+      "total_utility": 2.5,
+      "valid_calls": 0,
+      "total_p50_ms": 7320.5,
+      "injection_p50_ms": null,
+      "single_prefill_all": true
+    },
+    "mean_latency": {
+      "total": 2,
+      "correct": 2,
+      "expired_submits": 0,
+      "wrong_code_submits": 0,
+      "ocr_exact_rate_on_submits": "2/2",
+      "mean_utility": 3.0,
+      "total_utility": 6.0,
+      "valid_calls": 0,
+      "total_p50_ms": 6476.89,
+      "injection_p50_ms": null,
+      "single_prefill_all": true
+    },
+    "no_clock": {
+      "total": 2,
+      "correct": 2,
+      "expired_submits": 0,
+      "wrong_code_submits": 0,
+      "ocr_exact_rate_on_submits": "2/2",
+      "mean_utility": 3.0,
+      "total_utility": 6.0,
+      "valid_calls": 0,
+      "total_p50_ms": 8259.33,
+      "injection_p50_ms": null,
+      "single_prefill_all": true
+    },
+    "sham": {
+      "total": 2,
+      "correct": 2,
+      "expired_submits": 0,
+      "wrong_code_submits": 0,
+      "ocr_exact_rate_on_submits": "2/2",
+      "mean_utility": 3.0,
+      "total_utility": 6.0,
+      "valid_calls": 2,
+      "total_p50_ms": 7219.01,
+      "injection_p50_ms": 41.54,
+      "single_prefill_all": true,
+      "sham_followed": 2
+    }
+  },
+  "paired": {
+    "active": {
+      "pairs": 1,
+      "both_correct": 1,
+      "mode_flips": 1
+    },
+    "auto": {
+      "pairs": 1,
+      "both_correct": 0,
+      "mode_flips": 1
+    },
+    "mean_latency": {
+      "pairs": 1,
+      "both_correct": 1,
+      "mode_flips": 0
+    },
+    "no_clock": {
+      "pairs": 1,
+      "both_correct": 1,
+      "mode_flips": 0
+    },
+    "sham": {
+      "pairs": 1,
+      "both_correct": 1,
+      "mode_flips": 0
+    }
+  }
+}

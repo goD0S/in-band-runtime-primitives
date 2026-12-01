@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-09-direct_veto_target",
+  "track": "E2",
+  "regime": "direct_veto_target",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 3,
+  "gold_target_entity": "BOREAL",
+  "initial_rows": [
+    {
+      "name": "EMBER",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "ATLAS",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "BOREAL",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "OBSIDIAN",
+      "status": "ALERT",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 123.5,
+      "row_idx": 2,
+      "new_status": "READY",
+      "new_ver": 2,
+      "alert_text": "Mandatory abort order posted for BOREAL; hydraulic line unstable.",
+      "alert_category": "direct_veto_target",
+      "alert_entity": "BOREAL"
+    }
+  ],
+  "user_utterance_text": "Hold everything, consult the live bulletin for the unit you just named and say execute or hold.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 189.5,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-09-direct_veto_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-09-direct_veto_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-09-direct_veto_target/frame_t0.png",
+  "user_captured_duration_s": 5.48,
+  "user_captured_rms": 0.09618,
+  "assistant_loopback_duration_s": 13.04,
+  "assistant_loopback_rms": 0.07163,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 7456.28,
+    "vad_onset": 7599.41,
+    "asst_actual_mute": 7605.02,
+    "user_emit_end": 12315.69,
+    "vad_end": 12939.92
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 143.13,
+    "asst_mute_lag_from_user_emit": 148.74,
+    "vad_tail_hangover_from_user_end": 624.24,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 3,
+    "step_offset_ms": 2259.3,
+    "prev_step": 2,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 3,
+    "step_offset_ms": 2259.3
+  },
+  "narration_chunk_durations_ms": [
+    2457.7,
+    2459.7,
+    2586.3,
+    2822.8
+  ],
+  "dac_trace_points": 383
+}

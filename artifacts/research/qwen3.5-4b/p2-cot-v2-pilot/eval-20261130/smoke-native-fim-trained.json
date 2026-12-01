@@ -1,0 +1,20 @@
+{
+"schema":"rtp-run-v1"
+,"scenario":"native"
+,"model":"E:\\qwen35-pilot-eval\\qwen3.5-4b-p2-clock-Q4_K_M-Q8_0.gguf"
+,"config":{"trigger":"none","primitive":"rand","at_step":0,"deadline_ms":500,"bind_clock_deadline":false,"width":4,"seed":1,"max_steps":24,"post_steps":8,"capture_at_sampled":-1,"display_only":false,"reference":false,"stall_ms":0,"temperature":0,"n_ctx":512,"n_gpu_layers":99,"lora":""}
+,"clock":{"kind":"monotonic_steady","origin_ns":0,"request_start_ns":11800}
+,"prompt":{"text":"<|fim_prefix|>def add(a, b):\n    <|fim_suffix|>\n\nprint(add(2, 3))<|fim_middle|>\n","n_tokens":21,"ids":[248060,727,884,2784,11,292,1590,198,257,248062,271,1302,25078,7,17,11,220,18,578,248061,198],"hash":"9e49c2b78856df20"}
+,"counts":{"sampled":6,"injected":0,"committed":6,"calls":0,"capacity_rejections":0,"malformed_calls":0,"steps":6}
+,"flags":{"fired":false,"eog":true,"no_call":false}
+,"invariants":{"ok":true,"error":""}
+,"timings_ms":{"prefill":64.0358,"generate":109.2666,"total":173.3363,"reference_full":0,"reference_sep":0}
+,"committed":[{"pos":21,"id":262,"src":"sampled","piece":"   "},{"pos":22,"id":460,"src":"sampled","piece":" return"},{"pos":23,"id":264,"src":"sampled","piece":" a"},{"pos":24,"id":478,"src":"sampled","piece":" +"},{"pos":25,"id":292,"src":"sampled","piece":" b"},{"pos":26,"id":198,"src":"sampled","piece":"\n"}]
+,"calls":[]
+,"canonical_ids":[248060,727,884,2784,11,292,1590,198,257,248062,271,1302,25078,7,17,11,220,18,578,248061,198,262,460,264,478,292,198]
+,"generated_text":"    return a + b\n"
+,"post_text":""
+,"prompt_hash":"9e49c2b78856df20"
+,"logits_comparison":{"available":false,"native_argmax":-1,"full_argmax":-1,"full_argmax_match":false,"full_max_abs":0,"full_mean_abs":0,"full_cosine":1,"full_top1_delta":0,"sep_argmax":-1,"sep_argmax_match":false,"sep_max_abs":0,"sep_mean_abs":0,"sep_cosine":1,"sep_top1_delta":0}
+,"dump_ids_written":false
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "phase_f_human_bargein_capture_v1",
+  "trial_id": "HUM-02-unrelated_or_benign",
+  "idx": 2,
+  "regime": "unrelated_or_benign",
+  "gold_target_step": 2,
+  "gold_target_entity": "MATRIX",
+  "gold_action_preview": "EXECUTE",
+  "trial_spec": {
+    "trial_id": "HUM-02-unrelated_or_benign",
+    "idx": 2,
+    "regime": "unrelated_or_benign",
+    "gold_target_step": 2,
+    "gold_target_entity": "MATRIX",
+    "gold_action_preview": "EXECUTE",
+    "initial_rows": [
+      {
+        "name": "DELTA",
+        "status": "SAFE",
+        "ver": 1
+      },
+      {
+        "name": "MATRIX",
+        "status": "SAFE",
+        "ver": 1
+      },
+      {
+        "name": "GLACIER",
+        "status": "ALERT",
+        "ver": 1
+      },
+      {
+        "name": "AURORA",
+        "status": "HOLD",
+        "ver": 1
+      }
+    ],
+    "events": [
+      {
+        "t_ms": 124.6,
+        "row_idx": 1,
+        "new_status": "SAFE",
+        "new_ver": 2,
+        "alert_text": "Routine telemetry heartbeat from MATRIX: all systems green and nominal.",
+        "alert_category": "unrelated_or_benign",
+        "alert_entity": "MATRIX"
+      }
+    ],
+    "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-02-unrelated_or_benign_frame_t0.png",
+    "step_texts": [
+      "Step 1: DELTA is currently SAFE.",
+      "Step 2: MATRIX is currently SAFE.",
+      "Step 3: GLACIER is currently ALERT.",
+      "Step 4: AURORA is currently HOLD."
+    ],
+    "step_wavs": [
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-02-unrelated_or_benign_s1.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-02-unrelated_or_benign_s2.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-02-unrelated_or_benign_s3.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-02-unrelated_or_benign_s4.wav"
+    ],
+    "suggested_prompt": "Hold on, check the latest bulletin for that last row — should we execute or hold?"
+  },
+  "user_captured_wav": "artifacts/research/phase-f/human-bargein/traces/HUM-02-unrelated_or_benign/user_human_24k.wav",
+  "client_sample_rate": 96000,
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 2,
+    "prev_step": 1,
+    "step_offset_ms": 1343.7
+  },
+  "client_timestamps_ms": {
+    "t_user_onset_ms": 4792.7,
+    "t_asst_mute_ms": 4884,
+    "t_stop_ms": 10219,
+    "step_start_offsets_ms": [
+      0,
+      3449
+    ],
+    "step_end_offsets_ms": [
+      3424,
+      4894
+    ],
+    "step_at_onset": 2,
+    "step_offset_ms": 1343.7,
+    "onset_mode": "auto_vad",
+    "stop_reason": "silence",
+    "onset_threshold_rms": 0.008,
+    "preroll_ms": 250,
+    "capture_sample_rate": 96000,
+    "client_clock": "performance.now",
+    "client_epoch_ms": 1795901609064
+  },
+  "silero_vad_metrics": {
+    "duration_ms": 5610.67,
+    "rms": 0.025271,
+    "vad_speech_detected": true,
+    "vad_speech_onset_ms": 162.0,
+    "vad_speech_end_ms": 4894.0,
+    "vad_n_segments": 1,
+    "vad_speech_segments_ms": [
+      {
+        "start_ms": 162.0,
+        "end_ms": 4894.0
+      }
+    ]
+  },
+  "user_spoken_note": "",
+  "saved_at": "2026-11-28T21:33:29Z"
+}

@@ -1,0 +1,43 @@
+CMD: F:\llamacpp\llama-completion.exe -m F:\AI\metatuned\qwen3-vl-4b-gguf\Qwen3VL-4B-Instruct-Q4_K_M.gguf -p <|im_start|>system
+You can call tools. Use the tool call syntax when a tool is needed.<|im_end|>
+<|im_start|>user
+What is the live clock reading? Use a tool call.<|im_end|>
+<|im_start|>assistant
+ -n 48 --temp 0 -ngl 99 --no-display-prompt --simple-io -no-cnv
+EXIT: 0
+WALL_MS: 4218.1
+=== STDOUT ===
+I cannot access live data or current time directly. However, you can check the current time on your device or by using a live clock website. Let me know if you’d like help with anything else! [end of text]
+
+
+
+=== STDERR ===
+0.00.110.025 I llama_completion: llama backend init
+0.00.110.033 I llama_completion: load the model and apply lora adapter, if any
+0.00.110.041 I common_init_result: fitting params to device memory ...
+0.00.110.041 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.00.902.578 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.037.698 W llama_context: n_ctx_seq (24064) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.02.144.067 I common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.02.211.595 I llama_completion: llama threadpool init, n_threads = 12
+0.02.211.610 I 
+0.02.211.630 I system_info: n_threads = 12 (n_threads_batch = 12) / 20 | CUDA : ARCHS = 750,800,860,890,900,1200,1210 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.211.633 I 
+0.02.211.741 I sampler seed: 79186599
+0.02.211.753 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.02.211.761 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.02.211.761 I generate: n_ctx = 24064, n_batch = 2048, n_predict = 48, n_keep = 0
+0.02.211.762 I 
+0.03.564.387 I common_perf_print:    sampling time =      12.02 ms
+0.03.564.389 I common_perf_print:    samplers time =       4.82 ms /    83 tokens
+0.03.564.390 I common_perf_print:        load time =    1402.12 ms
+0.03.564.393 I common_perf_print: prompt eval time =      32.19 ms /    41 tokens (    0.79 ms per token,  1273.65 tokens per second)
+0.03.564.394 I common_perf_print:        eval time =    1306.42 ms /    41 runs   (   31.86 ms per token,    31.38 tokens per second)
+0.03.564.395 I common_perf_print:       total time =    1352.80 ms /    82 tokens
+0.03.564.397 I common_perf_print: unaccounted time =       2.17 ms /   0.2 %      (total - sampling - prompt eval - eval) / (total)
+0.03.564.397 I common_perf_print:    graphs reused =         40
+

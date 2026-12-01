@@ -1,0 +1,13 @@
+{
+  "sha256_127999_untouched_and_tied_ok": true,
+  "interleaved_speech_ok": true,
+  "interleaved_frames": 38,
+  "interleaved_dur_s": 3.04,
+  "tts_ok": true,
+  "tts_roundtrip_asr_ok": true,
+  "tts_roundtrip_transcript": "1. Vector is safe. 2. Titan is hold. 3. Onyx is ready.",
+  "core_tools_ok": false,
+  "coexistence_weather_ok": false,
+  "coexistence_duplex_125033_ok": true,
+  "all_4_tool_scenarios_ok": false
+}

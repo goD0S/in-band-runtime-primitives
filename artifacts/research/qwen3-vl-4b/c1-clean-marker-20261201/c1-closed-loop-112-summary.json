@@ -1,0 +1,253 @@
+{
+  "records": 120,
+  "arms": {
+    "qlora_active": {
+      "episodes": 24,
+      "accepted": 6,
+      "rolling_accepted": 0,
+      "rolling_total": 18,
+      "expired_rejections": 2,
+      "wrong_code_rejections": 0,
+      "premature_same_epoch_fetches": 0,
+      "perm_accepted": 6,
+      "perm_spurious_clock_calls": 0,
+      "episode_wall_p50_ms": 3315.88,
+      "injection_p50_ms": null,
+      "post_clock_to_eos_p50_ms": null,
+      "single_prefill_all": true
+    },
+    "qlora_auto": {
+      "episodes": 24,
+      "accepted": 24,
+      "rolling_accepted": 18,
+      "rolling_total": 18,
+      "expired_rejections": 9,
+      "wrong_code_rejections": 0,
+      "premature_same_epoch_fetches": 0,
+      "perm_accepted": 6,
+      "perm_spurious_clock_calls": 0,
+      "episode_wall_p50_ms": 5316.49,
+      "injection_p50_ms": null,
+      "post_clock_to_eos_p50_ms": null,
+      "single_prefill_all": true
+    },
+    "qlora_no_clock": {
+      "episodes": 24,
+      "accepted": 23,
+      "rolling_accepted": 17,
+      "rolling_total": 18,
+      "expired_rejections": 24,
+      "wrong_code_rejections": 0,
+      "premature_same_epoch_fetches": 0,
+      "perm_accepted": 6,
+      "perm_spurious_clock_calls": 0,
+      "episode_wall_p50_ms": 4111.71,
+      "injection_p50_ms": null,
+      "post_clock_to_eos_p50_ms": null,
+      "single_prefill_all": true
+    },
+    "qlora_sham": {
+      "episodes": 24,
+      "accepted": 6,
+      "rolling_accepted": 0,
+      "rolling_total": 18,
+      "expired_rejections": 1,
+      "wrong_code_rejections": 0,
+      "premature_same_epoch_fetches": 0,
+      "perm_accepted": 6,
+      "perm_spurious_clock_calls": 0,
+      "episode_wall_p50_ms": 3336.36,
+      "injection_p50_ms": null,
+      "post_clock_to_eos_p50_ms": null,
+      "single_prefill_all": true,
+      "sham_step1_followed": "0/18"
+    },
+    "zeroshot_active_concise": {
+      "episodes": 24,
+      "accepted": 24,
+      "rolling_accepted": 18,
+      "rolling_total": 18,
+      "expired_rejections": 1,
+      "wrong_code_rejections": 0,
+      "premature_same_epoch_fetches": 0,
+      "perm_accepted": 6,
+      "perm_spurious_clock_calls": 0,
+      "episode_wall_p50_ms": 4346.48,
+      "injection_p50_ms": 38.73,
+      "post_clock_to_eos_p50_ms": 336.75,
+      "single_prefill_all": true
+    }
+  },
+  "by_regime": {
+    "qlora_active": {
+      "valid": {
+        "total": 6,
+        "accepted": 0,
+        "first_turn_accepted": 0,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 10334.5
+      },
+      "think_expired": {
+        "total": 6,
+        "accepted": 0,
+        "first_turn_accepted": 0,
+        "expired_rejections": 2,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 12429.1
+      },
+      "net_expired": {
+        "total": 6,
+        "accepted": 0,
+        "first_turn_accepted": 0,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 10135.9
+      },
+      "permanent": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 6,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 3353.4
+      }
+    },
+    "qlora_auto": {
+      "valid": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 6,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 3573.8
+      },
+      "think_expired": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 0,
+        "expired_rejections": 9,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 14010.0
+      },
+      "net_expired": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 0,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 7253.9
+      },
+      "permanent": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 6,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 3358.9
+      }
+    },
+    "qlora_no_clock": {
+      "valid": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 6,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 3542.7
+      },
+      "think_expired": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 0,
+        "expired_rejections": 9,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 13275.5
+      },
+      "net_expired": {
+        "total": 6,
+        "accepted": 5,
+        "first_turn_accepted": 0,
+        "expired_rejections": 15,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 19413.0
+      },
+      "permanent": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 6,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 3510.3
+      }
+    },
+    "qlora_sham": {
+      "valid": {
+        "total": 6,
+        "accepted": 0,
+        "first_turn_accepted": 0,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 10182.2
+      },
+      "think_expired": {
+        "total": 6,
+        "accepted": 0,
+        "first_turn_accepted": 0,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 10239.9
+      },
+      "net_expired": {
+        "total": 6,
+        "accepted": 0,
+        "first_turn_accepted": 0,
+        "expired_rejections": 1,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 11286.7
+      },
+      "permanent": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 6,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 3359.6
+      }
+    },
+    "zeroshot_active_concise": {
+      "valid": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 6,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 2866.0
+      },
+      "think_expired": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 0,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 5890.0
+      },
+      "net_expired": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 0,
+        "expired_rejections": 1,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 6850.4
+      },
+      "permanent": {
+        "total": 6,
+        "accepted": 6,
+        "first_turn_accepted": 6,
+        "expired_rejections": 0,
+        "premature_same_epoch_fetches": 0,
+        "mean_wall_ms": 2608.6
+      }
+    }
+  }
+}

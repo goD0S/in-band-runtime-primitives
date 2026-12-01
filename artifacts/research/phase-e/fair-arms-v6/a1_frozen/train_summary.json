@@ -1,0 +1,23 @@
+{
+  "arm": "a1_frozen",
+  "steps": 48,
+  "grad_accum": 4,
+  "total_examples_seen": 192,
+  "multimodal_task_examples_seen": 160,
+  "text_replay_examples_seen": 32,
+  "lora_r": 16,
+  "lora_trainable_params": 23470080,
+  "slot_trainable_params": 0,
+  "lr": 0.0002,
+  "slot_lr": null,
+  "slot_norm": null,
+  "loss_first": 1.3131,
+  "loss_last": 0.0002,
+  "loss_last5_mean": 0.0003,
+  "wall_seconds": 123.2,
+  "sha256_base_rows_0_125032": "1e39a52a08b966c5a40bde3dafb5961e8eecd22f7009c9b82ff20b26ad3ac4f4",
+  "sha256_base_rows_125034_127999": "1e1234bf821dd37f038b2e0f87a752aa924658172266f46e8038576284caf053",
+  "sha256_after_rows_0_125032": "1e39a52a08b966c5a40bde3dafb5961e8eecd22f7009c9b82ff20b26ad3ac4f4",
+  "sha256_after_rows_125034_127999": "1e1234bf821dd37f038b2e0f87a752aa924658172266f46e8038576284caf053",
+  "sha256_all_127999_untouched_match": true
+}

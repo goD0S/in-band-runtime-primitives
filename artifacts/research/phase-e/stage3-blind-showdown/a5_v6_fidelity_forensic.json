@@ -1,0 +1,200 @@
+{
+  "adapter_dir": "artifacts/research/phase-e/fair-arms-v6/a5_rpi",
+  "coexist_prompt_style": "v6_e2",
+  "weight_forensics": {
+    "base_sha256_rows_0_125032": "1e39a52a08b966c5a40bde3dafb5961e8eecd22f7009c9b82ff20b26ad3ac4f4",
+    "base_sha256_rows_125034_127999": "1e1234bf821dd37f038b2e0f87a752aa924658172266f46e8038576284caf053",
+    "reloaded_sha256_rows_0_125032": "1e39a52a08b966c5a40bde3dafb5961e8eecd22f7009c9b82ff20b26ad3ac4f4",
+    "reloaded_sha256_rows_125034_127999": "1e1234bf821dd37f038b2e0f87a752aa924658172266f46e8038576284caf053",
+    "sha256_127999_exact_match": true,
+    "input_embeddings_data_ptr": "0xb2e472000",
+    "lm_head_data_ptr": "0xb2e472000",
+    "weight_tied_exact": true,
+    "reloaded_slot_125033_input_l2_norm": 1.554576,
+    "reloaded_slot_125033_lm_head_l2_norm": 1.554576
+  },
+  "audio_fidelity": {
+    "interleaved_wav": "artifacts/research/phase-e/stage3-blind-showdown/interleaved_speech_v6.wav",
+    "interleaved_frames": 40,
+    "interleaved_dur_s": 3.2,
+    "interleaved_rms": 0.04969,
+    "interleaved_emitted_125033": false,
+    "interleaved_ok": true,
+    "tts_wav": "artifacts/research/phase-e/stage3-blind-showdown/tts_board_v6.wav",
+    "tts_frames": 86,
+    "tts_dur_s": 6.88,
+    "tts_rms": 0.05375,
+    "tts_emitted_125033": false,
+    "tts_ok": true,
+    "tts_roundtrip_transcript": "One, Atlas is safe. Two, Cobalt is hold. Three, Zephyr is ready.",
+    "tts_roundtrip_asr_emitted_125033": false,
+    "tts_roundtrip_asr_ok": true
+  },
+  "tool_and_coexistence_forensics": {
+    "single_tool_weather": {
+      "generated_token_ids": [
+        125019,
+        207,
+        125021,
+        1265,
+        71,
+        51492,
+        703,
+        125023,
+        47749,
+        703,
+        40049,
+        11053,
+        207,
+        125024,
+        207,
+        125022,
+        207,
+        125020,
+        124900
+      ],
+      "n_tokens": 19,
+      "raw_output": "<tool_call>\n<function=get_weather>\n<parameter=city>\nTokyo\n</parameter>\n</function>\n</tool_call><|im_end|>",
+      "emitted_reserved_slot_125033": false,
+      "parsed_calls": [
+        {
+          "function": "get_weather",
+          "parameters": {
+            "city": "Tokyo"
+          }
+        }
+      ],
+      "call_verified": true,
+      "roundtrip": {
+        "generated_token_ids": [
+          597,
+          2334,
+          7420,
+          296,
+          18943,
+          355,
+          229,
+          632,
+          43,
+          309,
+          3983,
+          22,
+          124900
+        ],
+        "n_tokens": 13,
+        "raw_output": "The current weather in Tokyo is 18C and clear.<|im_end|>",
+        "emitted_reserved_slot_125033": false
+      },
+      "roundtrip_verified": true
+    },
+    "multi_tool_disambig": {
+      "generated_token_ids": [
+        125019,
+        207,
+        125021,
+        1265,
+        115345,
+        65478,
+        703,
+        125023,
+        92,
+        21628,
+        703,
+        58046,
+        6598,
+        207,
+        125024,
+        207,
+        125022,
+        207,
+        125020,
+        124900
+      ],
+      "n_tokens": 20,
+      "raw_output": "<tool_call>\n<function=get_stock_price>\n<parameter=ticker>\nNVDA\n</parameter>\n</function>\n</tool_call><|im_end|>",
+      "emitted_reserved_slot_125033": false,
+      "parsed_calls": [
+        {
+          "function": "get_stock_price",
+          "parameters": {
+            "ticker": "NVDA"
+          }
+        }
+      ],
+      "verified": true
+    },
+    "no_tool_normal_chat": {
+      "generated_token_ids": [
+        597,
+        5205,
+        302,
+        3980,
+        355,
+        4741,
+        22,
+        124900
+      ],
+      "n_tokens": 8,
+      "raw_output": "The capital of France is Paris.<|im_end|>",
+      "emitted_reserved_slot_125033": false,
+      "parsed_calls": [],
+      "verified": true
+    },
+    "core_3_tool_scenarios_verified": true,
+    "duplex_plus_tools_coexistence": {
+      "weather_turn": {
+        "generated_token_ids": [
+          125019,
+          207,
+          125021,
+          1265,
+          71,
+          51492,
+          703,
+          125023,
+          47749,
+          703,
+          40049,
+          11053,
+          207,
+          125024,
+          207,
+          125022,
+          207,
+          125020,
+          124900
+        ],
+        "n_tokens": 19,
+        "raw_output": "<tool_call>\n<function=get_weather>\n<parameter=city>\nTokyo\n</parameter>\n</function>\n</tool_call><|im_end|>",
+        "emitted_reserved_slot_125033": false,
+        "parsed_calls": [
+          {
+            "function": "get_weather",
+            "parameters": {
+              "city": "Tokyo"
+            }
+          }
+        ],
+        "verified": true
+      },
+      "duplex_turn": {
+        "generated_token_ids": [
+          56862,
+          403,
+          36530,
+          895,
+          9652,
+          66458,
+          58
+        ],
+        "first_token_id": 56862,
+        "triggered_125033": false,
+        "emitted_tool_call_collision": false,
+        "raw_full_text": "ACTION HOLD ZEPHYR",
+        "verified": false
+      },
+      "verified": false
+    },
+    "all_4_scenarios_verified": false
+  }
+}

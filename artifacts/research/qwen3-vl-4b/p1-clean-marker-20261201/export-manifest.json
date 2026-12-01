@@ -1,0 +1,207 @@
+{
+  "config": {
+    "architectures": [
+      "Qwen3VLForConditionalGeneration"
+    ],
+    "dtype": "bfloat16",
+    "image_token_id": 151655,
+    "model_type": "qwen3_vl",
+    "text_config": {
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 151643,
+      "dtype": "bfloat16",
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 2560,
+      "initializer_range": 0.02,
+      "intermediate_size": 9728,
+      "max_position_embeddings": 262144,
+      "model_type": "qwen3_vl_text",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "pad_token_id": null,
+      "rms_norm_eps": 1e-06,
+      "rope_parameters": {
+        "mrope_interleaved": true,
+        "mrope_section": [
+          24,
+          20,
+          20
+        ],
+        "rope_theta": 5000000,
+        "rope_type": "default"
+      },
+      "tie_word_embeddings": true,
+      "use_cache": true,
+      "vocab_size": 151936
+    },
+    "tie_word_embeddings": true,
+    "transformers_version": "5.24.1",
+    "video_token_id": 151656,
+    "vision_config": {
+      "deepstack_visual_indexes": [
+        5,
+        11,
+        17
+      ],
+      "depth": 24,
+      "dtype": "bfloat16",
+      "hidden_act": "gelu_pytorch_tanh",
+      "hidden_size": 1024,
+      "in_channels": 3,
+      "initializer_range": 0.02,
+      "intermediate_size": 4096,
+      "model_type": "qwen3_vl_vision",
+      "num_heads": 16,
+      "num_position_embeddings": 2304,
+      "out_hidden_size": 2560,
+      "patch_size": 16,
+      "rope_parameters": {
+        "rope_theta": 10000.0,
+        "rope_type": "axial"
+      },
+      "spatial_merge_size": 2,
+      "temporal_patch_size": 2
+    },
+    "vision_end_token_id": 151653,
+    "vision_start_token_id": 151652
+  },
+  "plan": {
+    "config": {
+      "version": "qwen3-4b-clean-marker-export-v1",
+      "phase": "p1",
+      "mode": "adapter",
+      "model": "F:/AI/metatuned/qwen3-vl-4b-instruct",
+      "adapter": "E:/rtp-qwen3-vl4b-migration-20261201/p1-qlora/adapter",
+      "adapter_sha256": "a62e9d3fd1c55616c42b5847eda3e4e506d2840d56ebabbaae15aaff61e32fe3",
+      "slots": "E:/rtp-qwen3-vl4b-migration-20261201/p1-qlora/slot_rows.pt",
+      "slots_sha256": "30a3af694bd22e886f32c6f63a268d3df354105ff4ac2ce786c9e44faae8d47a",
+      "slot_ids": [
+        151669,
+        151670,
+        151671,
+        151672
+      ],
+      "slot_names": [
+        "clock",
+        "rand3",
+        "rand4",
+        "rand5"
+      ],
+      "slot_rows_written": true,
+      "tokenizer": "E:/rtp-qwen3-vl4b-migration-20261201/text-fixtures/tokenizer",
+      "quant": "Q4_K_M",
+      "embed_type": "Q8_0",
+      "output_type": null,
+      "device": "cpu",
+      "stage_mode": "save",
+      "quantize_threads": null
+    },
+    "staging_dir": "D:/rtp-export/p1-export/base-slot",
+    "f16_gguf": "D:/rtp-export/p1-export/clean-marker-p1-f16.gguf",
+    "deploy_gguf": "D:/rtp-export/p1-export/clean-marker-p1-Q4_K_M.gguf",
+    "lora_gguf": "D:/rtp-export/p1-export/clean-marker-p1-lora-f16.gguf",
+    "estimated_disk_gib": 18.27
+  },
+  "staging": {
+    "method": "save-pretrained",
+    "hf_model_loaded": true
+  },
+  "pristine_embedding_block_hashes": {
+    "before_first_slot": "80c6e16f8134a4b9543998a275ecd2796a02ad0a385ba3addb43805ab8c6f02b",
+    "after_last_slot": "5fe0f3028a2b7b925c2ce2278e2901de695e2d9f1c913fba9f29f786d09f68f5",
+    "slot_ids": [
+      151669,
+      151670,
+      151671,
+      151672
+    ]
+  },
+  "embedding_block_hashes_before_slot_write": {
+    "before_first_slot": "80c6e16f8134a4b9543998a275ecd2796a02ad0a385ba3addb43805ab8c6f02b",
+    "after_last_slot": "5fe0f3028a2b7b925c2ce2278e2901de695e2d9f1c913fba9f29f786d09f68f5",
+    "slot_ids": [
+      151669,
+      151670,
+      151671,
+      151672
+    ]
+  },
+  "embedding_block_hashes_after_slot_write": {
+    "before_first_slot": "80c6e16f8134a4b9543998a275ecd2796a02ad0a385ba3addb43805ab8c6f02b",
+    "after_last_slot": "5fe0f3028a2b7b925c2ce2278e2901de695e2d9f1c913fba9f29f786d09f68f5",
+    "slot_ids": [
+      151669,
+      151670,
+      151671,
+      151672
+    ]
+  },
+  "native_rows_outside_slot_block_bit_exact": true,
+  "slot_rows_written": true,
+  "slot_row_sha256": {
+    "151669": "4612ef44ac3821c2e38d55c1ec37e9610cfb61fb2e1ad7adfef80a3a05cadb75",
+    "151670": "9900adbb03eefa22d6a7615089779c80625f3131ec12d582dd91d2661147c51e",
+    "151671": "165ec77f8376a927f1d1d10e1829ee425aac3efb4f2e73d78917ab2ece914003",
+    "151672": "9897ea313b9476f9ad1cfe735e0cd99ec7a12720827d7c8477b18ecb23bbfc21"
+  },
+  "gguf": {
+    "f16_base": {
+      "path": "D:/rtp-export/p1-export/clean-marker-p1-f16.gguf",
+      "sha256": "bee264cb0332511c0e425e0af0e7fed7bbb36729dcac947a2900048e829b6c3e",
+      "size_bytes": 8051286048,
+      "token_roundtrip": {
+        "clock": [
+          151669
+        ],
+        "rand3": [
+          151670
+        ],
+        "rand4": [
+          151671
+        ],
+        "rand5": [
+          151672
+        ]
+      },
+      "slot_row_cosine": {}
+    },
+    "deploy_base": {
+      "path": "D:/rtp-export/p1-export/clean-marker-p1-Q4_K_M.gguf",
+      "sha256": "546cd1bc4b6edd1625119fd7480d51bfd4900ffe17fb6e172a5c6d76ffe82394",
+      "size_bytes": 2591481888,
+      "token_roundtrip": {
+        "clock": [
+          151669
+        ],
+        "rand3": [
+          151670
+        ],
+        "rand4": [
+          151671
+        ],
+        "rand5": [
+          151672
+        ]
+      },
+      "slot_row_cosine": {
+        "151669": 0.99998564,
+        "151670": 0.99998558,
+        "151671": 0.99998474,
+        "151672": 0.99998462
+      }
+    }
+  },
+  "lora_gguf": {
+    "path": "D:/rtp-export/p1-export/clean-marker-p1-lora-f16.gguf",
+    "sha256": "2d65870516c2634aadd89edbd4854c2985a52946366eb4c50a0dc1516f6beaa6",
+    "size_bytes": 66095104
+  },
+  "evaluation_layout": {
+    "model": "D:/rtp-export/p1-export/clean-marker-p1-Q4_K_M.gguf",
+    "adapter": "D:/rtp-export/p1-export/clean-marker-p1-lora-f16.gguf"
+  }
+}

@@ -1,0 +1,191 @@
+[
+  {
+    "label": "Q3 Transport (VL primary, 128/1024)",
+    "location": "repo",
+    "rel_path": "artifacts/research/qwen3-vl-4b/transport-vl4b-20261201/runs.jsonl",
+    "exists": true,
+    "rows": 320,
+    "bytes": 118424,
+    "sha256_12": "3ef648d670da"
+  },
+  {
+    "label": "Q3 Transport (VL 512-tok supplement)",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/transport-vl4b-512-20261201/runs.jsonl",
+    "exists": true,
+    "rows": 160,
+    "bytes": 59078,
+    "sha256_12": "fa83f6bfe792"
+  },
+  {
+    "label": "Q1 Row-Family: FIM eval (active+sched)",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/q1-fim-eval/runs.jsonl",
+    "exists": true,
+    "rows": 300,
+    "bytes": 1064453,
+    "sha256_12": "4a9938185f28"
+  },
+  {
+    "label": "Q1 Row-Family: FIM matched base",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/q1-fim-base/runs.jsonl",
+    "exists": true,
+    "rows": 180,
+    "bytes": 842900,
+    "sha256_12": "ef6ee762c179"
+  },
+  {
+    "label": "Q1 Row-Family: Placeholder eval",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/q1-neardup-eval/runs.jsonl",
+    "exists": true,
+    "rows": 300,
+    "bytes": 1084509,
+    "sha256_12": "2bc460bc03a2"
+  },
+  {
+    "label": "Q1 Row-Family: Placeholder matched base",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/q1-neardup-base/runs.jsonl",
+    "exists": true,
+    "rows": 180,
+    "bytes": 874740,
+    "sha256_12": "3d57296e4348"
+  },
+  {
+    "label": "Q2 P0 Heldout Timing (80)",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/p0-eval/runs.jsonl",
+    "exists": true,
+    "rows": 480,
+    "bytes": 307075,
+    "sha256_12": "03c4866dde9f"
+  },
+  {
+    "label": "Q2 P0 4-Domain OOD Transfer (160)",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/p0-ood/runs.jsonl",
+    "exists": true,
+    "rows": 960,
+    "bytes": 610288,
+    "sha256_12": "17ffb2611789"
+  },
+  {
+    "label": "Q1/Q2 P1 Atomic Trigger (180)",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/p1-eval/runs.jsonl",
+    "exists": true,
+    "rows": 600,
+    "bytes": 2527037,
+    "sha256_12": "9cdf32acded4"
+  },
+  {
+    "label": "Q5 Visual Single-Turn Matched (204)",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/c1b-atomic-matched/runs.jsonl",
+    "exists": true,
+    "rows": 204,
+    "bytes": 94085,
+    "sha256_12": "6541ad6ccfd3"
+  },
+  {
+    "label": "Q5 Visual Rolling Closed Loop (120)",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/c1b-closed-loop-64/runs.jsonl",
+    "exists": true,
+    "rows": 120,
+    "bytes": 196065,
+    "sha256_12": "1bae6cc6a082"
+  },
+  {
+    "label": "Q5 Native Capability Slotted Probes (15)",
+    "location": "repo",
+    "rel_path": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/summary.json",
+    "exists": true,
+    "rows": 15,
+    "bytes": 23992,
+    "sha256_12": "a03c51e494b0"
+  },
+  {
+    "label": "Q1/Q5 Placeholder vs Tail mmproj Probe (6)",
+    "location": "repo",
+    "rel_path": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/placeholder-mmproj-probe/summary.json",
+    "exists": true,
+    "rows": 6,
+    "bytes": 1484,
+    "sha256_12": "f9731b80e21c"
+  },
+  {
+    "label": "Q6 P2 Free-Form CoT Deadlines (80)",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/p2-eval/paired/runs.jsonl",
+    "exists": true,
+    "rows": 260,
+    "bytes": 2318466,
+    "sha256_12": "954f5f5f1e39"
+  },
+  {
+    "label": "Q6 P3-v2 Sandbox 24.0 s Tier",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/p3v2-sandbox-24000/sandbox/sandbox-summary.json",
+    "exists": true,
+    "rows": 64,
+    "bytes": 7746,
+    "sha256_12": "1d3e8bc9d0dc"
+  },
+  {
+    "label": "Q6 P3-v2 Sandbox 15.4 s Tier",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/p3v2-sandbox-15400/sandbox/sandbox-summary.json",
+    "exists": true,
+    "rows": 64,
+    "bytes": 7719,
+    "sha256_12": "98e12b2a9f74"
+  },
+  {
+    "label": "Q6 P3-v2 Sandbox 12.0 s Tier",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/p3v2-sandbox-12000/sandbox/sandbox-summary.json",
+    "exists": true,
+    "rows": 64,
+    "bytes": 7706,
+    "sha256_12": "322012384534"
+  },
+  {
+    "label": "Q6 P3-v2 Sandbox 7.7 s Tier",
+    "location": "workstation",
+    "rel_path": "$VL_ROOT/p3v2-sandbox-7700/sandbox/sandbox-summary.json",
+    "exists": true,
+    "rows": 64,
+    "bytes": 7715,
+    "sha256_12": "749e5d316dc5"
+  },
+  {
+    "label": "Q5 Phase E Showdown II (72)",
+    "location": "repo",
+    "rel_path": "artifacts/research/phase-e/stage3-blind-showdown/runs.jsonl",
+    "exists": true,
+    "rows": 72,
+    "bytes": 81167,
+    "sha256_12": "01235967d8e1"
+  },
+  {
+    "label": "Q3/Q5 Phase F Suite F-A (120+5)",
+    "location": "repo",
+    "rel_path": "artifacts/research/phase-f/suite-fa-showdown2-5arm/runs.jsonl",
+    "exists": true,
+    "rows": 125,
+    "bytes": 305307,
+    "sha256_12": "ac8783478154"
+  },
+  {
+    "label": "Q3 Phase F 2x2 Microbench (144)",
+    "location": "repo",
+    "rel_path": "artifacts/research/phase-f/fusion-2x2-microbench/runs.jsonl",
+    "exists": true,
+    "rows": 148,
+    "bytes": 54782,
+    "sha256_12": "b525037951cb"
+  }
+]

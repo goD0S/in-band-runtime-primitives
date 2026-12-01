@@ -1,0 +1,89 @@
+{
+  "slot_dir": "artifacts/research/lfm3-omni-2b/phase-d-reserved-slot-125033-v3",
+  "deadline_ms": 3500.0,
+  "total_records": 108,
+  "by_track_and_arm": {
+    "E1": {
+      "a3plus_host_atomic": {
+        "n": 20,
+        "correct_within_deadline": 5,
+        "correct_any_time": 7,
+        "deadline_misses": 4,
+        "invalid_parse": 9,
+        "triggered_or_called": 20,
+        "commit_ms_p50": 2437.64,
+        "commit_ms_p95": 6040.93,
+        "trigger_ms_p50": null,
+        "inject_or_tool_ms_p50": 0.0,
+        "last_read_to_commit_p50": 0.0
+      },
+      "a4_tool_call_kv": {
+        "n": 20,
+        "correct_within_deadline": 0,
+        "correct_any_time": 2,
+        "deadline_misses": 3,
+        "invalid_parse": 2,
+        "triggered_or_called": 0,
+        "commit_ms_p50": 1900.09,
+        "commit_ms_p95": 4206.69,
+        "trigger_ms_p50": null,
+        "inject_or_tool_ms_p50": null,
+        "last_read_to_commit_p50": 1900.09
+      },
+      "a5_inband_rpi": {
+        "n": 20,
+        "correct_within_deadline": 7,
+        "correct_any_time": 7,
+        "deadline_misses": 1,
+        "invalid_parse": 0,
+        "triggered_or_called": 8,
+        "commit_ms_p50": 2023.21,
+        "commit_ms_p95": 3097.55,
+        "trigger_ms_p50": 334.62,
+        "inject_or_tool_ms_p50": 163.85,
+        "last_read_to_commit_p50": 1808.12
+      }
+    },
+    "E2": {
+      "a1_prefill_frozen": {
+        "n": 16,
+        "correct_within_deadline": 6,
+        "correct_any_time": 6,
+        "deadline_misses": 0,
+        "invalid_parse": 2,
+        "triggered_or_called": 0,
+        "commit_ms_p50": 1335.53,
+        "commit_ms_p95": 2240.95,
+        "trigger_ms_p50": null,
+        "inject_or_tool_ms_p50": 0.0,
+        "last_read_to_commit_p50": 1335.53
+      },
+      "a4_tool_call_kv": {
+        "n": 16,
+        "correct_within_deadline": 0,
+        "correct_any_time": 0,
+        "deadline_misses": 0,
+        "invalid_parse": 3,
+        "triggered_or_called": 0,
+        "commit_ms_p50": 1158.12,
+        "commit_ms_p95": 2086.13,
+        "trigger_ms_p50": null,
+        "inject_or_tool_ms_p50": null,
+        "last_read_to_commit_p50": 1158.12
+      },
+      "a5_inband_rpi": {
+        "n": 16,
+        "correct_within_deadline": 7,
+        "correct_any_time": 7,
+        "deadline_misses": 0,
+        "invalid_parse": 2,
+        "triggered_or_called": 13,
+        "commit_ms_p50": 1325.02,
+        "commit_ms_p95": 2278.97,
+        "trigger_ms_p50": 270.73,
+        "inject_or_tool_ms_p50": 142.34,
+        "last_read_to_commit_p50": 1104.91
+      }
+    }
+  }
+}

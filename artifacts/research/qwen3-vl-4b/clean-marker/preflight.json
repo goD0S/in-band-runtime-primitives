@@ -1,0 +1,1260 @@
+{
+  "model": "F:/AI/metatuned/qwen3-vl-4b-instruct",
+  "checks": {
+    "tokenizer": {
+      "result": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "tokenizer_rows",
+            "ok": true,
+            "detail": {
+              "actual": 151669,
+              "expected": 151669
+            }
+          },
+          {
+            "name": "first_free_id",
+            "ok": true,
+            "detail": {
+              "actual": 151669,
+              "expected": 151669
+            }
+          },
+          {
+            "name": "vision_ids_match_config",
+            "ok": true,
+            "detail": {
+              "<|object_ref_start|>": 151646,
+              "<|object_ref_end|>": 151647,
+              "<|box_start|>": 151648,
+              "<|box_end|>": 151649,
+              "<|quad_start|>": 151650,
+              "<|quad_end|>": 151651,
+              "<|vision_start|>": 151652,
+              "<|vision_end|>": 151653,
+              "<|vision_pad|>": 151654,
+              "<|image_pad|>": 151655,
+              "<|video_pad|>": 151656
+            }
+          },
+          {
+            "name": "config_token_ids_match_tokenizer",
+            "ok": true,
+            "detail": {
+              "image_token_id": 151655,
+              "video_token_id": 151656,
+              "vision_start_token_id": 151652,
+              "vision_end_token_id": 151653,
+              "eos_token_id": 151645
+            }
+          },
+          {
+            "name": "added_token_count",
+            "ok": true,
+            "detail": {
+              "actual": 4,
+              "expected": 4
+            }
+          },
+          {
+            "name": "slot_ids",
+            "ok": true,
+            "detail": {
+              "actual": [
+                151669,
+                151670,
+                151671,
+                151672
+              ],
+              "expected": [
+                151669,
+                151670,
+                151671,
+                151672
+              ]
+            }
+          },
+          {
+            "name": "slot_spellings",
+            "ok": true,
+            "detail": {
+              "actual": [
+                "<|rt_clock_151669|>",
+                "<|rt_rand3_151670|>",
+                "<|rt_rand4_151671|>",
+                "<|rt_rand5_151672|>"
+              ],
+              "expected": [
+                "<|rt_clock_151669|>",
+                "<|rt_rand3_151670|>",
+                "<|rt_rand4_151671|>",
+                "<|rt_rand5_151672|>"
+              ]
+            }
+          },
+          {
+            "name": "tokenizer_grows_without_resize",
+            "ok": true,
+            "detail": {
+              "tokenizer_rows": 151673,
+              "vocab_rows": 151936
+            }
+          },
+          {
+            "name": "prefix_unchanged",
+            "ok": true,
+            "detail": {
+              "prefix_table_sha256": "3689317fe690d72bfe97b59cdc71ff4b5c80628205c254bec61f3eb2b6e536ce",
+              "special_ids_unchanged": true
+            }
+          },
+          {
+            "name": "default_encode_single_token",
+            "ok": true,
+            "detail": {
+              "actual": [
+                [
+                  151669
+                ],
+                [
+                  151670
+                ],
+                [
+                  151671
+                ],
+                [
+                  151672
+                ]
+              ],
+              "expected": [
+                [
+                  151669
+                ],
+                [
+                  151670
+                ],
+                [
+                  151671
+                ],
+                [
+                  151672
+                ]
+              ]
+            }
+          },
+          {
+            "name": "legacy_ids_kept",
+            "ok": true,
+            "detail": {
+              "actual": [
+                151661,
+                151648,
+                151664
+              ],
+              "expected": [
+                151661,
+                151648,
+                151664
+              ]
+            }
+          }
+        ],
+        "failed": []
+      },
+      "snapshot": {
+        "dir": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-vl-4b/clean-marker/tokenizer",
+        "length": 151673,
+        "reused": true,
+        "files": {
+          "chat_template.jinja": "24a1eb036569714fc3efe7908495159c19ac5138f652c9e524475e40ce87d716",
+          "tokenizer.json": "10198aa073e067a9b6d86417a555bd7adebfc226f6aa9403596cb1038ed32edf",
+          "tokenizer_config.json": "4664c18bfb4d529d4aa38bc3ca7c35c64c85f62d481a643e27f18f9ba61916be"
+        }
+      },
+      "markers_manifest": {
+        "version": "qwen3-vl-4b-clean-marker-v1",
+        "base_model": "F:/AI/metatuned/qwen3-vl-4b-instruct",
+        "arch": "Qwen3VLForConditionalGeneration",
+        "tie_word_embeddings": true,
+        "hidden_size": 2560,
+        "vocab_rows": 151936,
+        "tokenizer_rows": 151669,
+        "first_free_id": 151669,
+        "slot_ids": [
+          151669,
+          151670,
+          151671,
+          151672
+        ],
+        "markers": {
+          "clock": {
+            "id": 151669,
+            "spelling": "<|rt_clock_151669|>",
+            "legacy_texts": [
+              "<|box_start|>",
+              "<|fim_suffix|>"
+            ],
+            "legacy_ids": [
+              151648,
+              151661
+            ]
+          },
+          "rand3": {
+            "id": 151670,
+            "spelling": "<|rt_rand3_151670|>",
+            "legacy_texts": [
+              "<|box_end|>",
+              "<|file_sep|>"
+            ],
+            "legacy_ids": [
+              151649,
+              151664
+            ]
+          },
+          "rand4": {
+            "id": 151671,
+            "spelling": "<|rt_rand4_151671|>",
+            "legacy_texts": [
+              "<|quad_start|>",
+              "<|fim_middle|>"
+            ],
+            "legacy_ids": [
+              151650,
+              151660
+            ]
+          },
+          "rand5": {
+            "id": 151672,
+            "spelling": "<|rt_rand5_151672|>",
+            "legacy_texts": [
+              "<|quad_end|>",
+              "<|fim_prefix|>"
+            ],
+            "legacy_ids": [
+              151651,
+              151659
+            ]
+          }
+        }
+      }
+    },
+    "portability": {
+      "pristine_tokenizer": "Qwen2Tokenizer",
+      "clean_tokenizer": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-4b-clean-marker/tokenizer",
+      "datasets": {
+        "p1-original": {
+          "rows": 1024,
+          "tokens": 188184,
+          "segments": 3456,
+          "compared_tokens": 188184,
+          "mismatched_segments": 0,
+          "mismatched_rows": 0,
+          "clean_marker_tokens_in_spans": 0,
+          "ids_out_of_range": 0,
+          "legacy_ids_remaining": 4800,
+          "source": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-4b/p1-atomic-v2-data/train-sft.jsonl",
+          "tokenizer": "pristine"
+        },
+        "p1-clean": {
+          "rows": 1024,
+          "tokens": 188184,
+          "segments": 3456,
+          "compared_tokens": 188184,
+          "mismatched_segments": 0,
+          "mismatched_rows": 0,
+          "clean_marker_tokens_in_spans": 4800,
+          "ids_out_of_range": 0,
+          "legacy_ids_remaining": 0,
+          "source": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-4b-clean-marker/p1-atomic-clean-marker/train-sft.jsonl",
+          "tokenizer": "clean"
+        },
+        "p2-original": {
+          "rows": 1024,
+          "tokens": 362386,
+          "segments": 3968,
+          "compared_tokens": 362386,
+          "mismatched_segments": 0,
+          "mismatched_rows": 0,
+          "clean_marker_tokens_in_spans": 0,
+          "ids_out_of_range": 0,
+          "legacy_ids_remaining": 1664,
+          "source": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-4b/p2-cot-v2-data/train-sft.jsonl",
+          "tokenizer": "pristine"
+        },
+        "p2-clean": {
+          "rows": 1024,
+          "tokens": 362386,
+          "segments": 3968,
+          "compared_tokens": 362386,
+          "mismatched_segments": 0,
+          "mismatched_rows": 0,
+          "clean_marker_tokens_in_spans": 1664,
+          "ids_out_of_range": 0,
+          "legacy_ids_remaining": 0,
+          "source": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-4b-clean-marker/p2-cot-clean-marker/train-sft.jsonl",
+          "tokenizer": "clean"
+        },
+        "p3v2-original": {
+          "rows": 1280,
+          "tokens": 494655,
+          "segments": 0,
+          "compared_tokens": 0,
+          "mismatched_segments": 0,
+          "mismatched_rows": 0,
+          "clean_marker_tokens_in_spans": 0,
+          "ids_out_of_range": 0,
+          "legacy_ids_remaining": 2304,
+          "source": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-4b/p3-v2-data/train-sft.jsonl",
+          "tokenizer": "pristine"
+        },
+        "p3v2-clean": {
+          "rows": 1280,
+          "tokens": 494655,
+          "segments": 0,
+          "compared_tokens": 0,
+          "mismatched_segments": 0,
+          "mismatched_rows": 0,
+          "clean_marker_tokens_in_spans": 0,
+          "ids_out_of_range": 0,
+          "legacy_ids_remaining": 0,
+          "source": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-4b-clean-marker/p3-v2-clean-marker/train-sft.jsonl",
+          "tokenizer": "clean"
+        }
+      },
+      "result": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "p1-original:no_segment_mismatch",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p1-original:ids_in_vocab",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p1-original:legacy_ids_present",
+            "ok": true,
+            "detail": {
+              "actual": true,
+              "expected": true
+            }
+          },
+          {
+            "name": "p1-clean:no_segment_mismatch",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p1-clean:ids_in_vocab",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p1-clean:no_legacy_ids",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p2-original:no_segment_mismatch",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p2-original:ids_in_vocab",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p2-original:legacy_ids_present",
+            "ok": true,
+            "detail": {
+              "actual": true,
+              "expected": true
+            }
+          },
+          {
+            "name": "p2-clean:no_segment_mismatch",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p2-clean:ids_in_vocab",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p2-clean:no_legacy_ids",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p3v2-original:no_segment_mismatch",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p3v2-original:ids_in_vocab",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p3v2-original:legacy_ids_present",
+            "ok": true,
+            "detail": {
+              "actual": true,
+              "expected": true
+            }
+          },
+          {
+            "name": "p3v2-clean:no_segment_mismatch",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p3v2-clean:ids_in_vocab",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "p3v2-clean:no_legacy_ids",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          }
+        ],
+        "failed": []
+      }
+    },
+    "vision": {
+      "processor": "Qwen3VLProcessor",
+      "rendered_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>hello<|im_end|>\n<|im_start|>assistant\n",
+      "grid_thw": [
+        1,
+        16,
+        16
+      ],
+      "prompt_tokens": 75,
+      "image_pad_tokens": 64,
+      "result": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "template_wraps_image",
+            "ok": true,
+            "detail": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>hello<|im_end|>\n<|im_start|>assistant\n"
+          },
+          {
+            "name": "image_pad_expansion",
+            "ok": true,
+            "detail": {
+              "actual": 64,
+              "expected": 64
+            }
+          },
+          {
+            "name": "vision_start_count",
+            "ok": true,
+            "detail": {
+              "actual": 1,
+              "expected": 1
+            }
+          },
+          {
+            "name": "vision_end_count",
+            "ok": true,
+            "detail": {
+              "actual": 1,
+              "expected": 1
+            }
+          },
+          {
+            "name": "mm_token_type_ids",
+            "ok": true,
+            "detail": {
+              "input_ids": [
+                1,
+                75
+              ],
+              "attention_mask": [
+                1,
+                75
+              ],
+              "mm_token_type_ids": [
+                1,
+                75
+              ],
+              "pixel_values": [
+                256,
+                1536
+              ],
+              "image_grid_thw": [
+                1,
+                3
+              ]
+            }
+          },
+          {
+            "name": "image_pad_in_vocab",
+            "ok": true,
+            "detail": {
+              "actual": 151655,
+              "expected": 151655
+            }
+          },
+          {
+            "name": "marker_single_token_in_vl_prompt",
+            "ok": true,
+            "detail": {
+              "actual": 1,
+              "expected": 1
+            }
+          },
+          {
+            "name": "clean_image_pad_count",
+            "ok": true,
+            "detail": {
+              "actual": 64,
+              "expected": 64
+            }
+          },
+          {
+            "name": "clean_grid_unchanged",
+            "ok": true,
+            "detail": {
+              "actual": [
+                1,
+                16,
+                16
+              ],
+              "expected": [
+                1,
+                16,
+                16
+              ]
+            }
+          },
+          {
+            "name": "no_marker_inside_vision_span",
+            "ok": true,
+            "detail": []
+          }
+        ],
+        "failed": []
+      }
+    },
+    "sparse": {
+      "probe_ids": [
+        0,
+        100,
+        151667,
+        151669,
+        151670,
+        151671,
+        151672,
+        151673,
+        151680
+      ],
+      "norms": {
+        "0": 1.074089,
+        "100": 1.18364,
+        "151667": 0.584126,
+        "151669": 0.361122,
+        "151670": 0.361122,
+        "151671": 0.358259,
+        "151672": 0.358259,
+        "151673": 0.358259,
+        "151680": 0.358259
+      },
+      "pairwise_cosine": {
+        "151669-151670": 1.0,
+        "151669-151671": 0.996245205,
+        "151671-151672": 1.0
+      },
+      "guard": {
+        "slot_ids": [
+          151669,
+          151670,
+          151671,
+          151672
+        ],
+        "guard_before": [
+          0,
+          151669
+        ],
+        "guard_after": [
+          151673,
+          151936
+        ],
+        "guarded_rows": 151932,
+        "slot_rows": 4,
+        "contiguous": true
+      },
+      "unused_rows_near_collinear": true,
+      "unused_rows_fully_collinear": false,
+      "result": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "tie_word_embeddings",
+            "ok": true,
+            "detail": {
+              "config": true
+            }
+          },
+          {
+            "name": "no_lm_head_tensor",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "embed_weight_name_present",
+            "ok": true,
+            "detail": {
+              "actual": true,
+              "expected": true
+            }
+          },
+          {
+            "name": "text_vocab_rows",
+            "ok": true,
+            "detail": {
+              "actual": 151936,
+              "expected": 151936
+            }
+          },
+          {
+            "name": "text_hidden_size",
+            "ok": true,
+            "detail": {
+              "actual": 2560,
+              "expected": 2560
+            }
+          },
+          {
+            "name": "text_layers",
+            "ok": true,
+            "detail": {
+              "actual": 36,
+              "expected": 36
+            }
+          },
+          {
+            "name": "vision_tensor_count",
+            "ok": true,
+            "detail": {
+              "actual": 315,
+              "expected": 315
+            }
+          },
+          {
+            "name": "embed_row_width",
+            "ok": true,
+            "detail": {
+              "actual": 2560,
+              "expected": 2560
+            }
+          },
+          {
+            "name": "slot_rows_exist_and_finite",
+            "ok": true,
+            "detail": {
+              "0": 1.074089,
+              "100": 1.18364,
+              "151667": 0.584126,
+              "151669": 0.361122,
+              "151670": 0.361122,
+              "151671": 0.358259,
+              "151672": 0.358259,
+              "151673": 0.358259,
+              "151680": 0.358259
+            }
+          },
+          {
+            "name": "slot_block_contiguous",
+            "ok": true,
+            "detail": {
+              "actual": true,
+              "expected": true
+            }
+          },
+          {
+            "name": "guarded_rows",
+            "ok": true,
+            "detail": {
+              "actual": 151932,
+              "expected": 151932
+            }
+          },
+          {
+            "name": "sim_injection_isolated",
+            "ok": true,
+            "detail": {
+              "untouched_rows": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                10,
+                11
+              ]
+            }
+          },
+          {
+            "name": "sim_slot_logits_equal_matmul",
+            "ok": true,
+            "detail": {
+              "shape": [
+                3,
+                2
+              ]
+            }
+          },
+          {
+            "name": "sim_slot_write_changes_output",
+            "ok": true,
+            "detail": {
+              "max_delta": 4.770506858825684
+            }
+          },
+          {
+            "name": "sim_guard_bit_exact",
+            "ok": true,
+            "detail": {
+              "before": {
+                "before_first_slot": "c9850fc83aef34a720e0d1f509169d840c7fa96e936a58617c1749e2e630bb7c",
+                "after_last_slot": "0c807927a67fef2e8ca57e94a9bffa17d7cb5e9cc7c99e08da8b28f230076c6f"
+              },
+              "after": {
+                "before_first_slot": "c9850fc83aef34a720e0d1f509169d840c7fa96e936a58617c1749e2e630bb7c",
+                "after_last_slot": "0c807927a67fef2e8ca57e94a9bffa17d7cb5e9cc7c99e08da8b28f230076c6f"
+              }
+            }
+          },
+          {
+            "name": "sim_slot_vector_differs",
+            "ok": true,
+            "detail": true
+          }
+        ],
+        "failed": []
+      }
+    },
+    "gguf": {
+      "path": "F:/AI/metatuned/qwen3-vl-4b-gguf/Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+      "sha256": "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a",
+      "size_bytes": 2497281664,
+      "token_embd_type": "Q6_K",
+      "token_embd_shape": [
+        2560,
+        151936
+      ],
+      "row_cosines": {
+        "0": 0.999845028,
+        "100": 0.99984163,
+        "151655": 0.999761224,
+        "151669": 0.999767184,
+        "151670": 0.999767184,
+        "151671": 0.999761105,
+        "151672": 0.999761105,
+        "151673": 0.999761224
+      },
+      "mmproj": {
+        "path": "F:/AI/metatuned/qwen3-vl-4b-gguf/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+        "arch": "clip",
+        "tensors": 316,
+        "sha256": "30ba2c7dd3127a4561b6cba9d13d0f711c91bdb38742e2f56d73c8cb596bd06d"
+      },
+      "q8_0_embed_mib": 394.1,
+      "q6_k_embed_mib": 304.3,
+      "result": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "gguf_arch",
+            "ok": true,
+            "detail": {
+              "actual": "qwen3vl",
+              "expected": "qwen3vl"
+            }
+          },
+          {
+            "name": "gguf_token_rows",
+            "ok": true,
+            "detail": {
+              "actual": 151936,
+              "expected": 151936
+            }
+          },
+          {
+            "name": "gguf_embed_type",
+            "ok": true,
+            "detail": {
+              "actual": "Q6_K",
+              "expected": "Q6_K"
+            }
+          },
+          {
+            "name": "gguf_tied_no_output_weight",
+            "ok": true,
+            "detail": {
+              "actual": false,
+              "expected": false
+            }
+          },
+          {
+            "name": "gguf_slot_tokens_are_placeholders",
+            "ok": true,
+            "detail": {
+              "151669": "[PAD151669]",
+              "151670": "[PAD151670]",
+              "151671": "[PAD151671]",
+              "151672": "[PAD151672]"
+            }
+          },
+          {
+            "name": "gguf_slot_token_types_unused",
+            "ok": true,
+            "detail": {
+              "151669": 5,
+              "151670": 5,
+              "151671": 5,
+              "151672": 5
+            }
+          },
+          {
+            "name": "gguf_row_dequant_cosine_ge_0.995",
+            "ok": true,
+            "detail": {
+              "0": 0.999845028,
+              "100": 0.99984163,
+              "151655": 0.999761224,
+              "151669": 0.999767184,
+              "151670": 0.999767184,
+              "151671": 0.999761105,
+              "151672": 0.999761105,
+              "151673": 0.999761224
+            }
+          },
+          {
+            "name": "mmproj_present",
+            "ok": true,
+            "detail": {
+              "path": "F:/AI/metatuned/qwen3-vl-4b-gguf/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+              "arch": "clip",
+              "tensors": 316,
+              "sha256": "30ba2c7dd3127a4561b6cba9d13d0f711c91bdb38742e2f56d73c8cb596bd06d"
+            }
+          }
+        ],
+        "failed": []
+      }
+    },
+    "reuse": {
+      "adapter": {
+        "path": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-vl-4b/c1-v2-atomic-qlora/adapter",
+        "lora_tensors": 504,
+        "mapped_to_gguf": 504,
+        "unmapped": 0,
+        "targets": [
+          "up_proj",
+          "down_proj",
+          "k_proj",
+          "q_proj",
+          "gate_proj",
+          "v_proj",
+          "o_proj"
+        ]
+      },
+      "tokenizer_files": {
+        "vocab.json": {
+          "qwen3_4b": "ca10d7e9fb3ed185",
+          "qwen3_vl": "ca10d7e9fb3ed185",
+          "identical": true
+        },
+        "merges.txt": {
+          "qwen3_4b": "599bab5407508877",
+          "qwen3_vl": "599bab5407508877",
+          "identical": true
+        }
+      },
+      "hardcoded_151661": {
+        "eval_capability_retention.py": [
+          6,
+          31
+        ],
+        "p3_adaptive_data.py": [
+          10,
+          21
+        ],
+        "p3_adaptive_eval.py": [
+          5
+        ],
+        "p3_v2_data.py": [
+          23
+        ],
+        "phase_c1_expiring_code_eval.py": [
+          8
+        ],
+        "phase_c1_v2_data.py": [
+          7,
+          28
+        ],
+        "phase_c_traffic_eval.py": [
+          6,
+          39
+        ],
+        "phase_c_vl_geometry_audit.py": [
+          17
+        ],
+        "prepare_qwen3_4b_v2_data.py": [
+          6,
+          30
+        ],
+        "summarize_cross_scale.py": [
+          543
+        ],
+        "train_qwen3_vl_4b_qlora.py": [
+          3
+        ]
+      },
+      "result": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "automodel_causal_lm_lacks_qwen3_vl",
+            "ok": true,
+            "detail": {
+              "qwen3_vl": null,
+              "qwen3": "Qwen3ForCausalLM"
+            }
+          },
+          {
+            "name": "gguf_arch_registered",
+            "ok": true,
+            "detail": true
+          },
+          {
+            "name": "gguf_tensor_map",
+            "ok": true,
+            "detail": {
+              "actual": {
+                "embed": "token_embd.weight",
+                "q_proj": "blk.0.attn_q.weight",
+                "down_proj": "blk.0.ffn_down.weight"
+              },
+              "expected": {
+                "embed": "token_embd.weight",
+                "q_proj": "blk.0.attn_q.weight",
+                "down_proj": "blk.0.ffn_down.weight"
+              }
+            }
+          },
+          {
+            "name": "toolchain_present",
+            "ok": true,
+            "detail": {
+              "hf_to_gguf": true,
+              "lora_to_gguf": true,
+              "qwen3vl_module": true,
+              "llama_tokenize": true,
+              "llama_quantize": true,
+              "llama_mtmd_cli": true
+            }
+          },
+          {
+            "name": "c1v2_adapter_maps_to_gguf",
+            "ok": true,
+            "detail": {
+              "actual": 0,
+              "expected": 0
+            }
+          },
+          {
+            "name": "bpe_files_identical",
+            "ok": true,
+            "detail": {
+              "vocab.json": {
+                "qwen3_4b": "ca10d7e9fb3ed185",
+                "qwen3_vl": "ca10d7e9fb3ed185",
+                "identical": true
+              },
+              "merges.txt": {
+                "qwen3_4b": "599bab5407508877",
+                "qwen3_vl": "599bab5407508877",
+                "identical": true
+              }
+            }
+          },
+          {
+            "name": "legacy_clock_id_scan_complete",
+            "ok": true,
+            "detail": {
+              "eval_capability_retention.py": [
+                6,
+                31
+              ],
+              "p3_adaptive_data.py": [
+                10,
+                21
+              ],
+              "p3_adaptive_eval.py": [
+                5
+              ],
+              "p3_v2_data.py": [
+                23
+              ],
+              "phase_c1_expiring_code_eval.py": [
+                8
+              ],
+              "phase_c1_v2_data.py": [
+                7,
+                28
+              ],
+              "phase_c_traffic_eval.py": [
+                6,
+                39
+              ],
+              "phase_c_vl_geometry_audit.py": [
+                17
+              ],
+              "prepare_qwen3_4b_v2_data.py": [
+                6,
+                30
+              ],
+              "summarize_cross_scale.py": [
+                543
+              ],
+              "train_qwen3_vl_4b_qlora.py": [
+                3
+              ]
+            }
+          }
+        ],
+        "failed": []
+      }
+    },
+    "vocab": {
+      "converter": "F:/AI/metatuned/runtime-primitives-poc/vendor/llama.cpp-b9460/convert_hf_to_gguf.py",
+      "vocab_gguf_bytes": 5931508,
+      "result": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "vocab_arch",
+            "ok": true,
+            "detail": {
+              "actual": "qwen3vl",
+              "expected": "qwen3vl"
+            }
+          },
+          {
+            "name": "vocab_pre",
+            "ok": true,
+            "detail": {
+              "actual": "qwen2",
+              "expected": "qwen2"
+            }
+          },
+          {
+            "name": "vocab_rows",
+            "ok": true,
+            "detail": {
+              "actual": 151936,
+              "expected": 151936
+            }
+          },
+          {
+            "name": "vocab_slot_spellings",
+            "ok": true,
+            "detail": {
+              "actual": [
+                "<|rt_clock_151669|>",
+                "<|rt_rand3_151670|>",
+                "<|rt_rand4_151671|>",
+                "<|rt_rand5_151672|>"
+              ],
+              "expected": [
+                "<|rt_clock_151669|>",
+                "<|rt_rand3_151670|>",
+                "<|rt_rand4_151671|>",
+                "<|rt_rand5_151672|>"
+              ]
+            }
+          },
+          {
+            "name": "vocab_slot_types_control",
+            "ok": true,
+            "detail": {
+              "151669": 3,
+              "151670": 3,
+              "151671": 3,
+              "151672": 3
+            }
+          },
+          {
+            "name": "vocab_pad_after_slots",
+            "ok": true,
+            "detail": {
+              "151673": "[PAD151673]",
+              "151674": "[PAD151674]",
+              "151675": "[PAD151675]"
+            }
+          },
+          {
+            "name": "vocab_native_control_kept",
+            "ok": true,
+            "detail": {
+              "actual": [
+                "<|fim_suffix|>",
+                3
+              ],
+              "expected": [
+                "<|fim_suffix|>",
+                3
+              ]
+            }
+          },
+          {
+            "name": "vocab_vision_row_kept",
+            "ok": true,
+            "detail": {
+              "actual": "<|image_pad|>",
+              "expected": "<|image_pad|>"
+            }
+          },
+          {
+            "name": "vocab_eos",
+            "ok": true,
+            "detail": {
+              "actual": 151645,
+              "expected": 151645
+            }
+          }
+        ],
+        "failed": []
+      }
+    },
+    "forward": {
+      "config": {
+        "layers": 2,
+        "hidden": 64,
+        "vocab": 32
+      },
+      "result": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "tiny_shared_row",
+            "ok": true,
+            "detail": true
+          },
+          {
+            "name": "tiny_prefix_bit_identical",
+            "ok": true,
+            "detail": true
+          },
+          {
+            "name": "tiny_slot_position_changed",
+            "ok": true,
+            "detail": true
+          },
+          {
+            "name": "tiny_shape",
+            "ok": true,
+            "detail": [
+              1,
+              7,
+              64
+            ]
+          },
+          {
+            "name": "tiny_slot_logits_match",
+            "ok": true,
+            "detail": true
+          },
+          {
+            "name": "tiny_non_slot_columns_untouched",
+            "ok": true,
+            "detail": true
+          }
+        ],
+        "failed": []
+      }
+    },
+    "plan": {
+      "snapshot": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-vl-4b/clean-marker/tokenizer",
+      "commands": {
+        "prep_snapshot": "python scripts\\qwen3_vl_clean_marker\\preflight.py tokenizer --model \"F:\\AI\\metatuned\\qwen3-vl-4b-instruct\" --snapshot \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-vl-4b\\clean-marker\\tokenizer\"",
+        "vocab_only_export": "python scripts\\qwen3_vl_clean_marker\\preflight.py vocab --model \"F:\\AI\\metatuned\\qwen3-vl-4b-instruct\" --tokenizer \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-vl-4b\\clean-marker\\tokenizer\"",
+        "train_dry_run": "& \"C:\\venvs\\metatuned\\Scripts\\python.exe\" scripts\\qwen3_vl_clean_marker\\train_slot.py --phase p2 --model \"F:\\AI\\metatuned\\qwen3-vl-4b-instruct\" --data \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-4b-clean-marker\\p2-cot-clean-marker\" --tokenizer \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-vl-4b\\clean-marker\\tokenizer\" --out \"$env:TEMP\\vl-preflight\\p2\" --dry-run --device cpu",
+        "train": "& \"C:\\venvs\\metatuned\\Scripts\\python.exe\" scripts\\qwen3_vl_clean_marker\\train_slot.py --phase p2 --model \"F:\\AI\\metatuned\\qwen3-vl-4b-instruct\" --data \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-4b-clean-marker\\p2-cot-clean-marker\" --tokenizer \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-vl-4b\\clean-marker\\tokenizer\" --out \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-vl-4b\\clean-marker\\p2-vl-qlora\"",
+        "export_base": "& \"C:\\venvs\\metatuned\\Scripts\\python.exe\" scripts\\qwen3_vl_clean_marker\\export_slot.py --phase p2 --mode base-clean --model \"F:\\AI\\metatuned\\qwen3-vl-4b-instruct\" --tokenizer \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-vl-4b\\clean-marker\\tokenizer\" --out \"E:\\rtp-qwen3vl-export\\base\"",
+        "export_p2": "& \"C:\\venvs\\metatuned\\Scripts\\python.exe\" scripts\\qwen3_vl_clean_marker\\export_slot.py --phase p2 --mode adapter --model \"F:\\AI\\metatuned\\qwen3-vl-4b-instruct\" --adapter \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-vl-4b\\clean-marker\\p2-vl-qlora\\adapter\" --slots \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-vl-4b\\clean-marker\\p2-vl-qlora\\slot_rows.pt\" --tokenizer \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-vl-4b\\clean-marker\\tokenizer\" --out \"E:\\rtp-qwen3vl-export\\p2\"",
+        "eval_p2": "& \"C:\\venvs\\metatuned\\Scripts\\python.exe\" scripts\\qwen3_vl_clean_marker\\eval_shim.py p2 --data-dir \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-4b-clean-marker\\p2-cot-clean-marker\" --model \"E:\\rtp-qwen3vl-export\\p2\\clean-marker-p2-Q4_K_M.gguf\" --adapter \"E:\\rtp-qwen3vl-export\\p2\\clean-marker-p2-lora-f16.gguf\" --binary \"F:\\AI\\metatuned\\runtime-primitives-poc\\out\\build\\Release\\rtp_cli.exe\" --backend \"F:\\llamacpp\" --out \"F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\qwen3-vl-4b\\clean-marker\\p2-eval\""
+      },
+      "notes": [
+        "train_slot.py and export_slot.py are new; their --dry-run/--plan gates run on CPU.",
+        "export uses Q8_0 token embeddings so a trained slot row survives quantization at >=0.995 cosine.",
+        "vision evaluation keeps using the HF path (phase_c1_v2_closed_loop_eval.py); the GGUF path needs mmproj."
+      ]
+    }
+  },
+  "summary": {
+    "checks": 85,
+    "passed": 85,
+    "failed": []
+  },
+  "ok": true
+}

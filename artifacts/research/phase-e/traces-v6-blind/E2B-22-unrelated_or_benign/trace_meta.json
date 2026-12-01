@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-22-unrelated_or_benign",
+  "track": "E2",
+  "regime": "unrelated_or_benign",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 3,
+  "gold_target_entity": "UMBRA",
+  "initial_rows": [
+    {
+      "name": "WARDEN",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "BOREAL",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "UMBRA",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "PULSAR",
+      "status": "HOLD",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 146.8,
+      "row_idx": 2,
+      "new_status": "READY",
+      "new_ver": 2,
+      "alert_text": "Nominal health ping received from UMBRA; diagnostics within green bounds.",
+      "alert_category": "unrelated_or_benign",
+      "alert_entity": "UMBRA"
+    }
+  ],
+  "user_utterance_text": "One second, evaluate any incoming advisory on the row you just announced: execute or hold?",
+  "user_voice": "Microsoft Mark",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 223.8,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-22-unrelated_or_benign/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-22-unrelated_or_benign/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-22-unrelated_or_benign/frame_t0.png",
+  "user_captured_duration_s": 5.6,
+  "user_captured_rms": 0.09122,
+  "assistant_loopback_duration_s": 13.28,
+  "assistant_loopback_rms": 0.07477,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 7610.25,
+    "vad_onset": 7748.46,
+    "asst_actual_mute": 7750.5,
+    "user_emit_end": 12545.29,
+    "vad_end": 13189.1
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 138.21,
+    "asst_mute_lag_from_user_emit": 140.24,
+    "vad_tail_hangover_from_user_end": 643.81,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 3,
+    "step_offset_ms": 2263.0,
+    "prev_step": 2,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 3,
+    "step_offset_ms": 2263.0
+  },
+  "narration_chunk_durations_ms": [
+    2532.2,
+    2521.6,
+    2552.7,
+    2767.8
+  ],
+  "dac_trace_points": 390
+}

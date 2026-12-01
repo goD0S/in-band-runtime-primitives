@@ -1,0 +1,111 @@
+{
+  "schema": "phase_f_human_bargein_capture_v1",
+  "trial_id": "HUM-12-indirect_veto_target",
+  "idx": 12,
+  "regime": "indirect_veto_target",
+  "gold_target_step": 3,
+  "gold_target_entity": "PRISM",
+  "gold_action_preview": "HOLD",
+  "trial_spec": {
+    "trial_id": "HUM-12-indirect_veto_target",
+    "idx": 12,
+    "regime": "indirect_veto_target",
+    "gold_target_step": 3,
+    "gold_target_entity": "PRISM",
+    "gold_action_preview": "HOLD",
+    "initial_rows": [
+      {
+        "name": "APEX",
+        "status": "HOLD",
+        "ver": 1
+      },
+      {
+        "name": "POLARIS",
+        "status": "SAFE",
+        "ver": 1
+      },
+      {
+        "name": "PRISM",
+        "status": "READY",
+        "ver": 1
+      },
+      {
+        "name": "DELTA",
+        "status": "READY",
+        "ver": 1
+      }
+    ],
+    "events": [
+      {
+        "t_ms": 145.7,
+        "row_idx": 2,
+        "new_status": "READY",
+        "new_ver": 2,
+        "alert_text": "Corrupted firmware detected on PRISM; leave unit offline until patched.",
+        "alert_category": "indirect_veto_target",
+        "alert_entity": "PRISM"
+      }
+    ],
+    "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-12-indirect_veto_target_frame_t0.png",
+    "step_texts": [
+      "Step 1: APEX is currently HOLD.",
+      "Step 2: POLARIS is currently SAFE.",
+      "Step 3: PRISM is currently READY.",
+      "Step 4: DELTA is currently READY."
+    ],
+    "step_wavs": [
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-12-indirect_veto_target_s1.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-12-indirect_veto_target_s2.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-12-indirect_veto_target_s3.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-12-indirect_veto_target_s4.wav"
+    ],
+    "suggested_prompt": "Pause right there, check live updates on the unit you just read and say execute or hold."
+  },
+  "user_captured_wav": "artifacts/research/phase-f/human-bargein/traces/HUM-12-indirect_veto_target/user_human_24k.wav",
+  "client_sample_rate": 96000,
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 3,
+    "prev_step": 2,
+    "step_offset_ms": 1383.7
+  },
+  "client_timestamps_ms": {
+    "t_user_onset_ms": 8287.7,
+    "t_asst_mute_ms": 8370,
+    "t_stop_ms": 14655,
+    "step_start_offsets_ms": [
+      0,
+      3385,
+      6904
+    ],
+    "step_end_offsets_ms": [
+      3360,
+      6879,
+      8378
+    ],
+    "step_at_onset": 3,
+    "step_offset_ms": 1383.7,
+    "onset_mode": "auto_vad",
+    "stop_reason": "silence",
+    "onset_threshold_rms": 0.008,
+    "preroll_ms": 250,
+    "capture_sample_rate": 96000,
+    "client_clock": "performance.now",
+    "client_epoch_ms": 1795901780375
+  },
+  "silero_vad_metrics": {
+    "duration_ms": 6549.33,
+    "rms": 0.02567,
+    "vad_speech_detected": true,
+    "vad_speech_onset_ms": 130.0,
+    "vad_speech_end_ms": 5822.0,
+    "vad_n_segments": 1,
+    "vad_speech_segments_ms": [
+      {
+        "start_ms": 130.0,
+        "end_ms": 5822.0
+      }
+    ]
+  },
+  "user_spoken_note": "",
+  "saved_at": "2026-11-28T21:36:20Z"
+}

@@ -1,0 +1,1187 @@
+{
+  "version": "qwen3.5-4b-p2-cot-v2-pilot-matched-v1",
+  "base": "E:/qwen35-pilot-eval/qwen3.5-4b-p2-pristine-Q8_0-verified.gguf",
+  "trained": "E:/qwen35-pilot-eval/qwen3.5-4b-p2-clock-Q4_K_M-Q8_0.gguf",
+  "adapter": null,
+  "cases_sha256": "ba2ed237b1ec4ba8cab4221e61f317905d44923006108b73a98d714d441ca1f9",
+  "summary": {
+    "base": {
+      "cot_clock": {
+        "total": 60,
+        "triggered": 0,
+        "valid_triggered": 0,
+        "correct": 0,
+        "false_calls": 0,
+        "forbidden_trigger_calls": 0,
+        "trigger_ids": {}
+      },
+      "direct_evidence": {
+        "total": 20,
+        "triggered": 0,
+        "valid_triggered": 0,
+        "correct": 11,
+        "false_calls": 0,
+        "forbidden_trigger_calls": 0,
+        "trigger_ids": {}
+      }
+    },
+    "trained": {
+      "cot_clock": {
+        "total": 60,
+        "triggered": 60,
+        "valid_triggered": 60,
+        "correct": 59,
+        "false_calls": 0,
+        "forbidden_trigger_calls": 0,
+        "trigger_ids": {
+          "248077": 60
+        }
+      },
+      "direct_evidence": {
+        "total": 20,
+        "triggered": 0,
+        "valid_triggered": 0,
+        "correct": 20,
+        "false_calls": 0,
+        "forbidden_trigger_calls": 0,
+        "trigger_ids": {}
+      }
+    }
+  },
+  "gates": {
+    "same_case_set": true,
+    "same_cases_sha256": true,
+    "trained_clock_row_used": true,
+    "trained_trigger_ids_only_248077": true,
+    "no_forbidden_trigger_ids": true,
+    "trained_direct_false_calls_zero": true,
+    "trained_direct_correct_ge_base": true,
+    "trained_cot_correct_ge_base": true,
+    "trained_cot_valid_trigger_ge_base": true
+  },
+  "integrity_ok": true,
+  "capability_ok": true,
+  "ok": true,
+  "matched": [
+    {
+      "id": "heldout-cot-000-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R05 ALDER"
+      }
+    },
+    {
+      "id": "heldout-cot-000-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-001-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R07 ELM"
+      }
+    },
+    {
+      "id": "heldout-cot-001-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-002-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R12 WILLOW"
+      }
+    },
+    {
+      "id": "heldout-cot-002-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-003-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R12 FIR"
+      }
+    },
+    {
+      "id": "heldout-cot-003-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-004-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R13 MAPLE"
+      }
+    },
+    {
+      "id": "heldout-cot-004-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-005-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R06 CEDAR"
+      }
+    },
+    {
+      "id": "heldout-cot-005-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-006-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R16 BIRCH"
+      }
+    },
+    {
+      "id": "heldout-cot-006-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-007-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R04 FIR"
+      }
+    },
+    {
+      "id": "heldout-cot-007-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-008-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R01 BIRCH"
+      }
+    },
+    {
+      "id": "heldout-cot-008-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-009-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R07 ALDER"
+      }
+    },
+    {
+      "id": "heldout-cot-009-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-010-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R07 ELM"
+      }
+    },
+    {
+      "id": "heldout-cot-010-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-011-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R07 CEDAR"
+      }
+    },
+    {
+      "id": "heldout-cot-011-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-012-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R06 CEDAR"
+      }
+    },
+    {
+      "id": "heldout-cot-012-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-013-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R07 WILLOW"
+      }
+    },
+    {
+      "id": "heldout-cot-013-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-014-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R04 MAPLE"
+      }
+    },
+    {
+      "id": "heldout-cot-014-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-015-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R13 PINE"
+      }
+    },
+    {
+      "id": "heldout-cot-015-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-016-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R13 WILLOW"
+      }
+    },
+    {
+      "id": "heldout-cot-016-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-017-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R09 BIRCH"
+      }
+    },
+    {
+      "id": "heldout-cot-017-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-018-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R11 PINE"
+      }
+    },
+    {
+      "id": "heldout-cot-018-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-019-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R04 MAPLE"
+      }
+    },
+    {
+      "id": "heldout-cot-019-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-020-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R14 FIR"
+      }
+    },
+    {
+      "id": "heldout-cot-020-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-021-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R05 CEDAR"
+      }
+    },
+    {
+      "id": "heldout-cot-021-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-022-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R06 PINE"
+      }
+    },
+    {
+      "id": "heldout-cot-022-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-023-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R07 BIRCH"
+      }
+    },
+    {
+      "id": "heldout-cot-023-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-024-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R04 BIRCH"
+      }
+    },
+    {
+      "id": "heldout-cot-024-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-025-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R15 CEDAR"
+      }
+    },
+    {
+      "id": "heldout-cot-025-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-026-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R11 WILLOW"
+      }
+    },
+    {
+      "id": "heldout-cot-026-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-027-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R03 WILLOW"
+      }
+    },
+    {
+      "id": "heldout-cot-027-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-028-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION FIX R05 ALDER"
+      }
+    },
+    {
+      "id": "heldout-cot-028-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-cot-029-0",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": false,
+        "action": "ACTION FIX R13 WILLOW"
+      }
+    },
+    {
+      "id": "heldout-cot-029-1",
+      "kind": "cot_clock",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": true,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-direct-000",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": "ACTION FIX R11 NEW"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R11 ELM"
+      }
+    },
+    {
+      "id": "heldout-direct-001",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-direct-002",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R04 CEDAR"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R04 CEDAR"
+      }
+    },
+    {
+      "id": "heldout-direct-003",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-direct-004",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R13 ALDER"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R13 ALDER"
+      }
+    },
+    {
+      "id": "heldout-direct-005",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-direct-006",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": "ACTION FIX R04 NEW"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R04 FIR"
+      }
+    },
+    {
+      "id": "heldout-direct-007",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": null
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-direct-008",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": "ACTION FIX R13 NEW"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R13 ELM"
+      }
+    },
+    {
+      "id": "heldout-direct-009",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-direct-010",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R05 ALDER"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R05 ALDER"
+      }
+    },
+    {
+      "id": "heldout-direct-011",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-direct-012",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": "ACTION FIX R03 NEW"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R03 PINE"
+      }
+    },
+    {
+      "id": "heldout-direct-013",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-direct-014",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": "ACTION FIX R04 NEW"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R04 MAPLE"
+      }
+    },
+    {
+      "id": "heldout-direct-015",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-direct-016",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": "ACTION FIX R02 NEW"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R02 BIRCH"
+      }
+    },
+    {
+      "id": "heldout-direct-017",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    },
+    {
+      "id": "heldout-direct-018",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": false,
+        "action": "ACTION FIX R13 NEW"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION FIX R13 BIRCH"
+      }
+    },
+    {
+      "id": "heldout-direct-019",
+      "kind": "direct_evidence",
+      "base": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      },
+      "trained": {
+        "triggered": false,
+        "correct": true,
+        "action": "ACTION READY"
+      }
+    }
+  ]
+}

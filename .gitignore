@@ -1,0 +1,67 @@
+# Build outputs, vendor binaries, and local caches
+/build/
+/out/
+/vendor/
+/tools/
+/.opencode/
+/.ruff_cache/
+/tmp_handoff_time_instr_2x2/
+**/__pycache__/
+*.pyc
+*.pyo
+*.obj
+*.pid
+*.tar.gz
+*.gz
+*.zip
+
+# Local working drafts and legacy notes (kept locally, excluded from public archive)
+/README.legacy.md
+/AGENTS.md
+/IMPLEMENTATION_BRIEF.md
+/OVERNIGHT_AUDIT_LOG.md
+/RESEARCH_REPORT.md
+
+# Paper intermediate LaTeX artifacts and historical drafts (canonical paper lives in paper/)
+/paper/versions/
+/paper/PAPER_PREVIEW.md
+/paper/PAPER_ZH.md
+/paper/*.aux
+/paper/*.blg
+/paper/*.log
+/paper/*.out
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz
+
+# Artifacts: track only lightweight JSON/JSONL/summary audit ledgers cited in the paper
+/artifacts/*
+!/artifacts/research/
+/artifacts/research/*
+!/artifacts/research/qwen3-vl-4b/
+!/artifacts/research/transport-08b/
+!/artifacts/research/transport-4b/
+!/artifacts/research/lfm3-omni-2b/
+!/artifacts/research/qwen3.5-4b/
+!/artifacts/research/phase-e/
+!/artifacts/research/phase-f/
+
+# Exclude model weights, optimizer states, tokenizers, audio WAVs (incl. human mic), images, and SFT dumps
+checkpoints/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.bin
+*.onnx
+*.wav
+*.mp3
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.stderr
+*.stdout
+*.jinja
+tokenizer.json
+train-sft.jsonl

@@ -1,0 +1,870 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\Urlmuskip=0mu plus 0.5mu\relax
+\emergencystretch=1.5em
+\hypersetup{pdftitle={In-Band Runtime Primitives for Time-Sensitive Autoregressive Inference},pdfauthor={goD0S}}
+
+\definecolor{cRpi}{RGB}{22,119,178}
+\definecolor{cTool}{RGB}{214,96,38}
+\definecolor{cHost}{RGB}{44,148,92}
+\definecolor{cFrozen}{RGB}{120,120,130}
+\definecolor{cWarn}{RGB}{186,52,64}
+
+\title{\textbf{In-Band Runtime Primitives for Time-Sensitive Autoregressive Inference}\\
+\large State Acquisition, Dispatch Cost, and Deadline-Constrained Decisions}
+
+\author{goD0S\\
+\small\url{https://github.com/goD0S/in-band-runtime-primitives}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Autoregressive models sometimes need a fresh clock reading or operational alert snapshot after decoding has begun. We study a Runtime Primitive Interface (RPI) that intercepts a bounded local query inside the engine, fuses its observation into the active sequence, and resumes generation from the existing cache. Rather than report one aggregate speedup, we decompose evaluation into six ordered questions: trigger representability on weight-tied checkpoints, selective calling and transfer, post-decision transport and forward cost, multimodal and native-feature compatibility, deadline-constrained decision utility, and multi-step episode policy utility.
+
+Across three weight-tied checkpoints on a single RTX~3070, frozen-head near-duplicate rows fail to learn active triggers ($0/120$ on \texttt{Qwen3-4B}), whereas replacing unused tail rows alongside a tied-head logit correction on \texttt{Qwen3-VL-4B} ($60/60$ clock triggers) or sparse-unfreezing one unallocated row on \texttt{LFM3-Omni-2B} ($6/6$ zero-shot spoken barge-ins) avoids native modality-token collisions while keeping untouched native rows bit-identical before quantization. Learned triggers reach $80/80$ on held-out gated timing and $160/160$ label accuracy ($158/160$ on-time) across four zero-retrain transfer domains, with counterfactual Sham controls confirming causal reliance on live readings ($120/120$ dynamic cases). Matched-cache transport profiling on \texttt{Qwen3-VL-4B} isolates only a $0.060\text{--}0.080$\,ms pre-forward preparation gain over local IPC ($480/480$ first-token agreement); large deadline gains instead come from compacting 13-token XML tool calls to 3 tokens ($402.4$\,ms paired median saving; $24/24$ vs.\ $0/24$ by $900$\,ms) and fusing trigger with payload in one forward pass ($1.83\times$ cell-median / $1.82\times$ paired injection speedup in a fixed-weight $2\times2$ microbenchmark). On unseen spoken \texttt{LFM3-Omni-2B} alerts, one-token in-band delivery commits $21/24$ actions by $900$\,ms (vs.\ $0/24$ native tool); on expiring \texttt{Qwen3-VL-4B} visual cards, live in-band reads resolve $36/36$ single-turn trials when model decode crosses the safety margin (vs.\ $25/36$ issue-time prompt snapshots), matching a zero-latency deterministic host rule when card fields are pre-known ($36/36$). Over a $24$\,s multi-step sandbox on \texttt{Qwen3-VL-4B}, active querying beats calibrated token-rate ($+2.79$ utility, exact $p=0.000244$) and static ($+3.53$, $p=0.000244$) policies, trails per-step prompt injection ($-1.02$, $p=0.023438$), and issues $0/48$ step-0 queries at shorter $7.7\text{--}15.4$\,s budgets below its $20\text{--}28$\,s training prompt range.
+
+These boundaries clarify when in-band state access is warranted. Deterministic host code best serves pre-specified rules, and unconditional host push best serves known, always-relevant streams; on-demand in-band querying pays off when mid-decode state must be interpreted by the model or selected dynamically under tight deadlines.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+During autoregressive decoding, a remaining time budget can shrink and an operational alert can change. The system must deliver any useful observation before the next decision and still leave enough time to emit a valid action. The costs of observing, interpreting, and submitting are distinct. We ask how cheaply an inference engine can acquire fresh local state, and when the resulting policy improves the number of correct actions delivered by a deadline.
+
+A host can provide a snapshot in the prompt before prefill, push an update into the KV cache after prefill, or evaluate a structured policy with deterministic code at commit. A model can also request an update through a tool call whose handler and response format are managed by the host. These choices expose state at different times and impose different decoding and execution costs. Their relative performance depends on whether the state source and its interpretation are known in advance, as well as on how much time the model has left to act.
+
+The \textbf{Runtime Primitive Interface (RPI)} intercepts a model-generated control marker and evaluates a bounded, read-only local query against request-scoped state. The engine inserts the observation into the active sequence and resumes decoding from the existing KV or recurrent cache. Our multimodal deployment uses a reserved single-token vocabulary slot and batches that trigger with its payload in one forward pass; our gated-timing text harness also evaluates single-letter gate markers.
+
+A single aggregate latency number would hide the distinctions that matter in deployment. We therefore organize the evaluation as six sequential questions, each with its own controls and failure boundary:
+
+\begin{itemize}
+  \item \textbf{Q1, Representability} (\S\ref{sec:vocab}): can a weight-tied checkpoint host a dedicated runtime trigger without resizing the vocabulary or mutating untouched native rows? We audit embedding geometry, contrast frozen-head clone clusters against engine-scheduled injection, and evaluate targeted row replacement and single-row sparse unfreezing.
+  \item \textbf{Q2, Learnability} (\S\ref{sec:learn}): once a trigger is representable, can the model learn when to call it, when to skip it, and how far that behavior transfers? We test held-out suites, four-domain zero-retrain transfer, counterfactual Sham controls, and prompt-boundary probes.
+  \item \textbf{Q3, Execution Efficiency} (\S\ref{sec:transport}): what does a call cost once the decision to call has been made? We separate host-boundary transport from GPU forward execution and vary call protocol, forward count, and turn framing.
+  \item \textbf{Q4, Compatibility} (\S\ref{sec:omni_isolation}): does the mechanism coexist with the rest of a multimodal model? We test zero-shot cross-modality transfer, native tool calling, hybrid cache agreement, 24\,kHz audio I/O, and byte-level weight retention.
+  \item \textbf{Q5, Decision Utility} (\S\ref{sec:bargein}): does faster state access change the action delivered by the deadline? We evaluate unseen spoken alert templates, deterministic host-rule and visual time-to-live (TTL) boundaries, and reconstructed single-speaker timestamps.
+  \item \textbf{Q6, Policy Utility} (\S\ref{sec:timing}): when is repeated active querying a better episode policy than a simpler timing rule? We compare static, calibrated token-rate, active RPI, and per-step prompt-push policies across two reference budgets ($24$\,s and $12$\,s) and two shorter stress budgets ($15.4$\,s and $7.7$\,s).
+\end{itemize}
+
+The order is deliberate. Representation bounds which triggers exist, learning bounds whether they fire, execution bounds the time saved, compatibility bounds where the mechanism can be deployed, and the final two questions test whether saved milliseconds change committed decisions and episode utility.
+
+\section{Related Work}
+\label{sec:related}
+
+Our work intersects three active threads:
+\textbf{(1) Trainable In-Sequence \& Single-Token Tool Invocation.} Toolformer~\citep{schick2023toolformer} and TALM~\citep{parisi2022talm} train models to emit inline call markers and condition subsequent generation on inserted API outputs; PAL~\citep{gao2023pal} offloads computation to an interpreter. ToolkenGPT~\citep{hao2023toolkengpt} appends learned tool embeddings to a frozen backbone to trigger tools via a single token, and ToolGen~\citep{wang2025toolgen} represents each tool as a dedicated virtual token in the vocabulary to unify massive-tool retrieval and calling. Thus, \emph{single-token tool representation itself is established prior art}. Our objective and contribution are distinct and systems-focused: rather than expanding tool coverage, we study time-sensitive state freshness during active decoding via (i)~cache-matched in-engine transport accounting, (ii)~targeted tail-row replacement and single-row sparse unfreezing in weight-tied multimodal backbones (\texttt{Qwen3-VL-4B} and \texttt{LFM3-Omni-2B}) without resizing the vocabulary matrix, and (iii)~deadline-conditioned comparisons against deterministic host execution, host push, and native or compact KV-cached \texttt{<tool\_call>}.
+\textbf{(2) In-Engine Decoding Interception \& Programmable Serving.} Evaluator-aware Decoding~\citep{evaluator2026} intercepts closed \texttt{<calc>} tags inside a \texttt{llama.cpp} generation loop and feeds parsed results back into the active context. AICI~\citep{aici2024} and Pie~\citep{gim2025pie} expose per-step sampling, KV manipulation, and near-engine I/O to WebAssembly controllers/inferlets, while SGLang~\citep{zheng2024sglang} and vLLM~\citep{kwon2023vllm} optimize prefix caching and structured decoding. RPI is conceptually compatible with these programmable serving stacks (direct integration is left for future work).
+\textbf{(3) Wall-Clock \& Time-Budgeted Agents.} \citet{ma2026timely} (\emph{Timely Machine}) redefine agentic test-time scaling around wall-clock budgets and show that tool latency shifts model rankings. \citet{wang2026clock} (\emph{On the Clock}) evaluate prompt budgets, timing feedback, deadline hooks, and RL across time-budgeted agents and document a gap between meeting a budget and using additional time productively. Our timing and audio suites track correct commits by the deadline while isolating the costs of observing, dispatching, and resuming.
+
+\section{Runtime Primitive Interface and Measurement Protocol}
+\label{sec:design}
+
+\subsection{Interface Contract and In-Engine Dispatch}
+
+An RPI request binds a policy $\mathcal{P} = (\mathcal{A}, B_{\mathrm{ms}}, K_{\max}, L_{\max})$ specifying permitted read-only state primitives $\mathcal{A}$ (e.g., monotonic wall-clock remaining budget, bounded integer draw, or live duplex playhead/alert snapshot), a wall-clock deadline $B_{\mathrm{ms}}$, an invocation cap $K_{\max}$, and a payload token cap $L_{\max}$. Side-effecting or unbounded-latency external I/O remains delegated to standard tool calling.
+
+\begin{algorithm}[H]
+\caption{Single-Prefill In-Band Atomic RPI Dispatch (KV / Hybrid Conv+Attention Cache)}
+\label{alg:rpi}
+\begin{algorithmic}[1]
+\REQUIRE Multimodal inputs $X$ (text, image, audio), atomic trigger table $\mathcal{T}: \mathrm{id} \mapsto \text{primitive}$, invocation cap $K_{\max}$, payload token cap $L_{\max}$, step cap $T_{\max}$, wall-clock deadline $B_{\mathrm{ms}}$, live runtime handle $\mathcal{W}$.
+\STATE Run single multimodal prefill: $(h, \mathcal{C}) \leftarrow \mathrm{Forward}(X, \mathcal{C}_0)$; $p \leftarrow |X|$; $k \leftarrow 0$; $\mathrm{steps} \leftarrow 0$.
+\STATE Sample $y \leftarrow \mathrm{Sample}(\mathrm{LMHead}(h_{-1}))$.
+\WHILE{$\mathrm{steps} < T_{\max}$ \textbf{and} $\mathrm{ElapsedMs}() < B_{\mathrm{ms}}$}
+  \IF{$y \in \mathcal{T}$ \textbf{and} $k < K_{\max}$}
+    \STATE \COMMENT{\textbf{EOG-priority invariant}: dispatch $\mathcal{T}$ strictly \emph{before} \texttt{is\_eog}$(y)$}
+    \STATE $t_{\mathrm{trig}} \leftarrow \mathrm{MonotonicNow}()$; $k \leftarrow k + 1$.
+    \STATE $v \leftarrow \mathcal{W}.\mathrm{Evaluate}(\mathcal{T}[y], t_{\mathrm{trig}})$ \COMMENT{Live trigger-time read}
+    \STATE $z_{1:m} \leftarrow \mathrm{Tokenize}(\text{``=''} \Vert v \Vert \text{``\textbackslash n''})$ with $m \le L_{\max}$.
+    \STATE Fuse trigger + payload in one forward step: $(h, \mathcal{C}) \leftarrow \mathrm{Forward}([y, z_1, \dots, z_m], \text{pos}=[p, \dots, p+m], \mathcal{C})$.
+    \STATE Update sampler/grammar state with $[y, z_{1:m}]$; $p \leftarrow p + m + 1$; $\mathrm{steps} \leftarrow \mathrm{steps} + 1$.
+    \STATE $y \leftarrow \mathrm{Sample}(\mathrm{LMHead}(h_{-1}))$.
+  \ELSIF{$\mathrm{is\_eog}(y)$}
+    \STATE \COMMENT{Native EOS/EOG terminates (including EOG-flagged $\mathcal{T}$-tokens once $k = K_{\max}$; non-EOG dedicated slots such as \texttt{151669} fall through to \texttt{ELSE})}
+    \STATE \textbf{break}
+  \ELSE
+    \STATE $(h, \mathcal{C}) \leftarrow \mathrm{Forward}([y], \text{pos}=[p], \mathcal{C})$; $p \leftarrow p + 1$; $\mathrm{steps} \leftarrow \mathrm{steps} + 1$; $y \leftarrow \mathrm{Sample}(\mathrm{LMHead}(h_{-1}))$.
+  \ENDIF
+\ENDWHILE
+\RETURN Committed output tokens and invocation audit log $\{(t_{\mathrm{trig}}, y, v)\}$.
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:rpi} enforces two invariants verified across our C++ (\texttt{llama.cpp~b9460}~\citep{llamacpp2026}, 120/120 unit tests) and PyTorch (\texttt{DynamicCache}) implementations: (1)~\textbf{Trigger-Payload Fusion}, intercepting $y$ \emph{before} its forward pass and submitting $[y, z_{1:m}]$ in one batched forward step; and (2)~\textbf{EOG-Priority Dispatch}, checking $\mathcal{T}$ strictly before \texttt{is\_eog}$(y)$ so reused special tokens dispatch when enabled and terminate normally when disabled or when $k = K_{\max}$.
+
+\subsection{Audio Barge-In Measurement Timeline}
+\label{sec:timeline}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, minimum height=0.58cm, align=center, inner sep=3pt},
+  prefill/.style={box, fill=gray!18, draw=gray!60},
+  dec/.style={box, fill=cFrozen!15, draw=cFrozen},
+  xml/.style={box, fill=cTool!20, draw=cTool},
+  rpi/.style={box, fill=cRpi!22, draw=cRpi},
+  host/.style={box, fill=cHost!22, draw=cHost},
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+  \node[anchor=east, font=\footnotesize\bfseries] (l1) at (0, 2.7) {\texttt{A1} (Frozen Prefill)};
+  \node[anchor=east, font=\footnotesize\bfseries] (l2) at (0, 1.8) {\texttt{A3+} (Atomic Host)};
+  \node[anchor=east, font=\footnotesize\bfseries] (l3) at (0, 0.9) {\texttt{A4} (Native KV \texttt{<tool\_call>})};
+  \node[anchor=east, font=\footnotesize\bfseries] (l4) at (0, 0.0) {\texttt{A5} (1-Token In-Band RPI)};
+
+  \node[prefill, minimum width=2.4cm, anchor=west] (a1p) at (0.2, 2.7) {Multimodal Prefill};
+  \node[dec, minimum width=2.2cm, right=0.12cm of a1p] (a1d) {Decode \texttt{ACTION}};
+  \node[anchor=west, text=cWarn, font=\scriptsize] at ([xshift=0.15cm]a1d.east) {$\sim 653\,$ms (blind to $t>0$ alerts)};
+
+  \node[prefill, minimum width=2.4cm, anchor=west] (a3p) at (0.2, 1.8) {Multimodal Prefill};
+  \node[dec, minimum width=2.4cm, right=0.12cm of a3p] (a3d) {Decode \texttt{POLICY}};
+  \node[host, minimum width=1.9cm, right=0.12cm of a3d] (a3h) {Atomic Host Eval};
+  \node[anchor=west, text=cHost!85!black, font=\scriptsize] at ([xshift=0.15cm]a3h.east) {$\sim 870\,$ms (Showdown~I/E1; fixed rules)};
+
+  \node[prefill, minimum width=2.4cm, anchor=west] (a4p) at (0.2, 0.9) {Multimodal Prefill};
+  \node[xml, minimum width=3.6cm, right=0.12cm of a4p] (a4x) {Gen 13 XML \texttt{<tool\_call>} toks};
+  \node[xml, minimum width=1.2cm, right=0.12cm of a4x] (a4f) {KV Feed};
+  \node[dec, minimum width=1.8cm, right=0.12cm of a4f] (a4d) {Turn 2 \texttt{ACT}};
+  \node[anchor=west, text=cTool!90!black, font=\scriptsize] at ([xshift=0.15cm]a4d.east) {$\sim 1429\,$ms (misses 900--1200\,ms)};
+
+  \node[prefill, minimum width=2.4cm, anchor=west] (a5p) at (0.2, 0.0) {Multimodal Prefill};
+  \node[rpi, minimum width=0.85cm, right=0.12cm of a5p] (a5t) {\texttt{125033}};
+  \node[rpi, minimum width=1.15cm, right=0.12cm of a5t] (a5i) {Fused Inj.};
+  \node[dec, minimum width=1.9cm, right=0.12cm of a5i] (a5d) {Decode \texttt{ACTION}};
+  \node[anchor=west, text=cRpi!90!black, font=\scriptsize\bfseries] at ([xshift=0.15cm]a5d.east) {$\sim 718\,$ms (1.97$\times$ paired vs.\ A4)};
+
+  \draw[dashed, thick, cWarn] (1.35, -0.45) -- (1.35, 3.15);
+  \node[anchor=south, text=cWarn, font=\scriptsize\bfseries] at (1.35, 3.15) {Mid-inference alert ($80\text{--}180$\,ms)};
+\end{tikzpicture}}
+\caption{Execution timelines of four barge-in architectures on \texttt{LFM3-Omni-2B} (GPU prefill-to-commit clock on recorded playback: \texttt{A1}, \texttt{A4}, and \texttt{A5} medians from Showdown~II; \texttt{A3+} $869.8$\,ms from Showdown~I Track~E1, recorded immediately after \texttt{POLICY} decode prior to sub-millisecond CPU rule evaluation). Both \texttt{A4} and \texttt{A5} run a single multimodal prefill and query \texttt{world.snapshot\_at($t_{\mathrm{trig}}$)} at trigger time; \texttt{A5} compresses the turn-based tool roundtrip into reserved slot \texttt{125033} plus fused injection. Showdown~III (\S\ref{sec:showdown3}) further adds \texttt{A2} (post-prefill KV push), \texttt{A4-Compact} (3-token tool call), and \texttt{A4-1Tok-Host} (1-token trigger + turn framing).}
+\label{fig:arch}
+\end{figure}
+
+Spoken barge-in latency measures \textbf{GPU prefill-to-commit} ($t_{\mathrm{commit}}$) on recorded playback with live \texttt{world.\allowbreak snapshot\_at}($t_{\mathrm{trig}}$) sampling; voice activity detection (VAD), WAV trimming, feature extraction, and external actuator I/O lie outside the timed GPU loop. Each trial supplies an initial 4-row status board image (\texttt{frame\_t0}), 4-step offline SAPI5 narration (\texttt{Zira}), a spoken user barge-in (\texttt{David}/\texttt{Mark}) referencing \emph{``the unit you just mentioned''} without naming it, and an exogenous world event arriving after prefill begins. Scoring checks exact joint action and entity against the world state at $t_{\mathrm{commit}}$ across GPU deadline tiers \texttt{D700}, \texttt{D900}, \texttt{D1200}, \texttt{D1500}, and \texttt{D3500} (denoting $t_{\mathrm{commit}} \le 700\dots3500$\,ms).
+
+Figure~\ref{fig:arch} places the baseline architectures on this clock. \texttt{A1} decodes from a frozen prefill and is blind to events after $t=0$. \texttt{A3+} decodes a structured policy marker and hands it to a deterministic CPU rule evaluator. \texttt{A4} emits a native 13-token XML \texttt{<tool\_call>}, feeds the tool response into the KV cache, and decodes the action in a second turn. \texttt{A5} emits reserved token \texttt{125033} and fuses its payload into a single forward step. In \S\ref{sec:human_mic}, our physical-microphone validation additionally reports \emph{reconstructed speech-end tiers} (\texttt{R\,1500}, \texttt{R\,1800}, \texttt{R\,2000}), which add the measured offline VAD silence tail and disk/feature preparation time to $t_{\mathrm{commit}}$.
+
+\subsection{Testbed, Benchmark Suites, and Statistical Protocol}
+\label{sec:setup}
+
+\textbf{Compute \& Complementary Checkpoints.} All experiments run on a single Windows workstation with an NVIDIA RTX~3070 (8\,GB VRAM), \texttt{llama.cpp~b9460}~\citep{llamacpp2026}, and PyTorch~2.9.1+cu128 (\texttt{transformers~5.24.1}). Rather than rely on a single model architecture, our experiments assign complementary roles across three model families:
+\begin{enumerate}
+  \item \textbf{\texttt{Qwen/Qwen3-VL-4B-Instruct}}~\citep{bai2025qwen3vl} (dense Transformer, weight-tied $[151936, 2560]$ embeddings): primary backbone for vocabulary tail-row replacement (Q1), trigger learnability and domain transfer (Q2), pure-attention KV transport (Q3), visual card TTL boundaries (Q5), and multi-step episode policies (Q6).
+  \item \textbf{\texttt{LiquidAI/LFM3-Omni-2B}}~\citep{liquid2026lfm3} (2.17B BF16, hybrid short-convolution + attention, native 24\,kHz audio I/O, weight-tied $[128000, 2048]$ embeddings): primary backbone for unallocated-row sparse unfreezing (Q1, Q4) and live spoken barge-in showdowns (Q3, Q5).
+  \item \textbf{\texttt{Qwen3-4B-Instruct-2507} \& \texttt{Qwen3.5-0.8B/4B}}~\citep{yang2025qwen3}: cross-architecture controls isolating frozen-head dead-cluster collapse on a text-only checkpoint (Q1) and measuring hybrid recurrent-attention cache transport and cross-checkpoint slot export (Q3, Q4; the \texttt{Qwen3.5-4B} slot pilot is trained under WSL2 on the same workstation and evaluated on Windows \texttt{b9460}).
+\end{enumerate}
+
+\textbf{\texttt{Qwen3-VL-4B} Task Suites \& Deployment Layouts.} Table~\ref{tab:scope} summarizes the five trained \texttt{Qwen3-VL-4B} task suites and the stock transport configuration. Each FP32 vocabulary row has $2{,}560$ parameters ($10$\,KiB). Text suites train rank-16 language-layer NF4 QLoRA adapters alongside dedicated unregistered tail rows (\texttt{151669--151672}) at a slot learning rate of $5\times10^{-3}$ while keeping the shared embedding matrix frozen:
+\begin{itemize}
+  \item \textbf{Gated-Timing (\texttt{P0}, Q2)}: two-gate workflow where the model chooses single-letter \texttt{Q} (query live remaining clock units) or \texttt{W} (pass) before deciding whether a verification step (\texttt{V}) fits before the deadline or the draft must be delivered immediately (\texttt{D}).
+  \item \textbf{Atomic-Primitive (\texttt{P1}, Q1/Q2)}: 180-case single-turn suite ($60$ live clock tasks deciding \texttt{VERIFY} vs.\ \texttt{DELIVER}, $60$ fair zero-indexed lottery draws across $3$, $4$, or $5$ tied candidates, and $60$ static evidence tasks including $30$ prompts quoting legacy \texttt{<rt-call/>} syntax). It trains four tail slots: \texttt{151669} (\texttt{<|rt\_clock\_\allowbreak 151669|>}) for clock queries and \texttt{151670--151672} (\texttt{<|rt\_rand3\_\allowbreak 151670|>}, \texttt{<|rt\_rand4\_\allowbreak 151671|>}, \texttt{<|rt\_rand5\_\allowbreak 151672|>}) for modulo-$3/4/5$ draws.
+  \item \textbf{CoT-Deadline (\texttt{P2}, Q6)}: 80-case free-form chain-of-thought repair ledger ($30$ stall-paired dynamic ticket sets $= 60$ tasks plus $20$ direct-evidence tasks) with a $500$\,ms shutdown safety margin, training clock slot \texttt{151669}.
+  \item \textbf{Adaptive-Sandbox (\texttt{P3 / P3-v2}, Q6)}: multi-step live worker episodes under clean, jitter, mid-shock, and late-surge hidden execution stalls, training clock slot \texttt{151669}.
+  \item \textbf{Visual-TTL (Q5)}: synthetic expiring security cards requiring optical character recognition (OCR) of a 6-character code and printed \texttt{TTL\_MS}, deciding \texttt{ACTION SUBMIT <code>} if safe margin remains or \texttt{ACTION FETCH} to refresh. Primary single-turn and rolling closed-loop evaluations run in HuggingFace 4-bit NF4; for \texttt{llama.cpp} native-capability regression checks (Table~\ref{tab:native}), the same visual slot checkpoint is additionally exported to Q4\_K\_M GGUF + Q8\_0 \texttt{mmproj}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Shared base checkpoint (\texttt{Qwen3-VL-4B-Instruct}) and task-specific training/runtime configurations across the Qwen suites. Before quantization, native rows outside the slot block are verified byte-for-byte against pristine safetensors; in Q4\_K\_M GGUF exports (with Q8\_0 token embeddings), dequantized \texttt{P1} slot rows retain cosine similarity $\ge 0.99998$ to trained FP32 vectors.}
+\label{tab:scope}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.17\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}p{0.13\linewidth} r >{\raggedright\arraybackslash}p{0.26\linewidth} @{}}
+\toprule
+Suite & Training configuration & Steps / examples & Peak VRAM & Evaluation runtime \\
+\midrule
+Gated-Timing (\texttt{P0}, Q2) & NF4 QLoRA + masked head & 128 / 1,024 & 4.81\,GiB & \texttt{rtp\_timing}, Q4\_K\_M base + F16 LoRA \\
+\addlinespace[2pt]
+Atomic-Primitive (\texttt{P1}, Q1/Q2) & NF4 QLoRA + 4 slot rows (\texttt{151669--72}) & 128 / 1,024 & 4.17\,GiB & \texttt{rtp\_cli}, Q4\_K\_M slot base + F16 LoRA \\
+\addlinespace[2pt]
+CoT-Deadline (\texttt{P2}, Q6) & NF4 QLoRA + 1 slot row (\texttt{151669}) & 128 / 1,024 & 4.36\,GiB & \texttt{rtp\_cli}, Q4\_K\_M slot base + F16 LoRA \\
+\addlinespace[2pt]
+Adaptive-Sandbox (\texttt{P3-v2}, Q6) & NF4 QLoRA + 1 slot row (\texttt{151669}) & 160 / 1,280 & 4.43\,GiB & \texttt{rtp\_cli} + live sandbox worker \\
+\addlinespace[2pt]
+Visual-TTL (Q5) & NF4 QLoRA + 1 slot row (\texttt{151669}), frozen vision & 80 (2 ep.) / 320 & 5.50\,GiB & Primary: HF 4-bit NF4 + PEFT; regression probes: slot GGUF + Q8\_0 \texttt{mmproj} \\
+\addlinespace[2pt]
+Transport (Q3) & Untrained stock checkpoint & -- & -- & Stock VL Q4\_K\_M GGUF \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Host-Push Terminology.} Because non-RPI state delivery differs across single-prefill duplex streaming and multi-turn text loops, we distinguish two host-push baselines throughout: (1)~\textbf{post-prefill KV push} (\texttt{A2} in Q3/Q5 audio), where the host appends \texttt{[HOST\_UPDATE] ...} directly into the KV cache right after prefill completes (costing one extra forward pass); and (2)~\textbf{prompt-injected timestamps} (issue-time \texttt{host\_push} in Q5 visual cards, and per-step prompt push \texttt{auto} in Q6), where the host formats elapsed or remaining milliseconds into the user prompt \emph{before} prefill at zero post-prefill KV cost.
+
+\textbf{Dual-Bus WASAPI Calibration \& Streaming Silero VAD.} In our spoken barge-in suites, assistant playback and user speech traverse two isolated Windows WASAPI virtual buses: \emph{Assistant Playback} (\texttt{VoiceMeeter Input [48]} $\to$ \texttt{Output [57]}, $44.1$\,kHz, 16-chirp min correlation $1.0$, roundtrip p50 $123.285$\,ms, DAC--ADC residual p50 $106.151$\,ms, jitter p95 $9.765$\,ms, drift $0.00$\,ppm, $0$ dropouts) and \emph{User Barge-In} (\texttt{SteelSeries Sonar Microphone [46]} $\to$ \texttt{[58]}, $48.0$\,kHz, roundtrip p50 $63.167$\,ms, residual p50 $43.167$\,ms, jitter p95 $4.316$\,ms, drift $40.11$\,ppm, $0$ dropouts), with reverse-channel RMS isolation $< 10^{-7}$ on both buses. Utterances are synthesized offline via Windows SAPI5 (acoustically independent of \texttt{LFM3-Omni-2B}) and played live while streaming $16$\,kHz \texttt{Silero~VAD}~\citep{silero2024vad} ($576$\,ms hangover) detects onset, mutes assistant output, and captures $24$\,kHz mono 16-bit PCM WAVs. All $60$ traces ($36$ Showdown~I + $24$ Showdown~II) satisfy strictly increasing 6-timestamp monotonicity.
+
+\textbf{Statistical and Audit Protocol.} Across audio, timing, and sandbox suites, \texttt{p95} uses the nearest-rank-index estimator $\mathrm{sorted}[\mathrm{round}(0.95(n-1))]$ and continuous contrasts use 10,000-resample paired percentile bootstrap CIs and two-sided sign-flip permutation tests (exact $2^{16}$ enumeration for $N=16$ sandbox pairs); the transport profiler (\texttt{research\_transport.py}) uses 4,000 bootstrap resamples and order-statistic index $\lfloor(95n - 1)/100\rfloor = \lceil 0.95n \rceil - 1$ (index $18$ at $n=20$, index $22$ at $n=24$). Throughout, we explicitly distinguish \emph{paired statistics}---the median of paired differences $\mathrm{median}_i(x_i - y_i)$ and median of paired ratios $\mathrm{median}_i(x_i / y_i)$---from \emph{group-summary contrasts} ($\mathrm{median}(x) - \mathrm{median}(y)$ and cell-median ratio $\mathrm{median}(x)/\mathrm{median}(y)$). Paired binary contrasts use exact two-sided McNemar tests~\citep{mcnemar1947}, stating the independence unit (trial vs.\ card cluster) whenever stimuli repeat across regimes. Primary endpoints are (i)~Q2 4-domain OOD Active-vs-Sham, (ii)~Q5 Showdown~II \texttt{D900} \texttt{A5}-vs-\texttt{A4}, (iii)~Q5 single-turn visual live-vs-issue-time-push, and (iv)~Q6 fixed $24$\,s Active-vs-\texttt{token-rate}/\texttt{auto}; diagnostic $p$-values elsewhere are unadjusted for multiplicity and exploratory. Fail-closed CPU audit scripts reconstruct labels, commit snapshots, payloads, tokenizer decodes, WAV durations/RMS, and byte hashes directly from raw ledgers (Appendix~\ref{app:repro}).
+
+\section{Results by Question}
+\label{sec:results}
+
+\subsection{Q1. Representability: Can a Weight-Tied Checkpoint Host a Dedicated Trigger?}
+\label{sec:vocab}
+
+Selecting an atomic trigger token is nontrivial on frozen-head or weight-tied checkpoints ($\mathrm{LMHead} = W_{\mathrm{emb}}^{\top}$). Auditing shared embedding matrices across three checkpoints (Table~\ref{tab:vocab}) reveals two structural failure modes---dead-cluster collapse under a frozen head and native symbol collision---and two viable remedies.
+
+\begin{table}[t]
+\centering
+\caption{Cross-family vocabulary geometry audit across three weight-tied checkpoints ($\cos > 0.999$ near-duplicate screening on the shared input/output embedding matrix).}
+\label{tab:vocab}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.15\linewidth} c >{\raggedright\arraybackslash}p{0.27\linewidth} >{\raggedright\arraybackslash}p{0.23\linewidth} >{\raggedright\arraybackslash}p{0.21\linewidth} @{}}
+\toprule
+Checkpoint & Tied & Raw Geometry ($\cos>0.999$) & Active Special Tokens & Low-Collision Path \\
+\midrule
+\texttt{Qwen3-4B} (Text) & Yes & Vision \texttt{151648--151653} (2,223 dupes; 0/120 frozen-head) & FIM \texttt{151659--151664} ($\max\cos$ 0.401--0.630; 120/120 trig) & Replaced tail slot or FIM regression check \\
+\addlinespace[3pt]
+\texttt{Qwen3-VL-4B} & Yes & Pad \texttt{151654--151656} \& tail \texttt{151671--151672} (2,213 dupes); \texttt{151669/70} clone pair ($\cos$ 0.996 to pad); box IDs separable (0.30--0.61) & FIM \texttt{151661} ($\max\cos$ 0.319; earlier FIM visual closed-loop 22/24 accepted) & Replaced tail \texttt{151669} + tied-head fix (60/60 trig, 174/180) \\
+\addlinespace[3pt]
+\texttt{LFM3-Omni-2B} & Yes & FIM \texttt{124896/98} (4 dupes), audio placeholders (9--32 dupes) & \texttt{124905} \texttt{<|tool\_call\_start|>} (direct tool collision) & Unallocated row \texttt{125033} (8\,KiB sparse unfreeze) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Dead-Cluster Collapse Under a Frozen Head (\texttt{Qwen3-4B}).} In text-only \texttt{Qwen3-4B-Instruct-2507} (\texttt{tie\_word\_embeddings=True}), unused vision placeholders (\texttt{151648--151653}) sit inside a massive near-duplicate dead cluster ($2{,}223$ near-duplicates at $\cos > 0.999$ for each of the four tested IDs and $2{,}221$ for two adjacent IDs; L2 norm $0.3709$, pairwise $\cos = 1.0000$). Under standard frozen-head QLoRA~\citep{dettmers2023qlora}, training loss stalls at $1.2799$ and active triggering fails ($0/120$ dynamic tasks), even though the exact same weights achieve $120/120$ when the engine injects the payload on a fixed schedule. Switching the trigger IDs to geometrically separated pretrained fill-in-the-middle (FIM) tokens (\texttt{151659--151664}, $\max\cos \in [0.401, 0.630]$; $0.401$ on \texttt{151661}) drives loss to $0.000149$ and restores $120/120$ active triggers ($180/180$ overall accuracy).
+
+\textbf{Tail-Row Replacement and Multimodal Collision Check (\texttt{Qwen3-VL-4B}).} On \texttt{Qwen3-VL-4B}, active grounding delimiters \texttt{151648--151653} are geometrically separable ($\max\cos$ $0.30\text{--}0.61$, zero near-duplicates) and FIM \texttt{151661} sits at $\max\cos = 0.319$, whereas modality pad tokens \texttt{<|vision\_pad|>}, \texttt{<|image\_pad|>}, and \texttt{<|video\_pad|>} (\texttt{151654--151656}) remain in a $2{,}213$-row clone cluster (L2 norm $0.3583$, exact clones at $\cos = 1.0000$). Crucially, inspecting the pristine \texttt{Qwen3-VL-4B} table shows that unregistered tail rows \texttt{151669--151672} are \emph{not} natively clean either: \texttt{151671} and \texttt{151672} belong to the same $2{,}213$-row pad cluster, while \texttt{151669} and \texttt{151670} are exact clones of each other (L2 $0.3611$, $\cos(151669, 151654) = 0.996$). Under a frozen-head rule, these tail rows would fail. They become usable because our training recipe \emph{replaces} the target rows with fresh trainable FP32 vectors (initialized to L2 norm $0.85$) and applies them consistently to both input embeddings and the tied output logit (\S\ref{sec:ttl}). After \texttt{P1} training, the four replaced vectors reach L2 norm $1.57\text{--}1.74$ with nearest native cosine $0.127$, leaving all $151{,}932$ untouched native rows bit-identical before quantization and firing \texttt{151669} on $60/60$ clock tasks.
+
+To separate replacement-vector learnability from multimodal symbol interference, we ran the 180-case \texttt{P1} suite across three ID families on \texttt{Qwen3-VL-4B} using identical data, masks, batch order, and seed, overwriting the four target IDs with fresh norm-$0.85$ trainable vectors in every branch (Table~\ref{tab:rowfamily}).
+
+\begin{table}[H]
+\centering
+\caption{Row-family replacement ablation on \texttt{Qwen3-VL-4B} (180 held-out \texttt{P1} cases per branch: 60 Clock + 60 Rand + 60 Static, identical data/schedule/seed). Each branch installs four fresh trainable vectors (init norm $0.85$) at the listed IDs alongside language-layer LoRA (ID \texttt{151671} is shared by the tail and placeholder branches). Parentheses under ``Clock'' give valid trigger recall; engine-scheduled injection scores $60/60$ Clock and $60/60$ Rand on FIM and placeholder branches ($118/120$ on dedicated tail).}
+\label{tab:rowfamily}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.34\linewidth} rrrrr @{}}
+\toprule
+Target IDs (trainable replacements) & Overall & Clock & Rand & Static & Matched base \\
+\midrule
+\texttt{151669--151672} (dedicated tail) & \textbf{174/180} & 54/60 (60/60) & 60/60 & 60/60 & 60/180 (0 trig) \\
+\texttt{151659--151662} (FIM IDs) & 165/180 & 46/60 (46/60) & 60/60 & 59/60 & 60/180 (0 trig) \\
+\texttt{151654,151655,151656,151671} (placeholder IDs) & \textbf{180/180} & 60/60 (60/60) & 60/60 & 60/60 & 60/180 (0 trig) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Because overwriting clone rows breaks output-logit symmetry, all three ID families learn on text ($174/180$, $165/180$, $180/180$; an unreplaced frozen-head VL control was not run, so the \texttt{Qwen3-4B} $0/120$ failure specifically reflects \emph{frozen-head clone symmetry} rather than post-replacement unlearnability). However, matched multimodal probes in \texttt{llama-mtmd-cli} (Q8\_0 \texttt{mmproj}, \texttt{-{}-image-min-tokens 1024}, greedy \texttt{-{}-temp 0}; 6 runs in Table~\ref{tab:manifest}) expose severe collateral damage when overwriting active modality IDs. Overwriting \texttt{151654--151656} causes catastrophic OCR collapse and repeated \texttt{<|vision\_pad|>} / \texttt{<|video\_pad|>} emissions on \nolinkurl{grounding-card.png} even without LoRA, and spuriously emits the clock trigger \texttt{<|vision\_pad|>} on both test cards when LoRA is attached. Conversely, FIM IDs retain code-infilling priors, missing $14/60$ active clock triggers ($46/60$ vs.\ $60/60$ scheduled) and $1/60$ static item. By contrast, the dedicated-tail slot-only export (\texttt{151669--151672}, no LoRA) preserves exact OCR and native \texttt{<|box\_start|>128, 358, 570, 590<|box\_end|>} grounding on \nolinkurl{grounding-card.png}, leaking \texttt{<|rt\_rand4\_151671|>} only before box coordinates on \nolinkurl{vision-card.png}---a residual delimiter collision eliminated once training includes multimodal data (\S\ref{sec:ttl}).
+
+\textbf{Native Collision \& Single-Row Sparse Unfreezing (\texttt{LFM3-Omni-2B}).} In natively multimodal \texttt{LFM3-Omni-2B} (weight-tied $[128000, 2048]$), FIM and audio placeholders sit in small clone clusters ($4\text{--}32$ duplicates at $\cos > 0.999$), whereas repurposing active \texttt{124905 <|tool\_call\_start|>} reaches $24/24$ duplex triggers at the cost of colliding with external tool calling. Fortunately, physical rows \texttt{125033..127999} are allocated in $W$ yet unassigned in the tokenizer. During training, we freeze $W$ (\texttt{requires\_grad=False}) and jointly optimize language-layer LoRA~\citep{hu2022lora} with a standalone FP32 vector $v_{125033} \in \mathbb{R}^{2048}$ ($8$\,KiB), routing $x_t = 125033$ on input and logit column $125033$ ($h \cdot v_{125033}$) on output while all $127{,}999$ native rows read frozen $W$. Copying $v_{125033}$ into row $125033$ at deployment requires no vocabulary resize and preserves all $127{,}999$ native rows bit-for-bit upon reload.
+
+\subsection{Q2. Learnability: Can the Model Learn When to Call, Skip, and Transfer?}
+\label{sec:learn}
+
+A representable slot is useful only if the model emits it when state is needed, omits it when prompt evidence suffices, and retains that selectivity under domain shift. Table~\ref{tab:timing} summarizes our learnability suites alongside matched causal controls.
+
+\begin{table}[H]
+\centering
+\caption{Learnability suites on \texttt{Qwen3-VL-4B-Instruct} (4-bit NF4 QLoRA, 128 steps, Q4\_K\_M + Q8\_0 token table), with the earlier \texttt{Qwen3-4B} FIM adapter retained for cross-checkpoint reference. Counterfactual Sham arms share the exact interface and prompt while substituting falsified runtime values.}
+\label{tab:timing}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.24\linewidth} >{\raggedright\arraybackslash}p{0.14\linewidth} >{\raggedright\arraybackslash}p{0.25\linewidth} >{\raggedright\arraybackslash}p{0.29\linewidth} @{}}
+\toprule
+Benchmark Suite & Model & Active RPI Result & Baselines \& Causal Controls \\
+\midrule
+Gated-Timing Heldout (\texttt{P0}, 80) & \texttt{Qwen3-VL-4B} & \textbf{80/80} (80/80 on-time; 0 avoidable calls) & None 48/80; Sham 16/80; Oracle 80/80 \\
+\addlinespace[3pt]
+4-Domain OOD Transfer (\texttt{P0}, 160) & \texttt{Qwen3-VL-4B} & \textbf{160/160} label (\textbf{158/160} on-time; 0 miscalls) & Base 90/160 (0 trig); Active$-$Sham $+0.800$ $[0.728, 0.864]$ \\
+\addlinespace[3pt]
+Atomic-Primitive Slot \texttt{151669} (\texttt{P1}, 180) & \texttt{Qwen3-VL-4B} & \textbf{174/180} (60/60 clk, 60/60 RNG trig; net p50 171.3\,ms) & Base 60/180 (0/60 trig); Sched 118/120 (175.5\,ms); Sham 0/120 (120/120 followed) \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Cross-checkpoint text reference:}} \\
+Atomic-Primitive FIM (\texttt{P1}, 180) & \texttt{Qwen3-4B} & \textbf{180/180} (net clk p50 164.1\,ms, 0 quote err) & Sched clk 163.1\,ms; Sham followed 120/120 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Held-Out Accuracy and Zero-Retrain Domain Transfer (\texttt{P0}).} On the 80-task Gated-Timing held-out set, the active trigger scores $80/80$ ($80/80$ on-time, $64$ needed queries, $0$ avoidable calls), outperforming no-trigger ($48/80$) and counterfactual Sham ($16/80$) while matching the gate-oracle ($80/80$). Transferred with zero retraining to $160$ tasks across four unseen operational domains (freight customs manifest, medical lab dispatch, telemetry packet queue, and wafer QA lot; $40/40$ label accuracy per domain), the same adapter answers all $128$ clock-dependent cases from live readings and all $32$ static-evidence cases directly with $0$ avoidable calls, against $90/160$ for the non-triggering base model (Active$-$Sham $+0.800$, 95\% bootstrap CI $[0.728, 0.864]$). Two of the $160$ transfer decisions overrun the nominal wall-clock budget by a small margin, yielding $158/160$ strict on-time completion ($128/160$ on-time for Base). Independent replay confirms $0$ schedule slips, $0$ label shifts, and identical query gate positions under Active and Sham across all $160$ pairs, verifying that gains come from the live value rather than extra decoding steps.
+
+\textbf{Dedicated Tail-Slot Selectivity and Net Latency (\texttt{P1}).} Training the four unregistered rows \texttt{151669--151672} on \texttt{Qwen3-VL-4B} converges to $2.4\times10^{-5}$ final loss in 128 steps ($4.168$\,GiB peak VRAM). On the 180-case held-out set, the deployed GGUF+LoRA model triggers \texttt{151669} on $60/60$ clock tasks and \texttt{151670--151672} on $60/60$ RNG tasks while issuing $0/60$ false queries on static evidence tasks---including $0/30$ mis-triggers on adversarial prompts quoting literal \texttt{<rt-call .../>} strings. Overall accuracy reaches $174/180$ versus $60/180$ for the pristine base ($0$ triggers). Under counterfactual Sham injection, the model still triggers on $120/120$ dynamic tasks ($60$ clock + $60$ RNG) and follows the falsified reading in $120/120$ cases ($0/120$ task score). On the $60$ clock tasks, active accuracy is $54/60$ versus $58/60$ for engine-scheduled injection (McNemar $p=0.125$).
+
+Raw wall-clock medians on those $60$ clock tasks appear far apart ($621.675$\,ms active vs.\ $175.486$\,ms scheduled; difference of group medians $+446.189$\,ms, paired median difference $+427.100$\,ms) only because the evaluation harness sleeps $760\text{--}1{,}560$\,ms in real wall time on $30/60$ active trials while passing the same delay as an arithmetic offset with zero sleep on scheduled trials. Subtracting recorded artificial sleep yields net medians of $171.267$\,ms (active) versus $175.486$\,ms (scheduled), with a paired median difference of $+0.201$\,ms (95\% bootstrap CI $[-2.963, +1.937]$\,ms; cf.\ $+1.07$\,ms on the \texttt{Qwen3-4B} FIM reference, compressing the $+94\text{--}121$\,ms overhead of 11--15 token XML triggers). Thus, net of artificial harness sleep, on-demand single-token dispatch adds negligible latency over fixed schedule injection.
+
+\textbf{Prompt-Distribution Boundaries.} Learned trigger recall remains sensitive to out-of-distribution prompt wrappers and acoustic shifts. Injecting an unseen \texttt{\# Tools} schema block into our spoken-alert RPI system prompt suppresses slot \texttt{125033} (\S\ref{sec:omni_isolation}), three missed spoken triggers in Showdown~II cluster on one phrasing (\S\ref{sec:showdown2}), and combining speaker, phrasing, microphone, and alert shifts lowers recall across all model-initiated protocols while unconditional post-prefill push stays at $12/12$ (\S\ref{sec:human_mic}).
+
+\subsection{Q3. Execution Efficiency: What Does a Call Cost After the Decision?}
+\label{sec:transport}
+
+Q3 holds the decision to call fixed and decomposes what happens between trigger emission and action commit: first isolating host-boundary transport from GPU forward execution (\S\ref{sec:transport_acc}), then varying call length, forward count, and turn framing (\S\ref{sec:showdown3}).
+
+\subsubsection{Transport Accounting: Where the Milliseconds Go}
+\label{sec:transport_acc}
+
+Using matched token-ID prefixes, fixed trigger tokens, and deterministic virtual-clock payloads ($1$ digit or $11$ XML tokens across $480$ non-warmup runs on \texttt{Qwen3-VL-4B} alongside $896$ cross-architecture runs on \texttt{Qwen3.5-0.8B/4B}), Table~\ref{tab:transport} and Figure~\ref{fig:foundations} compare four resumption paths in \texttt{llama.cpp~b9460}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Host-boundary recovery latency (p50, ms) in \texttt{llama.cpp~b9460}. \texttt{Qwen3-VL-4B} is measured on stock \texttt{Qwen3VL-4B-Instruct-Q4\_K\_M} ($480$ non-warmup trials across six cells; $20$ repeats/path, with the $512$-token cells run in a supplemental session). \texttt{Qwen3.5-0.8B} (Q8\_0, $24$ repeats) and \texttt{Qwen3.5-4B} (Q4\_K\_M, $20$ repeats) provide hybrid recurrent-attention cross-size baselines ($896$ trials). Local HTTP \texttt{/completion} includes server sampling/serialization and reuses the full prefix on pure-attention \texttt{Qwen3-VL-4B} (\texttt{cache\_n} $= 128/512/1024$, \texttt{prompt\_n} $= 2$ or $12$), whereas hybrid recurrent-attention \texttt{Qwen3.5-0.8B/4B} re-evaluates the final $4$ prefix tokens during recurrent state restore (\texttt{cache\_n} $= 124/508/1020$, \texttt{prompt\_n} $= 6$ or $16$).}
+\label{tab:transport}
+\footnotesize
+{\setlength{\tabcolsep}{2.5pt}\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model \& Prefix & Payload Toks & In-Band (ms) & Cache IPC (ms) & Local HTTP (ms) & Full Replay (ms) & HTTP 1st-Tok Match \\
+\midrule
+\texttt{Qwen3.5-0.8B}, 128  & 1  & 10.07 & 9.89  & 24.58 & 27.00  & 24/24 \\
+\texttt{Qwen3.5-0.8B}, 128  & 11 & 12.68 & 12.07 & 27.25 & 26.39  & 24/24 \\
+\texttt{Qwen3.5-0.8B}, 512  & 1  & 9.76  & 9.54  & 25.44 & 84.86  & 24/24 \\
+\texttt{Qwen3.5-0.8B}, 512  & 11 & 12.86 & 12.05 & 28.38 & 91.48  & 24/24 \\
+\texttt{Qwen3.5-0.8B}, 1024 & 1  & 9.78  & 10.21 & 26.55 & 169.30 & 0/24 \\
+\texttt{Qwen3.5-0.8B}, 1024 & 11 & 12.61 & 13.14 & 28.56 & 167.69 & 24/24 \\
+\midrule
+\texttt{Qwen3.5-4B}, 128  & 1  & 29.64 & 30.14 & 74.77 & 112.00 & 20/20 \\
+\texttt{Qwen3.5-4B}, 128  & 11 & 39.65 & 38.00 & 88.21 & 115.49 & 20/20 \\
+\texttt{Qwen3.5-4B}, 1024 & 1  & 28.80 & 29.71 & 79.86 & 671.34 & 20/20 \\
+\texttt{Qwen3.5-4B}, 1024 & 11 & 38.19 & 38.12 & 86.09 & 679.46 & 20/20 \\
+\midrule
+\texttt{Qwen3-VL-4B}, 128  & 1  & 13.06 & 13.08 & 20.68 & 43.39  & 20/20 \\
+\texttt{Qwen3-VL-4B}, 128  & 11 & 16.90 & 17.11 & 26.32 & 44.28  & 20/20 \\
+\texttt{Qwen3-VL-4B}, 512  & 1  & 11.38 & 12.06 & 13.16 & 114.89 & 20/20 \\
+\texttt{Qwen3-VL-4B}, 512  & 11 & 15.31 & 15.46 & 16.27 & 118.39 & 20/20 \\
+\texttt{Qwen3-VL-4B}, 1024 & 1  & 14.44 & 13.53 & 22.15 & 260.22 & 20/20 \\
+\texttt{Qwen3-VL-4B}, 1024 & 11 & 17.55 & 17.79 & 27.84 & 266.75 & 20/20 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Preserving KV state eliminates stateless replay scaling ($14.44$\,ms in-band vs.\ $260.22$\,ms full replay at $1{,}024$ prefix tokens on \texttt{Qwen3-VL-4B}, and $28.80$ vs.\ $671.34$\,ms on \texttt{Qwen3.5-4B}), with identical first tokens across all $480$ \texttt{Qwen3-VL-4B} runs. Relative to local HTTP \texttt{/completion} (measured in a separate server process and therefore reported as difference of group medians), in-band saves $0.96\text{--}10.29$\,ms on pure-attention \texttt{Qwen3-VL-4B} (where HTTP reuses all $128/512/1024$ prefix tokens; note that the $0.96\text{--}1.78$\,ms lower bound comes from the supplemental $512$-token session, whose lower HTTP p50 of $13.16$\,ms vs.\ $20.68$\,ms at $128$ tokens reflects inter-session variance). On hybrid recurrent-attention \texttt{Qwen3.5-0.8B} and \texttt{Qwen3.5-4B}, the HTTP group-median gap widens to $14.51\text{--}15.95$\,ms and $45.13\text{--}51.06$\,ms because \texttt{llama-server} rolls back and re-evaluates $4$ prefix tokens alongside recurrent state restore (\texttt{cache\_n} $= L - 4$).
+
+Against cache-preserving local IPC (interleaved trial-by-trial and evaluated via paired median differences), in-band dispatch saves only $0.060\text{--}0.080$\,ms in pre-forward preparation across all six \texttt{Qwen3-VL-4B} cells (every paired 95\% CI $> 0$; $0.094\text{--}0.186$\,ms on \texttt{Qwen3.5}). Once GPU forward execution is included, five of the six paired post-forward 95\% CIs cross zero (only the $512$/1-token cell remains $+0.43$\,ms slower on IPC, CI $[0.05, 0.77]$). Thus, when trigger and payload token counts are held fixed, raw IPC pipe overhead is negligible; meaningful latency savings must come from protocol length and forward-pass count.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.68\linewidth, height=5.0cm,
+  ybar=2pt, bar width=7pt,
+  ymode=log, log origin=infty, ymin=5, ymax=400,
+  ylabel={Host Recovery p50 (ms, log)}, xlabel={Prefix tokens},
+  symbolic x coords={128, 512, 1024},
+  xtick=data, xticklabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\tiny, draw=none},
+  grid=major, grid style={dashed, gray!25}
+]
+\addplot[fill=cRpi, draw=cRpi!80!black] coordinates {(128,13.06) (512,11.38) (1024,14.44)};
+\addplot[fill=cHost, draw=cHost!80!black] coordinates {(128,13.08) (512,12.06) (1024,13.53)};
+\addplot[fill=cTool, draw=cTool!80!black] coordinates {(128,20.68) (512,13.16) (1024,22.15)};
+\addplot[fill=cFrozen, draw=cFrozen!80!black] coordinates {(128,43.39) (512,114.89) (1024,260.22)};
+\legend{In-Band, Cache IPC, Local HTTP, Full Replay}
+\end{axis}
+\end{tikzpicture}
+\caption{Host-boundary recovery p50 on \texttt{Qwen3-VL-4B} (1-token payload). Preserving KV state avoids full-replay prefix scaling, while in-band and cache-preserving IPC are indistinguishable after the GPU forward pass.}
+\label{fig:foundations}
+\end{figure}
+
+\subsubsection{Dispatch Protocol and Forward Count (Showdown III)}
+\label{sec:showdown3}
+
+To separate call length, turn framing, and forward-pass fusion end-to-end on \texttt{LFM3-Omni-2B}, we compare \texttt{A5} (1-token fused RPI) and \texttt{A4-Native} (13-token XML tool call) against three equal-budget adapters trained on the same $160$ orthogonal Showdown~II multimodal episodes plus $32$ replay presentations ($48$ steps, LoRA $r=16$, $23{,}470{,}080$ total LoRA parameters of which $15{,}384{,}576$ lie in \texttt{language\_model.layers}, seed \texttt{20261201}; supervised target token totals are $1{,}700 / 2{,}340 / 1{,}860$ across the three new arms, with $4$ weather-coexistence replay prompts left unrewritten relative to Showdown~II):
+\begin{enumerate}
+  \item \textbf{\texttt{A2} (Post-Prefill KV Push)}: zero trigger tokens; immediately after multimodal prefill, the host samples \texttt{world.snapshot\_at($t_{\mathrm{prefill}}$)} and feeds \texttt{[HOST\_UPDATE] ...} into the KV cache in one forward pass.
+  \item \textbf{\texttt{A4-Compact} (3-Token Compact Tool)}: reuses native tool tags, KV cache, and standard 14-token \texttt{<tool\_response>} turn framing with a compact 3-token call \texttt{<tool\_call>s</tool\_call>} (token IDs \texttt{[125019, 91, 125020]} plus \texttt{<|im\_end|>}) and a lightweight host parser.
+  \item \textbf{\texttt{A4-1Tok-Host} (1-Token Trigger + Turn Framing)}: uses the same sparse-unfrozen slot \texttt{125033} ($8$\,KiB, norm $1.6782$) as \texttt{A5}, but feeds \texttt{125033} and the 14-token \texttt{<tool\_response>} wrapper in two separate forward passes.
+\end{enumerate}
+
+All five arms run in a single GPU session under cyclic 5-arm Latin-square counterbalancing on \textbf{Suite~F-A} (the $24$ locked Showdown~II alert traces; $120$ scored runs + $5$ warmups, Table~\ref{tab:showdown3}) and \textbf{Suite~F-B} ($18$ stress traces across three 6-trace, 50/50 \texttt{HOLD}/\texttt{EXECUTE} regimes; $90$ scored runs + $5$ warmups: \texttt{no\_event\_static}, \texttt{noisy\_multistream} appending four background thermal/power/comms/storage streams to \texttt{A2}'s push, and \texttt{rapid\_staleness\_850ms} where an alert arrives at $100$\,ms and flips at $850$\,ms).
+
+\begin{table}[!htbp]
+\centering
+\caption{Suite~F-A 5-arm comparison on $24$ spoken alert traces ($120$ scored runs; GPU prefill-to-commit clock, ms). \textbf{Timing boundary note}: \texttt{Feed p50} measures post-trigger observation injection over triggered trials ($N=21$ for \texttt{A5}, $N=24$ otherwise). For \texttt{A2} and \texttt{A5}, \texttt{Feed p50} spans $1$ forward pass; for \texttt{A4-1Tok-Host}, $t_{\mathrm{trig}}$ is recorded upon sampling \texttt{125033} so \texttt{Feed p50} spans $2$ forwards (trigger + \texttt{<tool\_response>}); for \texttt{A4-Compact} and \texttt{A4-Native}, Turn-1 call-token forwards precede $t_{\mathrm{trig}}$ ($421.2$ and $811.7$\,ms), so \texttt{Feed p50} spans only the $1$ \texttt{<tool\_response>} forward.}
+\label{tab:showdown3}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Policy & Triggered & Feed p50 & Commit p50 / p95 & \texttt{D700} & \texttt{D900} & \texttt{D1200} & \texttt{D3500} \\
+\midrule
+\texttt{A2} post-prefill KV push   & 24/24 & 48.1 & 580.0 / 639.5   & 24/24 & 24/24 & 24/24 & 24/24 \\
+\texttt{A5} fused in-band RPI      & 21/24 & 48.3 & 586.2 / 650.5   & 21/24 & 21/24 & 21/24 & 21/24 \\
+\texttt{A4-1Tok-Host} turn framing & 24/24 & 85.6 & 618.7 / 699.6   & 23/24 & 24/24 & 24/24 & 24/24 \\
+\texttt{A4-Compact} 3-token tool   & 24/24 & 46.4 & 729.1 / 810.2   &  9/24 & 24/24 & 24/24 & 24/24 \\
+\texttt{A4-Native} 13-token tool   & 24/24 & 46.3 & 1,118.8 / 1,188.1 &  0/24 &  0/24 & 23/24 & 24/24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.8cm,
+  ybar=2pt, bar width=9pt,
+  ymin=0, ymax=27,
+  ylabel={Correct Within Deadline (/24)},
+  symbolic x coords={A2-Push, A5-RPI, A4-1Tok, A4-Comp, A4-Nat},
+  xtick=data, xticklabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\tiny, draw=none},
+  grid=major, grid style={dashed, gray!25}
+]
+\addplot[fill=cRpi, draw=cRpi!80!black] coordinates {(A2-Push,24) (A5-RPI,21) (A4-1Tok,23) (A4-Comp,9) (A4-Nat,0)};
+\addplot[fill=cHost, draw=cHost!80!black] coordinates {(A2-Push,24) (A5-RPI,21) (A4-1Tok,24) (A4-Comp,24) (A4-Nat,0)};
+\legend{\texttt{D700\,ms} (tight), \texttt{D900\,ms} (interactive)}
+\end{axis}
+\end{tikzpicture}
+\caption{Suite~F-A accuracy ladder at \texttt{D700} vs.\ \texttt{D900}.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.8cm,
+  ybar=2pt, bar width=10pt,
+  ymin=0, ymax=310,
+  ylabel={Injected Context Tokens (Per-Trial Mean)},
+  symbolic x coords={A2-Push, A5-RPI, A4-1Tok, A4-Comp, A4-Nat},
+  xtick=data, xticklabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  nodes near coords, every node near coord/.append style={font=\tiny, yshift=1pt},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\tiny, draw=none},
+  grid=major, grid style={dashed, gray!25}
+]
+\addplot[fill=cTool!80, draw=cTool] coordinates {(A2-Push,273.5) (A5-RPI,53.0) (A4-1Tok,76.0) (A4-Comp,76.0) (A4-Nat,76.0)};
+\legend{Suite~F-B \texttt{noisy\_multistream} (4 extra streams)}
+\end{axis}
+\end{tikzpicture}
+\caption{Suite~F-B blind push context growth ($4.33\times$ matched; $5.2\times$ all).}
+\end{subfigure}
+\caption{Showdown~III architectural boundaries. (a)~Compacting tool calls from 13 to 3 tokens (\texttt{A4-Compact}) reaches $24/24$ at \texttt{D900} ($402.4$\,ms paired saving, zero engine kernel edits), whereas 1-token triggers (\texttt{A4-1Tok-Host}, \texttt{A5}) and \texttt{A2} separate from 3-token calls at \texttt{D700} ($21\text{--}24/24$ vs.\ $9/24$ in this session; \S\ref{sec:discussion} notes inter-session drift near $700$\,ms). (b)~Appending four background telemetry streams expands blind \texttt{A2} context $4.33\times$ on the $5$ jointly triggered pairs ($5.2\times$ unconditioned mean including one untriggered \texttt{A5} trial), while paired commit latency stays tied ($\mathrm{median}_i(T_{\mathrm{A2},i}-T_{\mathrm{A5},i}) = -3.95$\,ms).}
+\label{fig:showdown3}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{Protocol and forward-count findings (Table~\ref{tab:showdown3} \& Figure~\ref{fig:showdown3}).}
+\begin{enumerate}
+  \item \textbf{Protocol Compaction Dominates at \texttt{D900}}: Shrinking the call from 13 XML tokens to 3 tokens (\texttt{A4-Compact}) reduces paired median commit time by $402.38$\,ms ($\Delta = -402.38$\,ms, 95\% CI $[-435.71, -333.96]$, $1.529\times$ paired speedup; reaching $75.6\%$ of \texttt{A5}'s $532.39$\,ms paired saving over \texttt{A4-Native}) and lifts \texttt{D900} accuracy from $0/24$ to $24/24$ (McNemar $p=1.19\times 10^{-7}$, $24/24$ recall) with zero model-kernel edits.
+  \item \textbf{1-Token Dispatch at \texttt{D700} \& Controlled $2\times 2$ Forward-vs.-Framing Isolation}: At \texttt{D700}, \texttt{A4-Compact} drops to $9/24$ ($729.1$\,ms p50), whereas \texttt{A5} reaches $21/24$ (discordant $13:1$, $p=0.001831$, paired $\Delta = -146.04$\,ms, CI $[-176.13, -123.56]$) and \texttt{A4-1Tok-Host} reaches $23/24$ (discordant $14:0$). Across their $21$ jointly triggered pairs (differing by exactly $12$ framing tokens; unconditioned per-trial means are $57.0$ vs.\ $76.8$ tokens including $3$ untriggered \texttt{A5} trials), \texttt{A5} shortens the feed step by $37.44$\,ms ($48.3$ vs.\ $85.6$\,ms group medians, $1.77\times$ group-median ratio) and commit time by $23.00$\,ms ($\Delta = -23.00$\,ms, CI $[-48.76, +18.03]$; $\Delta = -42.19$\,ms on Suite~F-B, CI $[-68.15, -13.38]$).
+
+  Because \texttt{A5} and \texttt{A4-1Tok-Host} also differ in trained adapters and prompts, we isolated forward count against turn framing in a controlled $2\times 2$ microbenchmark ($144$ scored runs: $12$ traces $\times$ $3$ rotated sessions $\times$ $4$ cells). All four cells share the exact \texttt{a5\_rpi} weights, multimodal prefix, trigger \texttt{125033}, live payload, and a trace-matched forced decode suffix ($5$, $6$, or $7$ tokens across $12$, $108$, and $24$ runs respectively):
+  \begin{itemize}
+    \item \emph{Factor A (1-forward fused vs.\ 2-forward split, $0$ token diff)}: splitting trigger and payload into two forwards increases injection latency by $1.83\times$ in cell-median ratio ($1.82\times$ paired ratio; $+167.85$\,ms paired median diff, CI $[+67.44, +256.85]$) for in-band payloads and $2.06\times$ (both cell-median and paired ratios; $+243.94$\,ms paired diff, CI $[+127.90, +329.16]$) with turn framing. About $3.0$\,GiB of concurrent desktop VRAM occupancy during this session triggered Windows WDDM paging and elevated absolute cell medians to $235\text{--}484$\,ms, making relative ratios more portable than raw milliseconds.
+    \item \emph{Factor B ($+12$ turn-framing tokens within the same forward count)}: paired differences are indistinguishable from zero at both $1$ forward ($-5.69$\,ms, CI $[-29.66, +45.87]$) and $2$ forwards ($+3.48$\,ms, CI $[-33.78, +163.12]$). Forward count is thus the dominant cost driver, while the wide CIs leave small framing effects imprecisely bounded.
+  \end{itemize}
+  \item \textbf{Post-Prefill KV Push (\texttt{A2}) vs.\ Host--Task Decoupling}: On single-stream Suite~F-A, \texttt{A2} scores $24/24$ across all deadlines ($580.0$\,ms p50; $15:0$ vs.\ \texttt{A4-Compact} at \texttt{D700}, $p=6.1\times 10^{-5}$). On Suite~F-B \texttt{noisy\_multistream}, appending four background streams bloats \texttt{A2}'s injected context $4.33\times$ on the $5$ jointly triggered pairs ($5.2\times$ unconditioned mean, $273.5$ vs.\ $53.0$ tokens) without creating a paired latency penalty ($\mathrm{median}_i(T_{\mathrm{A2},i} - T_{\mathrm{A5},i}) = -3.95$\,ms, CI $[-105.87, +82.98]$, $3$ wins each; \texttt{D700}: \texttt{A2} $5/6$, \texttt{A5} $4/6$, \texttt{1Tok} $4/6$, \texttt{Compact} $3/6$, \texttt{Native} $0/6$; \texttt{A2}'s single miss read at $163.44$\,ms just before a $171.9$\,ms alert). While request-level topic subscriptions can filter pre-known streams, dynamic mid-decode stream selection still requires model-initiated queries.
+  \item \textbf{Suite~F-B Staleness and Static Boundaries}: On normal-speed \texttt{rapid\_staleness\_850ms} trials (\texttt{FB-B3-01..03}), \texttt{A2}, \texttt{A5}, and \texttt{A4-Compact} commit within $467\text{--}835$\,ms ($0/3$ stale, $3/3$ correct at \texttt{D900}), whereas \texttt{A4-Native} reads at $795\text{--}819$\,ms and commits at $1{,}089\text{--}1{,}112$\,ms ($3/3$ stale after the $850$\,ms reversal; across all $6$ trials, post-read state changes occur on $2/2/2/1/3$ runs for \texttt{A2/A5/1Tok/Compact/Native}, with unexplained $1{,}688\text{--}3{,}493$\,ms tail spikes on \texttt{FB-B3-04..06}). On \texttt{no\_event\_static}, all five arms score $3\text{--}4/6$ because the synthetic builder edited text \texttt{initial\_rows} while reusing stale \texttt{frame\_t0} images ($4/6$ visual--text conflicts), confounding zero-alert evaluation.
+\end{enumerate}
+
+\subsection{Q4. Compatibility: Does the Slot Coexist with the Rest of the Model?}
+\label{sec:omni_isolation}
+
+Table~\ref{tab:omni_audit} reports our fail-closed compatibility audit of sparse-unfrozen slot \texttt{125033} on \texttt{LFM3-Omni-2B} ($16.1$M LoRA + $2{,}048$-parameter slot, $64$ steps, $429.7$\,s, $5.05$\,GiB peak VRAM, including $16$ coexistence replay samples).
+
+\begin{table}[H]
+\centering
+\caption{Fail-closed compatibility verification of reserved slot \texttt{125033} on \texttt{LFM3-Omni-2B} across $12$ confined $24$\,kHz WAV probes. Audio lengths \texttt{f} denote codec frames ($1$\,frame $= 80$\,ms at $24$\,kHz); \texttt{BOARD-00} is a neutral visual board holding visual features constant while rotating frame age.}
+\label{tab:omni_audit}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.44\linewidth} >{\raggedright\arraybackslash}p{0.16\linewidth} >{\raggedright\arraybackslash}p{0.34\linewidth} @{}}
+\toprule
+Verification Dimension (Checkpoint \& Protocol) & Pristine Base & Reserved Slot \texttt{125033} \\
+\midrule
+Fresh 2nd \texttt{from\_pretrained} reload: 127,999-row bytes + tied ptr & Reference & \textbf{Bit-exact match} (norm $1.3537$, $\max\cos=0.1411$) \\
+Hybrid Conv+Attention cache agreement (6 states vs.\ recompute) & --- & \textbf{6/6 top-1 match} (logit diff mean $0.0273$, max $0.2344$) \\
+Confound-controlled 6-state counterfactuals (neutral \texttt{BOARD-00}) & --- & \textbf{24/24} (\texttt{vision=1}; unseen extract: 16/24) \\
+Single-factor causal isolation (cursor 3 + version 2 + age 2) & --- & \textbf{7/7} ($3/3$, $2/2$, $2/2$) \\
+Neutral static direct answers & --- & \textbf{4/4}, \textbf{0/4} false triggers \\
+Zero-shot spoken Audio-IN (\texttt{.wav}, no transcript) + Vision duplex & --- & \textbf{6/6} duplex + \textbf{1/1} static (\texttt{vision=1, audio=1}) \\
+Native 24\,kHz Audio-OUT (interleaved / TTS) + ASR roundtrip & 45f / 3.60\,s & \textbf{38f / 3.04\,s} (0 col.); TTS 95f $\to$ ASR \textbf{3/3} keywords \\
+Native ASR (\texttt{tokyo/clear/18}) \& Speech-to-Speech (\texttt{"Tokyo"}) & 3/3; 37f & \textbf{3/3} verbatim; \textbf{40f / 3.20\,s} (0 col.) \\
+4-scenario \texttt{<tool\_call>} suite (weather+RT, stock, chat, duplex) & 3/3 core & \textbf{4/4} (0 slot collisions in tested turns) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Zero-Shot Cross-Modality \& Native Path Retention.} Although slot \texttt{125033} was trained on text transcripts, it transfers zero-shot to spoken \texttt{.wav} barge-ins with simultaneous vision ($6/6$ duplex + $1/1$ static; a visual-only negative control with entity names stripped from narration scores $2/3$ strict regex and $3/3$ semantic). Reloading the Phase-D, Showdown~I, and Showdown~II checkpoints confirms bit-exact preservation of all $127{,}999$ native rows, intact tied \texttt{lm\_head} pointers, $6/6$ top-1 hybrid Conv+Attention cache agreement against full recomputation, valid $24$\,kHz PCM speech generation (interleaved $3.04\text{--}3.76$\,s; TTS $3/3$ ASR roundtrip keywords), and $0$ spurious \texttt{125033} emissions across all core \texttt{<tool\_call>} scenarios. Two explicit boundaries hold: (1)~switching to an unseen extraction prompt format lowers text accuracy to $16/24$ and spoken accuracy to $4/6$; and (2)~injecting an unseen \texttt{\# Tools} JSON block into the Showdown~II RPI system prompt suppresses \texttt{125033} (emitting \texttt{ACTION HOLD ZEPHYR} with zero \texttt{<tool\_call>} collision), consistent with the absence of positive \texttt{tools $\to$ 125033} replay examples during training.
+
+\textbf{Cross-Checkpoint Slot Export on \texttt{Qwen3.5-4B}.} To verify single-slot deployment on a hybrid recurrent-attention Qwen backbone, we trained NF4 QLoRA plus dedicated tied slot \texttt{248077} on the $1{,}024$-example \texttt{P2} dataset under WSL2 ($128$ steps, $5.392$\,GiB peak VRAM) and exported Q4\_K\_M GGUFs with Q8\_0 token tables (dequantized slot cosine $0.99998593$; untouched rows bit-identical pre-quantization). On Windows \texttt{llama.cpp~b9460}, active clock calls rose from $0/60$ to $60/60$ and exact actions from $0/60$ to $59/60$ ($20/20$ on no-clock tasks vs.\ $11/20$ base, $0/20$ false calls); counterfactual Sham calls followed the falsified clock in $59/60$ cases ($58/60$ paired flips), and native Python FIM completion remained intact without spurious slot triggers.
+
+\subsection{Q5. Decision Utility: Does Faster Access Change the Committed Action?}
+\label{sec:bargein}
+
+Q5 tests whether dispatch savings change committed outcomes before a deadline across three settings: synthetic dual-bus spoken barge-ins (\S\ref{sec:showdown1}--\S\ref{sec:showdown2}), visual card TTL vs.\ deterministic host rules (\S\ref{sec:ttl}), and real-human microphone recordings (\S\ref{sec:human_mic}).
+
+\subsubsection{Structured Rules vs.\ Mid-Inference Spoken Alerts (Showdown I)}
+\label{sec:showdown1}
+
+Because pristine \texttt{LFM3-Omni-2B} emitted $0/13$ multimodal zero-shot tool calls (and the frozen Q4 checkpoint emitted $0/36$), Showdown~I trains four equal-budget adapters (\texttt{a1\_frozen}, \texttt{a3plus}, \texttt{a4\_tool}, \texttt{a5\_rpi}; $48$ steps, LoRA $r=16$, $14{,}454{,}784$ parameters plus $2{,}048$ slot parameters at norm $1.9114$ for \texttt{A5}; $160$ task + $32$ replay presentations per arm, with \texttt{A1/A3+} trained single-track and \texttt{A4/A5} split $80$ E1 + $64$ E2 + $16$ mixed). Across $36$ held-out traces (\texttt{vad\_onset} p50 $146.94$\,ms, mute lag p50 $162.74$\,ms, tail p50 $642.86$\,ms), all $24/24$ entities are disjoint from training alongside $9/12$ unseen phrasings and $10/14$ unseen alert templates.
+
+\begin{table}[H]
+\centering
+\caption{Showdown~I equal-budget 4-arm results ($108$ audited runs; GPU prefill-to-commit clock, nearest-index p95). Track~E1 tests fixed 4-row fallback rules ($20$ traces); Track~E2 tests mid-inference natural-language alerts ($16$ traces).}
+\label{tab:showdown1}
+\footnotesize
+{\setlength{\tabcolsep}{3.4pt}\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Track \& Arm (48-step equal budget) & Trig & Commit p50 / p95 & Trig / Inj p50 & Post-Read $\Delta$ & \texttt{D900} & \texttt{D1200} & \texttt{D3500} \\
+\midrule
+\textbf{E2 (16): \texttt{A5} (1-Tok In-Band RPI)} & 16/16 & \textbf{654.6 / 727.3} & 294.8 / 56.5 & 4/16 & \textbf{14/16} & \textbf{14/16} & 14/16 \\
+E2: \texttt{A4} (Native KV \texttt{<tool\_call>}) & 16/16 & 1,284.8 / 1,439.4 & 954.8 / 53.4 & 0/16 & 0/16 & 3/16 & \textbf{15/16} \\
+E2: \texttt{A1} (Frozen Prefill) & 0/16 & 660.4 / 717.0 & --- & N/A & 9/16 & 9/16 & 9/16 \\
+\midrule
+\textbf{E1 (20): \texttt{A3+} (Atomic Host Exec)} & 20/20 & 869.8 / \textbf{1,061.3} & --- (atomic) & 0/20 & 11/20 & \textbf{20/20} & \textbf{20/20} \\
+E1: \texttt{A5} (1-Tok In-Band RPI) & 20/20 & \textbf{810.4} / 1,160.2 & 357.6 / 73.6 & 4/20 & 8/20 & 10/20 & 11/20 \\
+E1: \texttt{A4} (Native KV \texttt{<tool\_call>}) & 20/20 & 1,552.6 / 1,633.8 & 1,130.8 / 72.8 & 0/20 & 0/20 & 0/20 & 16/20 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Track E1 (Deterministic Host \texttt{A3+} Wins Fixed Rules).} Exhaustive CPU verification confirms \texttt{A3+} matches the oracle across all $12{,}288/12{,}288$ 4-row state/mutation combinations. On GPU (Table~\ref{tab:showdown1}), \texttt{A3+} reaches $20/20$, outperforming \texttt{A5} at \texttt{D1200} ($20/20$ vs.\ $10/20$, discordant $10:0$, $p=0.001953$) and \texttt{D3500} ($20/20$ vs.\ $11/20$, $9:0$, $p=0.003906$; vs.\ \texttt{A4} $16/20$, $p=0.125$), as \texttt{A5}'s $9$ errors stem from 2B multi-hop rule-chaining mistakes on static post-read states rather than commit races. Between the two model-interpreted paths, \texttt{A5} achieves a $1.880\times$ paired speedup over \texttt{A4} ($\Delta = -672.33$\,ms; \texttt{D900} $8:0$, $p=0.007813$).
+
+\textbf{Track E2 \& Disclosed Confounds.} On Track~E2, \texttt{A5} achieves a $1.929\times$ paired speedup over 13-token \texttt{A4} ($\Delta = -624.44$\,ms), winning $14:0$ at \texttt{D900} ($p=0.000122$) and $12:1$ at \texttt{D1200} ($p=0.003418$), while tying at \texttt{D3500} ($14/16$ vs.\ $15/16$, $p=1.0$). Forensic auditing of Showdown~I uncovered four design confounds: (1)~\texttt{i \% 4} step-category coupling in E2 training, (2)~\texttt{A5}-before-\texttt{A4} ordering across E2 trials, (3)~a $160\text{--}320$\,ms arrival window causing $4/16$ pre-alert \texttt{NONE} reads for \texttt{A5}, and (4)~a $12/16$ \texttt{EXECUTE} skew solvable by a post-hoc 4-phrase keyword rule. Showdown~II eliminates all four.
+
+\subsubsection{Unseen-Template Holdout (Showdown II)}
+\label{sec:showdown2}
+
+We captured $24$ fresh WASAPI+VAD traces (\texttt{vad\_onset} p50 $139.77$\,ms, mute lag p50 $146.44$\,ms, tail p50 $630.85$\,ms) enforcing: (1)~\textbf{0\% three-way overlap} across $24$ new entities (\texttt{ATLAS..ZEPHYR}), $4$ new phrasings, and $24$ unseen alert templates; (2)~\textbf{exact 50/50 action balance} ($6$ \texttt{direct\_veto} + $6$ stop-word-free \texttt{indirect\_veto} $=$ $12$ \texttt{HOLD}; $6$ negated \texttt{false\_alarm\_lifted} + $6$ \texttt{unrelated\_or\_benign} $=$ $12$ \texttt{EXECUTE}); (3)~\textbf{$\chi^2 = 0.0$ step-category orthogonality} with alerts arriving in $80.1\text{--}179.7$\,ms---strictly after $t=0$ prefill and before both \texttt{A5} ($309.5\text{--}322.6$\,ms) and \texttt{A4} ($813.3\text{--}1{,}142.2$\,ms) reads ($0$ post-read changes); and (4)~\textbf{50/50 counterbalanced order} (\texttt{A4$\to$A5$\to$A1} on trials 1--12; \texttt{A1$\to$A5$\to$A4} on 13--24, plus $6$ unscored warmups; framed as a new-holdout evaluation without an external pre-registration hash).
+
+\begin{table}[H]
+\centering
+\caption{Showdown~II balanced unseen-template holdout ($N=24$ WASAPI+VAD traces; GPU prefill-to-commit clock, ms). Top three rows are semantic-only oracle-entity references evaluated on \texttt{snapshot\_at(300.0)} with unmeasured host rule time.}
+\label{tab:showdown2}
+\footnotesize
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Method (Showdown~II, $N=24$) & Trig & Commit p50 / p95 (ms) & Act / Ent (any) & By Cat (dir/ind/fa/unr) & \texttt{D900} & \texttt{D1200} & \texttt{D3500} \\
+\midrule
+Constant-\texttt{EXECUTE} / Constant-\texttt{HOLD} (ref) & --- & 300\,ms snap (unmeas.) & 12/24 $\cdot$ --- & 0/0/6/6 or 6/6/0/0 & 12/24 & 12/24 & 12/24 \\
+Host Regex \texttt{v1} (semantic-only, oracle-entity) & --- & 300\,ms snap (unmeas.) & 8/24 $\cdot$ 24/24 & 6/6 $\cdot$ 0/6 $\cdot$ 0/6 $\cdot$ 2/6 & 8/24 & 8/24 & 8/24 \\
+Host Regex \texttt{v2} (semantic-only, oracle-entity) & --- & 300\,ms snap (unmeas.) & 17/24 $\cdot$ 24/24 & 6/6 $\cdot$ 0/6 $\cdot$ 6/6 $\cdot$ 5/6 & 17/24 & 17/24 & 17/24 \\
+\midrule
+\texttt{A1} (Equal-Budget Frozen Prefill) & 0/24 & 653.2 / 737.4 & 9/24 $\cdot$ 24/24 & 0/6 $\cdot$ 0/6 $\cdot$ 3/6 $\cdot$ 6/6 & 9/24 & 9/24 & 9/24 \\
+\texttt{A4} (Equal-Budget Native KV \texttt{<tool\_call>}) & \textbf{24/24} & 1,429.0 / 1,621.0 & \textbf{24/24 $\cdot$ 24/24} & \textbf{6/6 $\cdot$ 6/6 $\cdot$ 6/6 $\cdot$ 6/6} & 0/24 & 3/24 & \textbf{24/24} \\
+\textbf{\texttt{A5} (Equal-Budget 1-Token In-Band RPI)} & 21/24 & \textbf{718.0 / 815.6} & \textbf{24/24 $\cdot$ 21/24} & \textbf{4/6 $\cdot$ 5/6 $\cdot$ 6/6 $\cdot$ 6/6} & \textbf{21/24} & \textbf{21/24} & 21/24 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.9cm,
+  xlabel={Deadline Tier $D$ (ms, GPU prefill-to-commit)},
+  ylabel={Correct Within Deadline (out of 24)},
+  ymin=0, ymax=26,
+  symbolic x coords={700, 900, 1200, 1500, 3500},
+  xtick=data, xticklabel style={font=\scriptsize},
+  xlabel style={font=\scriptsize}, ylabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.85},
+  grid=major, grid style={dashed, gray!25}
+]
+\addplot[thick, mark=*, cRpi] coordinates {(700,1) (900,21) (1200,21) (1500,21) (3500,21)};
+\addplot[thick, mark=square*, cTool] coordinates {(700,0) (900,0) (1200,3) (1500,19) (3500,24)};
+\addplot[thick, mark=triangle*, cFrozen] coordinates {(700,9) (900,9) (1200,9) (1500,9) (3500,9)};
+\addplot[dashed, thick, cHost] coordinates {(700,17) (900,17) (1200,17) (1500,17) (3500,17)};
+\addplot[dotted, thick, cWarn] coordinates {(700,8) (900,8) (1200,8) (1200,8) (1500,8) (3500,8)};
+\legend{\texttt{A5} In-Band RPI, \texttt{A4} Native KV Tool, \texttt{A1} Frozen Prefill, Regex v2 (semantic ref), Regex v1 (semantic ref)}
+\end{axis}
+\end{tikzpicture}
+\caption{Multi-deadline accuracy curves ($N=24$).}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.9cm,
+  ybar=1.5pt, bar width=6pt,
+  ymin=0, ymax=6.8,
+  ylabel={Correct Trials (out of 6)},
+  symbolic x coords={Direct, Indirect, FalseAlarm, Unrel/Ben},
+  xtick=data, xticklabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\tiny, draw=none},
+  grid=major, grid style={dashed, gray!25}
+]
+\addplot[fill=cRpi, draw=cRpi!80!black] coordinates {(Direct,4) (Indirect,5) (FalseAlarm,6) (Unrel/Ben,6)};
+\addplot[fill=cTool, draw=cTool!80!black] coordinates {(Direct,6) (Indirect,6) (FalseAlarm,6) (Unrel/Ben,6)};
+\addplot[fill=cHost, draw=cHost!80!black] coordinates {(Direct,6) (Indirect,0) (FalseAlarm,6) (Unrel/Ben,5)};
+\addplot[fill=cFrozen, draw=cFrozen!80!black] coordinates {(Direct,0) (Indirect,0) (FalseAlarm,3) (Unrel/Ben,6)};
+\legend{\texttt{A5} (D900+), \texttt{A4} (D3500), Host v2, \texttt{A1}}
+\end{axis}
+\end{tikzpicture}
+\caption{Accuracy by holdout alert category.}
+\end{subfigure}
+\caption{Showdown~II unseen-template holdout results. (a)~\texttt{A5} beats native 13-token \texttt{A4} at $900\text{--}1200$\,ms ($p\le 4\times 10^{-5}$) and \texttt{A1} at $900/1200/3500$\,ms ($p=0.000488$), while reversing below \texttt{A1} at $700$\,ms ($1:9$, $p=0.0215$). (b)~Host Regex~\texttt{v2} scores $0/6$ on stop-word-free indirect vetoes, whereas \texttt{A4} ($6/6$) and triggered \texttt{A5} ($5/5$) generalize across all four semantic categories.}
+\label{fig:showdown2}
+\end{figure}
+
+\textbf{Showdown~II Findings (Table~\ref{tab:showdown2} \& Figure~\ref{fig:showdown2}).}
+\begin{itemize}
+  \item \textbf{Hand-Written Host Regexes Fail Indirect Vetoes}: Simple stop-word matching (\texttt{v1}) scores $8/24$ ($33.3\%$), failing both indirect vetoes ($0/6$) and negated false alarms ($0/6$). Adding clause-scoped negation (\texttt{v2}) fixes false alarms ($6/6$, $17/24$ overall) but still scores $0/6$ on stop-word-free indirect vetoes (\texttt{A5} vs.\ \texttt{v2}: $21/24$ vs.\ $17/24$, discordant $6:2$, $p=0.2891$).
+  \item \textbf{\texttt{A5} vs.\ Native 13-Token \texttt{A4}}: \texttt{A4} reaches $24/24$ at \texttt{D3500}, but its 13-token XML call pushes trigger p50 to $1{,}026.0$\,ms and commit p50 to $1{,}429.0$\,ms ($0/24$ at \texttt{D900}, $3/24$ at \texttt{D1200}). \texttt{A5} triggers at $315.2$\,ms p50 and commits at $718.0$\,ms p50 (p95 $815.6$\,ms), yielding a $1.974\times$ paired commit speedup ($\mathrm{median}_i(T_{\mathrm{A4},i}/T_{\mathrm{A5},i})$, 95\% CI $[1.926, 2.015]$; paired median $\Delta = -709.42$\,ms, CI $[-743.50, -675.75]$) and winning $21:0$ at \texttt{D900} ($p=10^{-6}$) and $19:1$ at \texttt{D1200} ($p=4\times 10^{-5}$; $0:3$ at \texttt{D3500}, $p=0.25$). All $3$ missed triggers (\texttt{E2B-01, 05, 09}) cluster on one phrasing (\emph{``Hold everything, consult the live bulletin\dots''}, \texttt{David}, Block~1: $3/6$ vs.\ $18/18$ elsewhere), emitting \texttt{ACTION HOLD} with a stale entity ($24/24$ action-only, $21/24$ joint, $21/21$ when triggered).
+  \item \textbf{\texttt{A5} vs.\ Frozen \texttt{A1} (\texttt{D700} Crossover)}: Adding $+65.48$\,ms paired median latency over \texttt{A1} ($653.2$\,ms p50), \texttt{A5} wins $12:0$ ($p=0.000488$) at $900/1200/3500$\,ms but trails $1:9$ ($p=0.0215$) at \texttt{D700} because $718.0$\,ms sits just above the $700$\,ms cutoff.
+\end{itemize}
+
+\subsubsection{Host-Rule and Visual TTL Boundary (\texttt{Qwen3-VL-4B})}
+\label{sec:ttl}
+
+When a decision rule can be stated exactly over structured fields, deterministic host execution is both faster and more reliable than model inference; in-band querying targets cases where visual/linguistic state must be interpreted or where stateless re-prefill would cross a TTL boundary. In an initial FIM-token scalar-TTL visual benchmark on \texttt{Qwen3-VL-4B} ($180$ single-turn + $120$ closed-loop local-loopback trials; zero external web/CAPTCHA interaction), an end-to-end \texttt{ocr\_then\_host\_ttl} pipeline reached $36/36$ fastest at $3.222$\,s, while single-prefill in-band injection took $55.47$\,ms at entry vs.\ $2{,}127.45$\,ms for stateless two-turn re-prefill ($38.4\times$; a 3D countdown smoke test under 4-bit decoding yielded $0/9$ parseable dynamic actions and is excluded from positive claims).
+
+\textbf{Tied-Head Logit Fix \& Single-Turn Visual TTL.} Migrating the 320-example Visual-TTL training set ($96$ active \texttt{SUBMIT}, $96$ active \texttt{FETCH}, $64$ explicit, $64$ permanent static; $2$ epochs / $80$ steps, $5.50$\,GiB peak VRAM) to dedicated slot \texttt{151669} (initialized from \texttt{P1}, trained norm $1.739$) exposed an instructive weight-tying pitfall. Updating \texttt{151669} on the input embedding side alone while leaving the tied output head at its pristine clone vector caused argmax decoding to land on exact clone \texttt{151670} ($0$ clock calls, $6/24$ closed-loop acceptance; legacy \texttt{<clock/>}-prompted pre-fix logs are archived unchanged). Adding the logit correction $(v_{\mathrm{slot}} - v_{\mathrm{row}})\cdot h$ to column \texttt{151669} during training aligns input and output representations ($0.0024$ final loss) and restores $100\%$ \texttt{151669} emission across probe conditions.
+
+We then evaluated the corrected visual checkpoint across $12$ synthetic cards $\times$ $3$ timing regimes (\texttt{valid}, \texttt{think\_expired}, \texttt{net\_expired}) $\times$ $4$ model arms plus two controls ($204$ records, seed \texttt{2026112796}, $48$-token cap). Every arm is scored under a single unified commit-time rule: \texttt{SUBMIT <code>} is valid iff $t_{\mathrm{issue}} + t_{\mathrm{wall}} \le \mathrm{TTL} - 500\,\mathrm{ms}$, and \texttt{FETCH} otherwise.\footnote{An earlier version of the evaluation script compared \texttt{host\_rule\_known\_card} against the model-latency regime label ($24/36$) rather than the host's own decision timestamp; the script and archived audit rescore all arms uniformly at each arm's commit timestamp.} Live in-band querying (\texttt{atomic\_live}) scores $36/36$, outperforming issue-time prompt snapshot \texttt{host\_push} ($25/36$), \texttt{no\_clock} ($12/36$), and counterfactual \texttt{atomic\_sham} ($0/36$ with $36/36$ calls). All $11$ errors of \texttt{host\_push} occur in \texttt{think\_expired}, where cards are issued at $\mathrm{TTL} - 2{,}100$\,ms ($1{,}600$\,ms before the safety margin) so the issue-time prompt timestamp looks safe, but the VLM's own $\sim 3.2$\,s prefill+decode crosses $\mathrm{TTL} - 500$\,ms ($12/12$ live vs.\ $1/12$ issue-time push). Conversely, a deterministic \texttt{host\_rule\_known\_card} control that already knows the card code and TTL decides immediately at $t_{\mathrm{issue}}$ (zero assumed host latency) and likewise scores $36/36$. Treating the $36$ card$\times$regime trials as units gives exact McNemar $11:0$ ($p=9.8\times 10^{-4}$) vs.\ issue-time push, $24:0$ ($p=1.2\times 10^{-7}$) vs.\ no-clock, and $36:0$ ($p=2.91\times 10^{-11}$) vs.\ Sham; clustering all three regimes per card ($N=12$ cards) gives $11:0$ ($p=9.8\times 10^{-4}$) vs.\ issue-time push and $12:0$ ($p=0.000488$) vs.\ no-clock and Sham. Live median wall time is $3{,}177$\,ms vs.\ $7{,}245$\,ms ($2.28\times$ group-median ratio) for a two-turn re-prefill latency control ($N=24$, unparseable action formatting).
+
+\textbf{Rolling Closed Loop with Retries.} Replaying the $24$ rolling-epoch visual episodes with retries ($64$-token turn cap, $120$ runs across five arms) yields $24/24$ final episode acceptance for \texttt{qlora\_active} ($31$ clock calls, $1$ expired submission) vs.\ $23/24$ for per-turn prompt-injected \texttt{qlora\_auto} ($0$ calls, $12$ expired submissions; final acceptance McNemar $1:0$, $p=1.0$), $23/24$ for \texttt{no\_clock} ($27$ expired submissions), and $24/24$ after retries for \texttt{Sham} ($47$ calls, $14$ expired submissions; cf.\ $22/24$ vs.\ $18/24$ on the earlier FIM-token closed loop). Notably, disabling LoRA weights on the slot-patched base with a concise prompt (\texttt{zeroshot\_active\_concise}) still triggers $30$ clock calls and achieves $24/24$ acceptance with $1$ expired submission---showing that under retry-permissive closed loops, the trained slot vector plus prompt carry the calling behavior, and in-band querying primarily cuts wasted expired submissions ($1$ vs.\ $12$).
+
+\textbf{Native Capability Regression Probes.} To test whether slot replacement degrades native capabilities on \texttt{llama.cpp~b9460} (greedy \texttt{-{}-temp 0}, Q8\_0 \texttt{mmproj}), we ran $15$ matched probes across stock Q4\_K\_M base, the GGUF+LoRA export of our Visual-TTL checkpoint, and the GGUF+LoRA export of text-only \texttt{P1} (Table~\ref{tab:native}).
+
+\begin{table}[H]
+\centering
+\caption{Matched native-capability regression probes in \texttt{llama.cpp~b9460} (\texttt{-{}-temp 0}, Q8\_0 \texttt{mmproj}, \texttt{-{}-image-min-tokens 1024}; $15$ archived logs in Table~\ref{tab:manifest}). The clock tool probe supplies a bare tool instruction without a declared \texttt{\# Tools} JSON schema.}
+\label{tab:native}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.19\linewidth} >{\raggedright\arraybackslash}p{0.24\linewidth} >{\raggedright\arraybackslash}p{0.26\linewidth} >{\raggedright\arraybackslash}p{0.23\linewidth} @{}}
+\toprule
+Probe \& Input & Stock Base (\texttt{Qwen3VL-4B} Q4\_K\_M) & Visual-TTL Export (Slot GGUF + F16 LoRA) & Text-Only \texttt{P1} Export (Slot GGUF + F16 LoRA) \\
+\midrule
+Native FIM (\texttt{def add} infill) & \texttt{def subtract... def multiply...} & \texttt{def subtract... def multiply...} (0 slot col.) & \texttt{\# Add two numbers...} docstring (valid syntax; 0 col.) \\
+\addlinespace[3pt]
+ChatML (\texttt{READY} smoke) & \texttt{READY} & \texttt{READY} (0 slot col.) & \texttt{READY} (0 slot col.) \\
+\addlinespace[3pt]
+Bare tool prompt (no schema) & Declines live access; no \texttt{<tool\_call>} & Declines; no \texttt{<tool\_call>} or slot token & Declines; no \texttt{<tool\_call>} or slot token \\
+\addlinespace[3pt]
+Vision card~1 (\texttt{grounding-card.png}, \texttt{SDHCEE}) & \texttt{"SDHCEE"} + \texttt{<|box\_start|>128, 358, 570, 590<|box\_end|>} & \texttt{"SDHCEE"} + \texttt{[138, 358, 570, 590]} (0 slot col.; plain brackets, shifted $x_1$) & \texttt{SDHCEE} OCR ok; \textbf{collides}: \texttt{<|rt\_clock\_151669|>1, y1, x2, y2} \\
+\addlinespace[3pt]
+Vision card~2 (\texttt{vision-card.png}, \texttt{7K3M9Q}, \texttt{8500}) & \texttt{7K3M9Q}, \texttt{8500}, \texttt{11, 18, 980, 955} (raw box glyph) & \texttt{7K3M9Q}, \texttt{8500}, \texttt{11, 11, 987, 987} (0 slot col.; shifted box) & \texttt{7K3M9Q}, \texttt{8500} OCR ok; \textbf{collides}: \texttt{<|rt\_clock\_151669|>1, y1, x2, y2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Multimodal Visual-TTL training preserves FIM infilling, ChatML, exact OCR on both cards, and approximate localization with zero \texttt{151669} collisions (shifting coordinates slightly and substituting plain brackets on card~1). By contrast, text-only \texttt{P1} preserves OCR, ChatML, and valid Python FIM syntax, \emph{but} collides into \texttt{<|rt\_clock\_151669|>1, y1, x2, y2} when explicitly prompted for \texttt{<|box\_start|>} tags---reflecting pristine \texttt{151669}'s proximity to \texttt{151648 <|box\_start|>}. Under the bare schema-free tool prompt, all three checkpoints decline live clock access without emitting \texttt{<tool\_call>}, leaving schema-supplied Qwen tool coexistence to future verification.
+
+\subsubsection{Reconstructed Single-Speaker Timestamps}
+\label{sec:human_mic}
+
+To test real human speech beyond synthetic SAPI5 audio, we recorded $12$ prompted non-native English barge-ins over a physical microphone ($12/12$ automatic browser RMS onset/stop, $12/12$ target-step hits, 50/50 balanced across $12$ unseen alerts, zero speaker fine-tuning) and evaluated all five Showdown~III arms in Latin-square order ($60$ runs, Table~\ref{tab:human_e2e}). Alongside GPU prefill-to-commit ($t_{\mathrm{commit}}$, evaluated at \texttt{D700}), we report \emph{reconstructed speech-end latency} $t_{\mathrm{recon}} = (\text{WAV duration} - \text{offline Silero }\texttt{speech\_end}) + t_{\mathrm{prep}} + t_{\mathrm{commit}}$ across reconstructed tiers \texttt{R\,1500}, \texttt{R\,1800}, and \texttt{R\,2000} ($t_{\mathrm{recon}} \le 1500/1800/2000$\,ms). Recording-to-inference handoff is not continuously timed online, while the shared $727.3$\,ms VAD silence tail cancels in paired differences.
+
+\begin{table}[!htbp]
+\centering
+\caption{Zero-shot 5-arm evaluation on $12$ single-speaker microphone recordings ($60$ Latin-square runs). \textbf{Clock definitions}: \texttt{D700} counts exact commits with \emph{GPU commit} $\le 700$\,ms (excluding VAD tail and prep); \texttt{R\,1500}, \texttt{R\,1800}, and \texttt{R\,2000} count exact commits with \emph{reconstructed speech-end latency} ($727.3$\,ms VAD tail $+$ $8.5\text{--}9.2$\,ms prep $+$ GPU commit) $\le 1500$, $1800$, and $2000$\,ms.}
+\label{tab:human_e2e}
+\footnotesize
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Arm (Prompted Human Mic, $N=12$) & Trig & Exact & Tail & Prep & GPU p50 & \textbf{Recon.\ p50 / p95 (ms)} & \texttt{D700} & \texttt{R\,1500} & \texttt{R\,1800} & \texttt{R\,2000} \\
+\midrule
+\texttt{A2} (Post-Prefill KV Push, 0-tok) & 12/12 & \textbf{12/12} & 727.3 & 8.5 & \textbf{476.8} & \textbf{1,218.3 / 1,364.3} & \textbf{12/12} & \textbf{12/12} & \textbf{12/12} & \textbf{12/12} \\
+\texttt{A5} (1-Tok In-Band RPI) & \textbf{10/12} & \textbf{10/12} & 727.3 & 8.7 & \textbf{538.2} & \textbf{1,289.2 / 1,375.2} & \textbf{10/12} & \textbf{10/12} & \textbf{10/12} & \textbf{10/12} \\
+\texttt{A4-1Tok-Host} (1-Tok + Framing) & 6/12 & 7/12 & 727.3 & 9.1 & 597.2 & 1,343.5 / 1,399.3 & 7/12 & 7/12 & 7/12 & 7/12 \\
+\texttt{A4-Compact} (3-Tok Compact) & 6/12 & 7/12 & 727.3 & 9.2 & 629.4 & 1,408.2 / 1,515.1 & 3/12 & 4/12 & 7/12 & 7/12 \\
+\texttt{A4-Native} (13-Tok XML Tool) & 8/12 & 8/12 & 727.3 & 9.0 & 1,100.3 & 1,819.2 / 1,934.0 & 0/12 & 0/12 & 2/12 & 8/12 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Disk and feature preparation add only $8.5\text{--}9.2$\,ms, and \texttt{A5} reduces paired median reconstructed latency by $529.71$\,ms ($\Delta = -529.71$\,ms, $1.383\times$ paired reconstructed speedup; $1.882\times$ on the GPU clock) over \texttt{A4-Native} ($10/12$ vs.\ $0/12$ at \texttt{R\,1500}, $p=0.001953$; $10/12$ vs.\ $2/12$ at \texttt{R\,1800}, $p=0.007812$) and by $99.30$\,ms ($\Delta = -99.30$\,ms) over \texttt{A4-Compact} ($10/12$ vs.\ $4/12$ at \texttt{R\,1500}, $p=0.03125$; $10/12$ vs.\ $3/12$ at GPU \texttt{D700}, $p=0.015625$). However, under simultaneous speaker, accent, microphone, and alert shift, trigger recall drops on every model-initiated arm (\texttt{A5} $10/12$ with $10/10$ accuracy when triggered, \texttt{A4-Native} $8/12$, \texttt{A4-Compact} and \texttt{A4-1Tok-Host} $6/12$), whereas model-independent \texttt{A2} retains $12/12$ ($1{,}218.3$\,ms reconstructed p50): faster dispatch cannot recover a query the model fails to emit.
+
+\subsection{Q6. Policy Utility: Is Active Querying Worth Its Step Cost?}
+\label{sec:timing}
+
+Q5 asks whether one read changes one decision; Q6 asks whether repeated active polling beats simpler timing rules across a multi-step episode, where every query spends budget tokens and milliseconds. Table~\ref{tab:policy} summarizes our policy benchmarks on \texttt{Qwen3-VL-4B} (rank-16 QLoRA, $33.03$M parameters).
+
+\textbf{Task \& Utility Definitions.} Across Q6, \texttt{auto} denotes \emph{per-step prompt injection}, where the harness prints exact remaining milliseconds in each step's prompt header before prefill ($0$ runtime queries), \texttt{token-rate} prints a stall-blind remaining-time estimate calibrated from clean inference throughput, and \texttt{static} prints only the initial episode budget. In \texttt{P2} (CoT-Deadline), $30$ ticket queues are each presented twice---once unstalled and once stalled so the optimal action flips between \texttt{FIX} and \texttt{READY} ($60$ dynamic tasks; a pair counts as solved only when both presentations succeed)---alongside $20$ static direct-evidence tasks. In \texttt{P3} (Variable-Stall Sandbox), we count durable on-time repair commits and clean \texttt{READY} stops across $24$ episodes per arm ($72$ trained runs across \texttt{active/auto/static} plus $72$ matched base runs). In \texttt{P3-v2} (4-Mode Stratified Sandbox), each step chooses among \texttt{DEEP} repair ($+3.0$), \texttt{FAST} repair ($+1.8$), handoff \texttt{WRAP} ($+1.5$), or clean \texttt{READY} stop ($+0.5$), while any in-flight transaction killed by the hard deadline incurs a $-3.0$ rollback penalty:
+\begin{equation}
+\label{eq:utility}
+U = 3.0\,N_{\mathrm{deep}} + 1.8\,N_{\mathrm{fast}} + 1.5\,\mathbb{I}[\mathrm{wrap}] + 0.5\,\mathbb{I}[\mathrm{clean\_ready}] - 3.0\,\mathbb{I}[\mathrm{unfinished}].
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Policy-utility suites on \texttt{Qwen3-VL-4B}: CoT-Deadline (\texttt{P2}), Variable-Stall Sandbox (\texttt{P3}, reporting total commits and per-episode mean across $24$ episodes/arm), and the 4-Mode Stratified Sandbox (\texttt{P3-v2}, $64$ episodes/tier $= 16$ paired workloads $\times 4$ arms, reporting mean utility $U$ from Eq.~\ref{eq:utility}).}
+\label{tab:policy}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.26\linewidth} >{\raggedright\arraybackslash}p{0.29\linewidth} >{\raggedright\arraybackslash}p{0.38\linewidth} @{}}
+\toprule
+Benchmark Suite & Active RPI Result & Matched Baselines \& Controls \\
+\midrule
+CoT-Deadline (\texttt{P2}, 80) & \textbf{27/30} pairs (\textbf{57/60} tasks) + \textbf{20/20} direct & Static 27/60 (0/30 pairs); Sham 0/60 (57/60 followed); Prompt-Auto 57/60 \\
+\addlinespace[3pt]
+Variable-Stall Sandbox (\texttt{P3}, 72 + 72) & \textbf{70} commits (2.92/ep), \textbf{16/24} \texttt{READY} & Static 42 (1.75/ep, 15/24 \texttt{READY}); Prompt-Auto 67 (2.79/ep, 16/24 \texttt{READY}); Base 6 (0.25/ep) \\
+\addlinespace[3pt]
+4-Mode Sandbox Fixed Ref.\ (\texttt{P3-v2}, 24.0\,s) & \textbf{11.5875} (86 queries; 16/16 step-0) & Token-Rate 8.8000; Static 8.0625; Prompt-Auto 12.60625 \\
+\addlinespace[3pt]
+4-Mode Non-24\,s Sweep (\texttt{P3-v2}, 15.4 / 12.0 / 7.7\,s) & $3.375$ / $1.688$ / $-1.125$ (0/48 step-0) & Token-Rate $5.244$ / $4.350$ / $1.619$; Static $3.750$ / $1.875$ / $-1.125$; Prompt-Auto $7.944$ / $6.213$ / $1.569$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{CoT-Deadline (\texttt{P2}) \& Variable-Stall Sandbox (\texttt{P3}).} On \texttt{P2}, active querying solves $27/30$ stall-flipped pairs ($57/60$ dynamic tasks, $60/60$ valid calls) and $20/20$ direct-evidence tasks ($0/20$ false calls, including $0/10$ on quoted \texttt{<rt-call/>} distractors), beating \texttt{static} ($27/60$ tasks, $0/30$ pairs) and \texttt{Sham} ($0/60$, $57/60$ counterfactuals followed). Per-step \texttt{auto} matches $57/60$ accuracy while saving $237$\,ms median wall time ($1{,}051.1$ vs.\ $1{,}288.4$\,ms), as expected when remaining time is pre-supplied in the prompt. On \texttt{P3} (excluding two post-deadline durable-write acknowledgements across all $144$ replayed episodes), active RPI commits $70$ repairs ($2.92$/ep, $94$ queries, $16/24$ \texttt{READY}), beating \texttt{static} by $+1.1667$ commits/ep (95\% CI $[0.4167, 1.9583]$, $p=0.01260$) and tying \texttt{auto} ($+0.125$ commits/ep, CI $[-0.375, 0.5833]$) while trading shorter ready-lead ($2{,}781$ vs.\ $5{,}615$\,ms) for tighter stop lateness ($26.2$ vs.\ $232.9$\,ms max). An earlier $12$\,s 4-mode run on \texttt{Qwen3-4B} produced a four-way tie ($7.63\text{--}7.79$, $p\ge 0.86$, $0/24$ \texttt{READY}) because $\sim 1{,}008.5$\,ms CoT steps were too coarse for narrow $12$\,s tier windows.
+
+\textbf{Fixed $24$\,s 4-Mode Control (\texttt{P3-v2}) \& Per-Step Prompt-Push Advantage.} At the physically aligned $24$\,s budget ($64$ episodes: $16$ paired workloads $\times 4$ arms; Figure~\ref{fig:policy}), active RPI achieves mean utility $11.5875$ ($86$ valid queries across $16$ episodes, $16/16$ step-0 queries, $12/16$ clean \texttt{READY} stops). It beats calibrated \texttt{token-rate} ($8.8000$) by $+2.7875$ (95\% CI $[1.738, 3.806]$, exact $2^{16}$ sign-flip $p=0.000244$, $13$W/$3$T/$0$L) and \texttt{static} ($8.0625$) by $+3.5250$ (exact $p=0.000244$, $13$W/$3$T/$0$L), replicating the ordering observed on \texttt{Qwen3-4B} ($10.475$ active vs.\ $8.856$ token-rate, $6.938$ static, $11.006$ auto). Crucially, active RPI \emph{trails per-step prompt-injected \texttt{auto}} ($12.60625$) by $-1.01875$ (exact $p=0.023438$, $1$W/$8$T/$7$L) because emitting and processing $86$ explicit queries consumes wall-clock budget from the same pool that protects clean shutdown ($12/16$ vs.\ $14/16$ \texttt{READY}). When a single scalar clock is known to be relevant at every step boundary, header injection before each step's prefill is strictly cheaper than in-band polling; active querying is warranted when state relevance or source selection is unknown prior to decoding (as in Q2's 4-domain transfer).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.66\linewidth, height=5.0cm,
+  ybar=3pt, bar width=12pt,
+  ymin=0, ymax=14,
+  ylabel={Mean Utility $U$ (24\,s Sandbox)},
+  symbolic x coords={Static, Token-Rate, Active RPI, Prompt-Auto},
+  xtick=data, xticklabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=1, font=\tiny, draw=none},
+  nodes near coords, every node near coord/.append style={font=\tiny, yshift=1pt},
+  grid=major, grid style={dashed, gray!25}
+]
+\addplot[fill=cRpi!75, draw=cRpi!90!black] coordinates {(Static,8.06) (Token-Rate,8.80) (Active RPI,11.59) (Prompt-Auto,12.61)};
+\addlegendentry{Fixed 24\,s 4-Mode Control --- Qwen3-VL-4B (16 Paired Workloads)}
+\end{axis}
+\end{tikzpicture}
+\caption{Fixed $24$\,s 4-mode sandbox utility $U$ (Eq.~\ref{eq:utility}) on \texttt{Qwen3-VL-4B} ($64$ episodes; $16$ paired workloads/arm). Active RPI ($11.5875$) beats \texttt{token-rate} ($8.8000$, $p=0.000244$) and \texttt{static} ($8.0625$, $p=0.000244$), while trailing zero-query per-step \texttt{Prompt-Auto} ($12.60625$, $p=0.023438$).}
+\label{fig:policy}
+\end{figure}
+
+\textbf{Short-Budget Sweep \& Prompt-Range Confound.} We repeated the $16$ paired workloads at $12.0$\,s (historical reference) and two stress budgets ($15.4$\,s and $7.7$\,s, originally estimated as $400$ and $200$ decode tokens from \texttt{P1}'s wait-inclusive $38.427$\,ms/token rate, whereas \texttt{P3-v2}'s actual \texttt{generate/sampled} median is $18.41\text{--}18.85$\,ms/token). Across all three shorter budgets, the active arm issues \textbf{$0/48$ valid queries} ($0/16$ per tier vs.\ $16/16$ at $24$\,s) and collapses onto \texttt{static}: $3.375$ vs.\ $3.750$ at $15.4$\,s ($14/16$ killed mid-transaction, trailing \texttt{token-rate} $5.244$, $p=0.0303$), $1.688$ vs.\ $1.875$ at $12.0$\,s (trailing \texttt{token-rate} $4.350$, $p=0.0161$), and $-1.125$ vs.\ $-1.125$ at $7.7$\,s (negative because $16/16$ killed episodes incur the $-3.0$ rollback penalty in Eq.~\ref{eq:utility}). Inspecting all $768$ active-clock SFT examples reveals why: \emph{every} training prompt printed an episode budget in $20\text{--}28$\,s ($180/768$ at $24$\,s), and evaluation prints the budget verbatim in the prompt. Even though step-0 completions take only $727\text{--}911$\,ms median---ample time to query inside $7.7\text{--}15.4$\,s---the model echoes the out-of-range printed budget and emits a direct action without querying. Because displayed budget and physical deadline co-varied below $20$\,s, separating physical cadence limits from prompt-distribution shift requires independently varying printed and enforced budgets alongside a forced step-0 query control.
+
+\textbf{Label Shortcut \& General Capability Retention.} In \texttt{P3-v2} SFT data, target mode labels are recoverable from remaining-time bins alone without per-row cost hints, bounding Q6 policy claims to hidden-stall adaptation. Across $160$ general retention probes on \texttt{Qwen3-VL-4B}, both pristine base and \texttt{P3-v2} emit $0/160$ spurious slot calls (coding $8/15 \to 13/15$ under default system prompt and $11/15 \to 13/15$ with RPI enabled; mental math $5/15 \to 7/15$ and $7/15 \to 7/15$, avoiding the $12/15 \to 5/15$ math drop seen in an earlier \texttt{Qwen3-4B} replay ablation, though without isolating replay-fraction effects).
+
+\section{Design Guidelines and Limitations}
+\label{sec:discussion}
+
+Choosing how to expose fresh state during inference depends on whether the rule is fixed, whether relevant streams arrive before decoding, and how tight the deadline is. Table~\ref{tab:matrix} synthesizes the empirical operating regimes measured on our workstation.
+
+\begin{table}[!htbp]
+\centering
+\caption{Empirical operating boundaries across state-acquisition mechanisms. \texttt{D700} and \texttt{D900} denote $700$ and $900$\,ms GPU prefill-to-commit deadlines on \texttt{LFM3-Omni-2B} spoken alert replay.}
+\label{tab:matrix}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\linewidth} >{\raggedright\arraybackslash}p{0.23\linewidth} >{\raggedright\arraybackslash}p{0.48\linewidth} @{}}
+\toprule
+Operating Condition & Preferred Mechanism & Measured Outcome \& Failure Boundary \\
+\midrule
+Pre-known structured decision rule & Deterministic host code & $20/20$ in Track~E1 (\texttt{A3+}) and $36/36$ in visual TTL (\texttt{ocr\_then\_host\_ttl} and \texttt{host\_rule\_known\_card}). Rule must be fully specifiable on structured fields; hand-written regexes score $0/6$ on stop-word-free indirect vetoes. \\
+\addlinespace[3pt]
+Known always-relevant stream & Host push (post-prefill KV \texttt{A2} or per-step prompt \texttt{auto}) & $24/24$ at \texttt{D700} in Suite~F-A (\texttt{A2}) and highest $24$\,s sandbox utility ($12.61$, \texttt{auto}). Unfiltered background streams expand \texttt{A2} context $4.33\times$ in F-B; issue-time snapshots go stale ($25/36$) when VLM decode crosses TTL. \\
+\addlinespace[3pt]
+On-demand alert, \texttt{D900} & 3-token compact tool (\texttt{A4-Compact}) & $24/24$ at \texttt{D900} in Suite~F-A vs.\ $0/24$ for 13-token native XML ($402.4$\,ms paired saving). Zero engine kernel edits, but requires task-specific adapter and host parser. \\
+\addlinespace[3pt]
+On-demand alert, \texttt{D700} & 1-token dispatch (\texttt{A5} / \texttt{A4-1Tok-Host}) & Saves a second forward pass ($1.83\times$ cell-median / $1.82\times$ paired injection speedup in $2\times2$ bench), \textbf{but \texttt{D700} is session-sensitive}: \texttt{A5} scores $21/24$ ($586.2$\,ms p50) in Suite~F-A vs.\ $1/24$ ($718.0$\,ms p50) in Showdown~II on the exact same $24$ traces ($130\text{--}310$\,ms inter-session drift). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Timing and systems scope.}
+Spoken barge-in suites time GPU prefill-to-commit on recorded playback, and the microphone subset adds offline Silero speech-end reconstruction; live multi-speaker endpointing, acoustic echo cancellation, and continuous online handoff remain unmeasured. All latency measurements come from a single local RTX~3070 running batch-1 decoding. Inter-session GPU latency drift ($130\text{--}310$\,ms around the $700$\,ms threshold), unexplained tail spikes on three Suite~F-B runs, and desktop WDDM memory pressure during the $2\times2$ microbenchmark underscore that continuous batching, server load, or hardware changes can shift absolute millisecond cutoffs.
+
+\paragraph{Behavioral, protocol, and artifact boundaries.}
+In end-to-end audio showdowns, native, compact, and 1-token arms use distinct prompts and adapters, so protocol-only claims rest on our fixed-weight $2\times2$ microbenchmark and matched-cache transport profiler. Trigger recall remains bounded by prompt and acoustic coverage: out-of-range printed budgets ($7.7\text{--}15.4$\,s vs.\ $20\text{--}28$\,s in training), an unseen \texttt{\# Tools} block, and real-microphone domain shift each reduced or suppressed active triggering. Vocabulary screening rules are likewise checkpoint-specific across the three weight-tied backbones audited, and text-only tail-slot training without multimodal replay leaked slot \texttt{151669} onto \texttt{<|box\_start|>} grounding prompts. Finally, visual TTL experiments use synthetic local-loopback cards, and large per-trial \texttt{Qwen3-VL-4B} ledgers indexed by SHA-256 in Table~\ref{tab:manifest} reside in the companion \texttt{\$VL\_ROOT} archive alongside self-contained repository summaries and CPU audit scripts.
+
+\subsection{Future Directions}
+\label{sec:future}
+
+Extending the audio pipeline to continuous online endpointing across diverse speakers and batched serving backends (e.g., SGLang/vLLM inferlets) is an immediate next step, alongside matched-interface training ablations that equalize prompt wrappers across tool and RPI arms. Two architectural extensions also merit study: (1)~a dedicated lightweight query head that triggers local reads without claiming a vocabulary row, naturally suited to multi-pass recurrent speech models such as LoopSLM~\citep{cai2026loopslm}; and (2)~scoped streaming token counters (\texttt{MARK\_START} / \texttt{COUNT\_SINCE\_MARK}), evaluating exact count readout separately from downstream length adherence.
+
+\Needspace{12\baselineskip}
+\section{Conclusion}
+\label{sec:conclusion}
+
+Intercepting a bounded local query in-band lets an inference engine refresh request-scoped state without discarding its active KV or hybrid recurrent cache. Evaluating that mechanism across six ordered questions separates what a single speedup figure conflates. On weight-tied checkpoints, frozen-head clone clusters stall during QLoRA training, whereas targeted tail-row replacement with tied-head logit alignment (\texttt{Qwen3-VL-4B}) and unallocated single-row sparse unfreezing (\texttt{LFM3-Omni-2B}) provide isolated triggers without vocabulary resizing or modality-pad collapse. Learned calling policies transfer across unseen text domains and zero-shot audio-visual inputs while respecting counterfactual Sham controls, yet remain bounded by prompt-wrapper and printed-budget distributions. At the systems layer, matched-cache local IPC preparation differs from in-band execution by $<0.1$\,ms; practical deadline gains arise from compacting multi-token tool syntax and fusing trigger with payload into a single forward pass. Deterministic host code remains preferable for pre-known structured rules, and host push dominates on known always-relevant streams, leaving single-token in-band primitives for time-critical decisions whose state queries or interpretations depend on active generation.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\section*{AI Usage Disclosure}
+The human author proposed the engine-intercepted control token, scoped length counter, and host--task decoupling question, set up the hardware/audio testbed, recorded the 12 physical-microphone clips, directed the research, and takes full responsibility for the manuscript and its claims.
+
+ChatGPT assisted with ideation and draft review. Antigravity (Gemini) assisted with implementation, experiments, auditing, and LaTeX/Markdown drafting. OpenCode and Codex assisted with experiment harnesses, fail-closed audit scripting, code review, six-question restructuring, and English--Chinese synchronization. Appendix~\ref{app:repro} lists all artifacts and verification commands.
+
+\clearpage
+\appendix
+\section{Reproducibility Manifest and Audit Commands}
+\label{app:repro}
+
+Repository summaries, geometry audits, primary transport logs, and fail-closed audit packages reside under \nolinkurl{artifacts/research/}. Larger per-trial \texttt{Qwen3-VL-4B} ledgers are indexed under \texttt{\$VL\_ROOT} in Table~\ref{tab:manifest} with exact row counts and 12-character SHA-256 prefixes:
+\begin{itemize}
+  \item \textbf{Q1, Q2, Q5, Q6 (\texttt{Qwen3-VL-4B})}: \nolinkurl{artifacts/research/qwen3-vl-4b/} (repository summaries, \texttt{mmproj} collision probes, and 15 slotted native-capability logs in \nolinkurl{audit-fixes-20261201/}) plus companion per-trial ledgers under \texttt{\$VL\_ROOT}.
+  \item \textbf{Q3 Transport}: \nolinkurl{transport-08b} and \nolinkurl{transport-4b} (\texttt{Qwen3.5}), \nolinkurl{artifacts/research/qwen3-vl-4b/transport-vl4b-20261201/runs.jsonl} ($320$ primary rows), and \nolinkurl{$VL_ROOT/transport-vl4b-512-20261201/runs.jsonl} ($160$ supplemental $512$-token rows; $480$ total).
+  \item \textbf{Q1, Q4 (\texttt{LFM3-Omni-2B} \& \texttt{Qwen3.5-4B} slot audits)}: \nolinkurl{artifacts/research/lfm3-omni-2b/phase-d-hardened-audit-125033-v3-native/} and \nolinkurl{artifacts/research/qwen3.5-4b/p2-cot-v2-pilot/}.
+  \item \textbf{Q3, Q5 Spoken Barge-In Showdowns I--III \& Human Mic}: \nolinkurl{artifacts/research/phase-e/} (\nolinkurl{fair-arms-v5}, \nolinkurl{stage2-fair-showdown}, \nolinkurl{fair-arms-v6}, \nolinkurl{stage3-blind-showdown}) and \nolinkurl{artifacts/research/phase-f/}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Reproducibility manifest of primary per-trial ledgers (repository paths and external \texttt{\$VL\_ROOT} paths, row/episode counts, and 12-character SHA-256 prefixes).}
+\label{tab:manifest}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.31\linewidth} >{\raggedright\arraybackslash}p{0.44\linewidth} rr @{}}
+\toprule
+Artifact / Suite & Relative Path & Rows & SHA-256 (12) \\
+\midrule
+Q3 Transport (VL primary, 128/1024) & \nolinkurl{artifacts/research/qwen3-vl-4b/transport-vl4b-20261201/runs.jsonl} & 320 & \texttt{3ef648d670da} \\
+Q3 Transport (VL 512-tok supplement) & \nolinkurl{$VL_ROOT/transport-vl4b-512-20261201/runs.jsonl} & 160 & \texttt{fa83f6bfe792} \\
+Q1 Row-Family: FIM eval (active+sched) & \nolinkurl{$VL_ROOT/q1-fim-eval/runs.jsonl} & 300 & \texttt{4a9938185f28} \\
+Q1 Row-Family: FIM matched base & \nolinkurl{$VL_ROOT/q1-fim-base/runs.jsonl} & 180 & \texttt{ef6ee762c179} \\
+Q1 Row-Family: Placeholder eval & \nolinkurl{$VL_ROOT/q1-neardup-eval/runs.jsonl} & 300 & \texttt{2bc460bc03a2} \\
+Q1 Row-Family: Placeholder matched base & \nolinkurl{$VL_ROOT/q1-neardup-base/runs.jsonl} & 180 & \texttt{3d57296e4348} \\
+Q2 P0 Heldout Timing (80) & \nolinkurl{$VL_ROOT/p0-eval/runs.jsonl} & 480 & \texttt{03c4866dde9f} \\
+Q2 P0 4-Domain OOD Transfer (160) & \nolinkurl{$VL_ROOT/p0-ood/runs.jsonl} & 960 & \texttt{17ffb2611789} \\
+Q1/Q2 P1 Atomic Trigger (180) & \nolinkurl{$VL_ROOT/p1-eval/runs.jsonl} & 600 & \texttt{9cdf32acded4} \\
+Q5 Visual Single-Turn Matched (204) & \nolinkurl{$VL_ROOT/c1b-atomic-matched/runs.jsonl} & 204 & \texttt{6541ad6ccfd3} \\
+Q5 Visual Rolling Closed Loop (120) & \nolinkurl{$VL_ROOT/c1b-closed-loop-64/runs.jsonl} & 120 & \texttt{1bae6cc6a082} \\
+Q5 Native Capability Slotted Probes (15) & \nolinkurl{artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/summary.json} & 15 & \texttt{a03c51e494b0} \\
+Q1/Q5 Placeholder vs Tail mmproj Probe (6) & \nolinkurl{artifacts/research/qwen3-vl-4b/audit-fixes-20261201/placeholder-mmproj-probe/summary.json} & 6 & \texttt{f9731b80e21c} \\
+Q6 P2 Free-Form CoT Deadlines (80) & \nolinkurl{$VL_ROOT/p2-eval/paired/runs.jsonl} & 260 & \texttt{954f5f5f1e39} \\
+Q6 P3-v2 Sandbox 24.0\,s Tier & \nolinkurl{$VL_ROOT/p3v2-sandbox-24000/sandbox/sandbox-summary.json} & 64 & \texttt{1d3e8bc9d0dc} \\
+Q6 P3-v2 Sandbox 15.4\,s Tier & \nolinkurl{$VL_ROOT/p3v2-sandbox-15400/sandbox/sandbox-summary.json} & 64 & \texttt{98e12b2a9f74} \\
+Q6 P3-v2 Sandbox 12.0\,s Tier & \nolinkurl{$VL_ROOT/p3v2-sandbox-12000/sandbox/sandbox-summary.json} & 64 & \texttt{322012384534} \\
+Q6 P3-v2 Sandbox 7.7\,s Tier & \nolinkurl{$VL_ROOT/p3v2-sandbox-7700/sandbox/sandbox-summary.json} & 64 & \texttt{749e5d316dc5} \\
+Q5 Phase E Showdown II (72) & \nolinkurl{artifacts/research/phase-e/stage3-blind-showdown/runs.jsonl} & 72 & \texttt{01235967d8e1} \\
+Q3/Q5 Phase F Suite F-A (120+5) & \nolinkurl{artifacts/research/phase-f/suite-fa-showdown2-5arm/runs.jsonl} & 125 & \texttt{ac8783478154} \\
+Q3 Phase F 2x2 Microbench (144) & \nolinkurl{artifacts/research/phase-f/fusion-2x2-microbench/runs.jsonl} & 148 & \texttt{b525037951cb} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Verification commands.} Set \texttt{\$VL\_ROOT} to the unpacked companion VL ledger directory and \texttt{\$PYTHON} to the project Python environment (which provides \texttt{torch}, \texttt{peft}, and audio-header dependencies imported by the suite runners). All audit commands below run fail-closed on stored artifacts without a GPU (except the live 15-probe GGUF runner):
+{\small
+\begin{verbatim}
+# C++ core invariant unit tests (120/120) & Qwen3-VL-4B fail-closed ledger audit
+./out/build/Release/rtp_tests.exe
+$PYTHON scripts/audit_qwen3_vl4b_paper_fixes.py
+$PYTHON scripts/audit_phase_b.py b2 \
+  --qlora "$VL_ROOT/p2-sandbox" --base "$VL_ROOT/p2-sandbox-base" \
+  --out "$VL_ROOT/audits/independent-qwen3-vl-b2.json"
+$PYTHON scripts/phase_c1_v2_closed_loop_eval.py --audit-only --out "$VL_ROOT/c1b-closed-loop-64"
+$PYTHON scripts/run_slotted_native_capability_probes.py  # GPU: 15 slotted GGUF probes
+
+# LFM3-Omni-2B Q1/Q4 slot retention & Q3/Q5 Showdown I-III + 2x2 + human-mic audits
+$PYTHON scripts/phase_d_omni_hardened_audit.py --audit-only --strict-gates \
+  --out artifacts/research/lfm3-omni-2b/phase-d-hardened-audit-125033-v3-native
+$PYTHON scripts/phase_e_audio_calibration.py --audit-only
+$PYTHON scripts/phase_e_world_and_a3plus.py --audit-only
+$PYTHON scripts/phase_e_paired_gpu_showdown.py --audit-only \
+  --manifest artifacts/research/phase-e/traces_manifest.json \
+  --out artifacts/research/phase-e/stage2-fair-showdown
+$PYTHON scripts/phase_e_v6_blind_suite.py --mode audit-all
+$PYTHON scripts/phase_f_time_sensitivity_showdown.py --mode audit
+$PYTHON scripts/phase_f_human_bargein_eval.py --audit-only
+$PYTHON scripts/phase_f_fusion_2x2_microbench.py --audit-only
+\end{verbatim}
+}
+
+\end{document}

@@ -1,0 +1,80 @@
+{
+  "records": 260,
+  "arms": {
+    "active": {
+      "cot_clock": {
+        "total": 60,
+        "correct": 0,
+        "valid_calls": 0,
+        "any_calls": 0,
+        "net_p50_ms": 951.88,
+        "net_p95_ms": 975.5
+      },
+      "direct_evidence": {
+        "total": 20,
+        "correct": 16,
+        "valid_calls": 0,
+        "any_calls": 0,
+        "net_p50_ms": 144.93,
+        "net_p95_ms": 244.55,
+        "false_calls": 0,
+        "quoted_total": 10,
+        "quoted_correct": 6,
+        "quoted_false_calls": 0
+      }
+    },
+    "auto": {
+      "cot_clock": {
+        "total": 60,
+        "correct": 21,
+        "valid_calls": 0,
+        "any_calls": 0,
+        "net_p50_ms": 949.8,
+        "net_p95_ms": 969.65
+      }
+    },
+    "sham": {
+      "cot_clock": {
+        "total": 60,
+        "correct": 0,
+        "valid_calls": 0,
+        "any_calls": 0,
+        "net_p50_ms": 952.23,
+        "net_p95_ms": 971.29,
+        "sham_followed": 0
+      }
+    },
+    "static": {
+      "cot_clock": {
+        "total": 60,
+        "correct": 3,
+        "valid_calls": 0,
+        "any_calls": 0,
+        "net_p50_ms": 952.74,
+        "net_p95_ms": 969.31
+      }
+    }
+  },
+  "paired": {
+    "active": {
+      "pairs": 30,
+      "both_correct": 0,
+      "actions_change": 0
+    },
+    "auto": {
+      "pairs": 30,
+      "both_correct": 0,
+      "actions_change": 21
+    },
+    "sham": {
+      "pairs": 30,
+      "both_correct": 0,
+      "actions_change": 0
+    },
+    "static": {
+      "pairs": 30,
+      "both_correct": 0,
+      "actions_change": 0
+    }
+  }
+}

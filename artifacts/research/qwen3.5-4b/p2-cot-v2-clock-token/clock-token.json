@@ -1,0 +1,42 @@
+{
+  "version": "qwen3.5-4b-p2-cot-v2-clock-token-v1",
+  "base_model": "F:/AI/metatuned/qwen3.5-4b",
+  "tie_word_embeddings": true,
+  "hidden_size": 2560,
+  "vocab_rows": 248320,
+  "tokenizer_rows": 248077,
+  "clock_token": {
+    "id": 248077,
+    "spelling": "<|rtp_clock|>",
+    "legacy_id": 151661,
+    "legacy_text": "<|fim_suffix|>"
+  },
+  "tokenizer": {
+    "dir": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3.5-4b/p2-cot-v2-clock-token/tokenizer",
+    "length": 248078,
+    "files": {
+      "chat_template.jinja": "a92e1dd97cb1cb175c9b70c0828e146bea4371c2643319b661b777e89811972e",
+      "tokenizer.json": "270b3a76c41c14eb15bc0906d33682eb6bc7e8fe1d3cb68ff0fa6c700039c8df",
+      "tokenizer_config.json": "a6076025ef20ea49439d2a4d97fdb20949c90a20d29aea83e678f71d4baedf66"
+    }
+  },
+  "roundtrip": {
+    "id": 248077,
+    "spelling": "<|rtp_clock|>",
+    "encoded": [
+      248077
+    ],
+    "decoded": "<|rtp_clock|>",
+    "tokenizer_length": 248078,
+    "embedding_rows": 248320,
+    "native_tokens": {
+      "<|endoftext|>": 248044,
+      "<|im_start|>": 248045,
+      "<|im_end|>": 248046,
+      "<|fim_prefix|>": 248060,
+      "<|fim_middle|>": 248061,
+      "<|fim_suffix|>": 248062,
+      "<|audio_pad|>": 248076
+    }
+  }
+}

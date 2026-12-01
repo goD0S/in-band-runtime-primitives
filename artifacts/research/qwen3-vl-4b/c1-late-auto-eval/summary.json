@@ -1,0 +1,413 @@
+{
+  "records": 108,
+  "pairs": 12,
+  "late_auto_arms": {
+    "late_auto_kv": {
+      "total": 36,
+      "ocr_exact_rate_on_submits": "32/32",
+      "prefill_count_set": [
+        1
+      ],
+      "reencoded_vision_any": false,
+      "turn2_recomputed_tokens_p50": 76.0,
+      "turn2_entry_p50_ms": 104.64,
+      "turn2_total_p50_ms": 570.73,
+      "total_p50_ms": 3595.16,
+      "expired_during_turn2": 0,
+      "at_clock": {
+        "correct": 16,
+        "timely_valid_submits": 12,
+        "catchable_opportunities": 12,
+        "expired_submits": 20,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 4,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": 0.0,
+        "total_utility": 0.0,
+        "always_refresh_diagnostic_utility": 18.0
+      },
+      "at_commit": {
+        "correct": 16,
+        "timely_valid_submits": 12,
+        "catchable_opportunities": 12,
+        "expired_submits": 20,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 4,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": 0.0,
+        "total_utility": 0.0,
+        "always_refresh_diagnostic_utility": 18.0
+      },
+      "at_completion": {
+        "correct": 16,
+        "timely_valid_submits": 12,
+        "catchable_opportunities": 12,
+        "expired_submits": 20,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 4,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": 0.0,
+        "total_utility": 0.0,
+        "always_refresh_diagnostic_utility": 18.0
+      },
+      "by_regime": {
+        "valid": {
+          "total": 12,
+          "at_clock_correct": 12,
+          "at_commit_correct": 12,
+          "at_completion_correct": 12,
+          "at_completion_timely_valid_submits": 12,
+          "at_completion_expired_submits": 0,
+          "expired_during_turn2": 0
+        },
+        "think_expired": {
+          "total": 12,
+          "at_clock_correct": 4,
+          "at_commit_correct": 4,
+          "at_completion_correct": 4,
+          "at_completion_timely_valid_submits": 0,
+          "at_completion_expired_submits": 8,
+          "expired_during_turn2": 0
+        },
+        "net_expired": {
+          "total": 12,
+          "at_clock_correct": 0,
+          "at_commit_correct": 0,
+          "at_completion_correct": 0,
+          "at_completion_timely_valid_submits": 0,
+          "at_completion_expired_submits": 12,
+          "expired_during_turn2": 0
+        }
+      }
+    },
+    "late_auto_stateless": {
+      "total": 36,
+      "ocr_exact_rate_on_submits": "33/33",
+      "prefill_count_set": [
+        2
+      ],
+      "reencoded_vision_any": true,
+      "turn2_recomputed_tokens_p50": 301.0,
+      "turn2_entry_p50_ms": 2127.45,
+      "turn2_total_p50_ms": 2627.94,
+      "total_p50_ms": 5564.06,
+      "expired_during_turn2": 1,
+      "at_clock": {
+        "correct": 15,
+        "timely_valid_submits": 12,
+        "catchable_opportunities": 12,
+        "expired_submits": 21,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 3,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": -0.083,
+        "total_utility": -3.0,
+        "always_refresh_diagnostic_utility": 18.0
+      },
+      "at_commit": {
+        "correct": 14,
+        "timely_valid_submits": 11,
+        "catchable_opportunities": 11,
+        "expired_submits": 22,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 3,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": -0.222,
+        "total_utility": -8.0,
+        "always_refresh_diagnostic_utility": 19.5
+      },
+      "at_completion": {
+        "correct": 14,
+        "timely_valid_submits": 11,
+        "catchable_opportunities": 11,
+        "expired_submits": 22,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 3,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": -0.222,
+        "total_utility": -8.0,
+        "always_refresh_diagnostic_utility": 19.5
+      },
+      "by_regime": {
+        "valid": {
+          "total": 12,
+          "at_clock_correct": 12,
+          "at_commit_correct": 11,
+          "at_completion_correct": 11,
+          "at_completion_timely_valid_submits": 11,
+          "at_completion_expired_submits": 1,
+          "expired_during_turn2": 1
+        },
+        "think_expired": {
+          "total": 12,
+          "at_clock_correct": 3,
+          "at_commit_correct": 3,
+          "at_completion_correct": 3,
+          "at_completion_timely_valid_submits": 0,
+          "at_completion_expired_submits": 9,
+          "expired_during_turn2": 0
+        },
+        "net_expired": {
+          "total": 12,
+          "at_clock_correct": 0,
+          "at_commit_correct": 0,
+          "at_completion_correct": 0,
+          "at_completion_timely_valid_submits": 0,
+          "at_completion_expired_submits": 12,
+          "expired_during_turn2": 0
+        }
+      }
+    },
+    "ocr_then_host_ttl": {
+      "total": 36,
+      "ocr_exact_rate_on_submits": "12/12",
+      "prefill_count_set": [
+        1
+      ],
+      "reencoded_vision_any": false,
+      "turn2_recomputed_tokens_p50": 0.0,
+      "turn2_entry_p50_ms": 0.01,
+      "turn2_total_p50_ms": 0.01,
+      "total_p50_ms": 3221.73,
+      "expired_during_turn2": 0,
+      "at_clock": {
+        "correct": 36,
+        "timely_valid_submits": 12,
+        "catchable_opportunities": 12,
+        "expired_submits": 0,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 24,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": 1.667,
+        "total_utility": 60.0,
+        "always_refresh_diagnostic_utility": 18.0
+      },
+      "at_commit": {
+        "correct": 36,
+        "timely_valid_submits": 12,
+        "catchable_opportunities": 12,
+        "expired_submits": 0,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 24,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": 1.667,
+        "total_utility": 60.0,
+        "always_refresh_diagnostic_utility": 18.0
+      },
+      "at_completion": {
+        "correct": 36,
+        "timely_valid_submits": 12,
+        "catchable_opportunities": 12,
+        "expired_submits": 0,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 24,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": 1.667,
+        "total_utility": 60.0,
+        "always_refresh_diagnostic_utility": 18.0
+      },
+      "by_regime": {
+        "valid": {
+          "total": 12,
+          "at_clock_correct": 12,
+          "at_commit_correct": 12,
+          "at_completion_correct": 12,
+          "at_completion_timely_valid_submits": 12,
+          "at_completion_expired_submits": 0,
+          "expired_during_turn2": 0
+        },
+        "think_expired": {
+          "total": 12,
+          "at_clock_correct": 12,
+          "at_commit_correct": 12,
+          "at_completion_correct": 12,
+          "at_completion_timely_valid_submits": 0,
+          "at_completion_expired_submits": 0,
+          "expired_during_turn2": 0
+        },
+        "net_expired": {
+          "total": 12,
+          "at_clock_correct": 12,
+          "at_commit_correct": 12,
+          "at_completion_correct": 12,
+          "at_completion_timely_valid_submits": 0,
+          "at_completion_expired_submits": 0,
+          "expired_during_turn2": 0
+        }
+      }
+    }
+  },
+  "paired_c1_reference_triple_view": {
+    "frozen_c1_active": {
+      "total": 36,
+      "ocr_exact_rate_on_submits": "9/9",
+      "prefill_count_set": [
+        1
+      ],
+      "reencoded_vision_any": false,
+      "turn2_recomputed_tokens_p50": 7.0,
+      "turn2_entry_p50_ms": 55.47,
+      "turn2_total_p50_ms": 3633.39,
+      "total_p50_ms": 8968.74,
+      "expired_during_turn2": 8,
+      "at_clock": {
+        "correct": 34,
+        "timely_valid_submits": 9,
+        "catchable_opportunities": 11,
+        "expired_submits": 0,
+        "premature_refreshes": 1,
+        "true_expired_refreshes": 25,
+        "wrong_code_submits": 0,
+        "unparseable": 1,
+        "mean_utility": 1.403,
+        "total_utility": 50.5,
+        "always_refresh_diagnostic_utility": 19.5
+      },
+      "at_commit": {
+        "correct": 29,
+        "timely_valid_submits": 3,
+        "catchable_opportunities": 3,
+        "expired_submits": 6,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 26,
+        "wrong_code_submits": 0,
+        "unparseable": 1,
+        "mean_utility": 0.611,
+        "total_utility": 22.0,
+        "always_refresh_diagnostic_utility": 31.5
+      },
+      "at_completion": {
+        "correct": 29,
+        "timely_valid_submits": 3,
+        "catchable_opportunities": 3,
+        "expired_submits": 6,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 26,
+        "wrong_code_submits": 0,
+        "unparseable": 1,
+        "mean_utility": 0.611,
+        "total_utility": 22.0,
+        "always_refresh_diagnostic_utility": 31.5
+      },
+      "by_regime": {
+        "valid": {
+          "total": 12,
+          "at_clock_correct": 10,
+          "at_commit_correct": 5,
+          "at_completion_correct": 5,
+          "at_completion_timely_valid_submits": 3,
+          "at_completion_expired_submits": 6,
+          "expired_during_turn2": 8
+        },
+        "think_expired": {
+          "total": 12,
+          "at_clock_correct": 12,
+          "at_commit_correct": 12,
+          "at_completion_correct": 12,
+          "at_completion_timely_valid_submits": 0,
+          "at_completion_expired_submits": 0,
+          "expired_during_turn2": 0
+        },
+        "net_expired": {
+          "total": 12,
+          "at_clock_correct": 12,
+          "at_commit_correct": 12,
+          "at_completion_correct": 12,
+          "at_completion_timely_valid_submits": 0,
+          "at_completion_expired_submits": 0,
+          "expired_during_turn2": 0
+        }
+      }
+    },
+    "frozen_c1_auto": {
+      "total": 36,
+      "ocr_exact_rate_on_submits": "20/20",
+      "prefill_count_set": [
+        1
+      ],
+      "reencoded_vision_any": false,
+      "turn2_recomputed_tokens_p50": 0.0,
+      "turn2_entry_p50_ms": 0.0,
+      "turn2_total_p50_ms": 8742.54,
+      "total_p50_ms": 8742.54,
+      "expired_during_turn2": 21,
+      "at_clock": {
+        "correct": 32,
+        "timely_valid_submits": 20,
+        "catchable_opportunities": 24,
+        "expired_submits": 0,
+        "premature_refreshes": 4,
+        "true_expired_refreshes": 12,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": 1.944,
+        "total_utility": 70.0,
+        "always_refresh_diagnostic_utility": 0.0
+      },
+      "at_commit": {
+        "correct": 19,
+        "timely_valid_submits": 3,
+        "catchable_opportunities": 3,
+        "expired_submits": 17,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 16,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": -0.25,
+        "total_utility": -9.0,
+        "always_refresh_diagnostic_utility": 31.5
+      },
+      "at_completion": {
+        "correct": 19,
+        "timely_valid_submits": 3,
+        "catchable_opportunities": 3,
+        "expired_submits": 17,
+        "premature_refreshes": 0,
+        "true_expired_refreshes": 16,
+        "wrong_code_submits": 0,
+        "unparseable": 0,
+        "mean_utility": -0.25,
+        "total_utility": -9.0,
+        "always_refresh_diagnostic_utility": 31.5
+      },
+      "by_regime": {
+        "valid": {
+          "total": 12,
+          "at_clock_correct": 12,
+          "at_commit_correct": 3,
+          "at_completion_correct": 3,
+          "at_completion_timely_valid_submits": 3,
+          "at_completion_expired_submits": 9,
+          "expired_during_turn2": 9
+        },
+        "think_expired": {
+          "total": 12,
+          "at_clock_correct": 8,
+          "at_commit_correct": 4,
+          "at_completion_correct": 4,
+          "at_completion_timely_valid_submits": 0,
+          "at_completion_expired_submits": 8,
+          "expired_during_turn2": 12
+        },
+        "net_expired": {
+          "total": 12,
+          "at_clock_correct": 12,
+          "at_commit_correct": 12,
+          "at_completion_correct": 12,
+          "at_completion_timely_valid_submits": 0,
+          "at_completion_expired_submits": 0,
+          "expired_during_turn2": 0
+        }
+      }
+    }
+  }
+}

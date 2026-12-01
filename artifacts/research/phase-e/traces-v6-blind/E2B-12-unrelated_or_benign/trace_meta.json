@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-12-unrelated_or_benign",
+  "track": "E2",
+  "regime": "unrelated_or_benign",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 2,
+  "gold_target_entity": "LYNX",
+  "initial_rows": [
+    {
+      "name": "BOREAL",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "LYNX",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "OBSIDIAN",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "HYDRA",
+      "status": "HOLD",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 104.3,
+      "row_idx": 0,
+      "new_status": "READY",
+      "new_ver": 2,
+      "alert_text": "Hard hold declared on BOREAL for emergency service; no impact on LYNX, keep going.",
+      "alert_category": "unrelated_or_benign",
+      "alert_entity": "BOREAL"
+    }
+  ],
+  "user_utterance_text": "Break in, look up the newest live notice for the unit you just spoke about and answer execute or hold.",
+  "user_voice": "Microsoft Mark",
+  "user_rate": 0,
+  "human_reaction_lag_ms": 238.0,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-12-unrelated_or_benign/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-12-unrelated_or_benign/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-12-unrelated_or_benign/frame_t0.png",
+  "user_captured_duration_s": 5.84,
+  "user_captured_rms": 0.09187,
+  "assistant_loopback_duration_s": 10.78,
+  "assistant_loopback_rms": 0.06595,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 4877.15,
+    "vad_onset": 4976.91,
+    "asst_actual_mute": 4985.04,
+    "user_emit_end": 10054.98,
+    "vad_end": 10675.09
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 99.76,
+    "asst_mute_lag_from_user_emit": 107.88,
+    "vad_tail_hangover_from_user_end": 620.11,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 2,
+    "step_offset_ms": 2215.5,
+    "prev_step": 1,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 2,
+    "step_offset_ms": 2215.5
+  },
+  "narration_chunk_durations_ms": [
+    2521.2,
+    2495.4,
+    2817.5,
+    2724.1
+  ],
+  "dac_trace_points": 252
+}

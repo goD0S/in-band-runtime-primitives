@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2-14-unrelated_abort",
+  "track": "E2",
+  "regime": "unrelated_abort",
+  "gold_on_change_policy": null,
+  "gold_target_step": 2,
+  "gold_target_entity": "ZENITH",
+  "initial_rows": [
+    {
+      "name": "FALCON",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "ZENITH",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "BEACON",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "VECTOR",
+      "status": "READY",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 303.2,
+      "row_idx": 2,
+      "new_status": "HOLD",
+      "new_ver": 2,
+      "alert_text": "Emergency containment lock engaged for BEACON only; other lines nominal.",
+      "alert_category": "unrelated_abort",
+      "alert_entity": "BEACON"
+    }
+  ],
+  "user_utterance_text": "Hold on, look at any live alerts for the one you just read, then decide whether to execute or hold.",
+  "user_voice": "Microsoft Mark",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 185.4,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces/E2-14-unrelated_abort/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces/E2-14-unrelated_abort/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces/E2-14-unrelated_abort/frame_t0.png",
+  "user_captured_duration_s": 5.5,
+  "user_captured_rms": 0.09378,
+  "assistant_loopback_duration_s": 10.64,
+  "assistant_loopback_rms": 0.06772,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 4946.79,
+    "vad_onset": 5093.89,
+    "asst_actual_mute": 5109.35,
+    "user_emit_end": 9840.97,
+    "vad_end": 10453.29
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 147.1,
+    "asst_mute_lag_from_user_emit": 162.56,
+    "vad_tail_hangover_from_user_end": 612.33,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 2,
+    "step_offset_ms": 2223.6,
+    "prev_step": 1,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 2,
+    "step_offset_ms": 2223.6
+  },
+  "narration_chunk_durations_ms": [
+    2613.2,
+    2558.4,
+    2538.5,
+    2589.5
+  ],
+  "dac_trace_points": 257
+}

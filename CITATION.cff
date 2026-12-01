@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "In-Band Runtime Primitives for Time-Sensitive Autoregressive Inference: State Acquisition, Dispatch Cost, and Deadline-Constrained Decisions"
+message: "If you use this work, code, or empirical audit ledgers, please cite it as below."
+type: software
+authors:
+  - alias: goD0S
+repository-code: "https://github.com/goD0S/in-band-runtime-primitives"
+license: MIT
+date-released: "2026-12-01"
+keywords:
+  - autoregressive inference
+  - llama.cpp
+  - runtime primitives
+  - tool calling
+  - multimodal inference
+  - deadline-constrained agents
+  - Qwen3-VL
+  - LFM3-Omni

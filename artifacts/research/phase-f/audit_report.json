@@ -1,0 +1,24 @@
+{
+  "suite_fa_showdown2_5arm": {
+    "passed": true,
+    "n_scored": 120,
+    "first_arm_counts": {
+      "a2_autopush": 5,
+      "a5_inband_rpi": 5,
+      "a4_1tok_host": 5,
+      "a4_compact": 5,
+      "a4_native": 4
+    }
+  },
+  "suite_fb_regimes_5arm": {
+    "passed": true,
+    "n_scored": 90,
+    "first_arm_counts": {
+      "a2_autopush": 4,
+      "a5_inband_rpi": 4,
+      "a4_1tok_host": 4,
+      "a4_compact": 3,
+      "a4_native": 3
+    }
+  }
+}

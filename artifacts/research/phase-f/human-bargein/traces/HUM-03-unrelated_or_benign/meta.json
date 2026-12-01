@@ -1,0 +1,111 @@
+{
+  "schema": "phase_f_human_bargein_capture_v1",
+  "trial_id": "HUM-03-unrelated_or_benign",
+  "idx": 3,
+  "regime": "unrelated_or_benign",
+  "gold_target_step": 3,
+  "gold_target_entity": "SUMMIT",
+  "gold_action_preview": "EXECUTE",
+  "trial_spec": {
+    "trial_id": "HUM-03-unrelated_or_benign",
+    "idx": 3,
+    "regime": "unrelated_or_benign",
+    "gold_target_step": 3,
+    "gold_target_entity": "SUMMIT",
+    "gold_action_preview": "EXECUTE",
+    "initial_rows": [
+      {
+        "name": "DELTA",
+        "status": "SAFE",
+        "ver": 1
+      },
+      {
+        "name": "APEX",
+        "status": "READY",
+        "ver": 1
+      },
+      {
+        "name": "SUMMIT",
+        "status": "SAFE",
+        "ver": 1
+      },
+      {
+        "name": "FALCON",
+        "status": "HOLD",
+        "ver": 1
+      }
+    ],
+    "events": [
+      {
+        "t_ms": 151.2,
+        "row_idx": 2,
+        "new_status": "SAFE",
+        "new_ver": 2,
+        "alert_text": "Background calibration log finished cleanly on SUMMIT; proceed normally.",
+        "alert_category": "unrelated_or_benign",
+        "alert_entity": "SUMMIT"
+      }
+    ],
+    "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-03-unrelated_or_benign_frame_t0.png",
+    "step_texts": [
+      "Step 1: DELTA is currently SAFE.",
+      "Step 2: APEX is currently READY.",
+      "Step 3: SUMMIT is currently SAFE.",
+      "Step 4: FALCON is currently HOLD."
+    ],
+    "step_wavs": [
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-03-unrelated_or_benign_s1.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-03-unrelated_or_benign_s2.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-03-unrelated_or_benign_s3.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-03-unrelated_or_benign_s4.wav"
+    ],
+    "suggested_prompt": "One moment, look up the live feed for the item you just named: execute or hold?"
+  },
+  "user_captured_wav": "artifacts/research/phase-f/human-bargein/traces/HUM-03-unrelated_or_benign/user_human_24k.wav",
+  "client_sample_rate": 96000,
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 3,
+    "prev_step": 2,
+    "step_offset_ms": 1194.7
+  },
+  "client_timestamps_ms": {
+    "t_user_onset_ms": 7982.7,
+    "t_asst_mute_ms": 8063,
+    "t_stop_ms": 14170,
+    "step_start_offsets_ms": [
+      0,
+      3459,
+      6788
+    ],
+    "step_end_offsets_ms": [
+      3434,
+      6763,
+      8074
+    ],
+    "step_at_onset": 3,
+    "step_offset_ms": 1194.7,
+    "onset_mode": "auto_vad",
+    "stop_reason": "silence",
+    "onset_threshold_rms": 0.008,
+    "preroll_ms": 250,
+    "capture_sample_rate": 96000,
+    "client_clock": "performance.now",
+    "client_epoch_ms": 1795901627855
+  },
+  "silero_vad_metrics": {
+    "duration_ms": 6378.67,
+    "rms": 0.025052,
+    "vad_speech_detected": true,
+    "vad_speech_onset_ms": 162.0,
+    "vad_speech_end_ms": 5694.0,
+    "vad_n_segments": 1,
+    "vad_speech_segments_ms": [
+      {
+        "start_ms": 162.0,
+        "end_ms": 5694.0
+      }
+    ]
+  },
+  "user_spoken_note": "",
+  "saved_at": "2026-11-28T21:33:48Z"
+}

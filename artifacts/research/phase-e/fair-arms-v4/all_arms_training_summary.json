@@ -1,0 +1,43 @@
+{
+  "a3plus": {
+    "arm": "a3plus",
+    "steps": 28,
+    "grad_accum": 4,
+    "examples_seen": 112,
+    "lora_params": 14454784,
+    "slot_info": null,
+    "final_loss": 0.0003,
+    "wall_seconds": 68.1,
+    "peak_vram_gib": 4.467,
+    "zero_overlap_verified": true
+  },
+  "a4_tool": {
+    "arm": "a4_tool",
+    "steps": 28,
+    "grad_accum": 4,
+    "examples_seen": 112,
+    "lora_params": 14454784,
+    "slot_info": null,
+    "final_loss": 0.0303,
+    "wall_seconds": 92.9,
+    "peak_vram_gib": 4.564,
+    "zero_overlap_verified": true
+  },
+  "a5_rpi": {
+    "arm": "a5_rpi",
+    "steps": 28,
+    "grad_accum": 4,
+    "examples_seen": 112,
+    "lora_params": 14454784,
+    "slot_info": {
+      "slot_id": 125033,
+      "slot_params": 2048,
+      "trained_slot_norm": 3.4654,
+      "sha256_all_127999_untouched_match": true
+    },
+    "final_loss": 0.0205,
+    "wall_seconds": 102.1,
+    "peak_vram_gib": 4.556,
+    "zero_overlap_verified": true
+  }
+}

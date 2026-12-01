@@ -1,0 +1,21 @@
+﻿{
+    "model":  "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+    "mmproj":  "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+    "note":  "single-prompt probes on the matched Q4_K_M deployment; FIM and VISION exercise real weights/tokens, CHAT and TOOL are format smokes",
+    "fim":  {
+                "kind":  "real infill (native \u003c|fim_prefix|\u003e/\u003c|fim_suffix|\u003e/\u003c|fim_middle|\u003e)",
+                "tail":  ".687 I common_perf_print:    samplers time =       1.58 ms /    49 tokens\r\n0.07.313.688 I common_perf_print:        load time =    6350.30 ms\r\n0.07.313.689 I common_perf_print: prompt eval time =      52.15 ms /    25 tokens (    2.09 ms per token,   479.36 toke\r\nns per second)\r\n0.07.313.690 I common_perf_print:        eval time =     203.26 ms /    23 runs   (    8.84 ms per token,   113.15 toke\r\nns per second)\r\n0.07.313.691 I common_perf_print:       total time =     262.34 ms /    48 tokens\r\n0.07.313.692 I common_perf_print: unaccounted time =       3.09 ms /   1.2 %      (total - sampling - prompt eval - eva\r\nl) / (total)\r\n0.07.313.692 I common_perf_print:    graphs reused =         23\r\n"
+            },
+    "vision":  {
+                   "kind":  "real multimodal prefill (mmproj Q8_0) + grounding tokens",
+                   "tail":  "tly on grounding tas\r\nks\r\n0.01.964.044 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024\r\n0.01.964.045 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842\r\n\r\n0.03.647.533 I main: loading model: F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\r\n0.03.647.537 W WARN: This is an experimental CLI for testing multimodal capability.\r\n0.03.647.538 W       For normal use cases, please use the standard llama-cli\r\n\r\nThe 6-character code is \"SDHCEE\".\r\n\r\nIts location is:  \r\n**[100, 300, 800, 500]**\r\n\r\n*(Assuming the image is a standard UI with the code centered in the white area, and the bounding box is defined by the\r\n\r\n"
+               },
+    "chat":  {
+                 "kind":  "format smoke (ChatML turn)",
+                 "tail":  ".636 I common_perf_print:    samplers time =       0.14 ms /    36 tokens\r\n0.01.942.637 I common_perf_print:        load time =    1209.84 ms\r\n0.01.942.661 I common_perf_print: prompt eval time =      29.83 ms /    34 tokens (    0.88 ms per token,  1139.68 toke\r\nns per second)\r\n0.01.942.665 I common_perf_print:        eval time =       9.90 ms /     1 runs   (    9.90 ms per token,   101.05 toke\r\nns per second)\r\n0.01.942.666 I common_perf_print:       total time =      41.31 ms /    35 tokens\r\n0.01.942.667 I common_perf_print: unaccounted time =       0.88 ms /   2.1 %      (total - sampling - prompt eval - eva\r\nl) / (total)\r\n0.01.942.667 I common_perf_print:    graphs reused =          0\r\n"
+             },
+    "tool":  {
+                 "kind":  "format smoke (native tool tokens)",
+                 "tail":  "print:    samplers time =       2.96 ms /    92 tokens\r\n0.02.313.153 I common_perf_print:        load time =    1222.77 ms\r\n\u003e EOF by user\r\n\r\n\r\n0.02.313.162 I common_perf_print: prompt eval time =      34.29 ms /    49 tokens (    0.70 ms per token,  1428.99 toke\r\nns per second)\r\n0.02.313.164 I common_perf_print:        eval time =     348.73 ms /    42 runs   (    8.30 ms per token,   120.44 toke\r\nns per second)\r\n0.02.313.164 I common_perf_print:       total time =     391.41 ms /    91 tokens\r\n0.02.313.165 I common_perf_print: unaccounted time =       1.55 ms /   0.4 %      (total - sampling - prompt eval - eva\r\nl) / (total)\r\n0.02.313.166 I common_perf_print:    graphs reused =         41\r\n"
+             }
+}

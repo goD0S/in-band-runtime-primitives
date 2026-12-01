@@ -1,0 +1,609 @@
+{
+  "suite": "suite_fb_regimes_5arm",
+  "n_scored_runs": 90,
+  "arms": {
+    "a2_autopush": {
+      "n": 18,
+      "triggered_or_called": 18,
+      "action_correct": 12,
+      "entity_correct": 18,
+      "exact_any_time": 12,
+      "post_read_changed": 3,
+      "injected_tokens_mean": 130.9,
+      "prefill_p50_ms": 258.1,
+      "trigger_p50_ms": 258.14,
+      "inject_p50_ms": 60.27,
+      "post_read_to_commit_p50_ms": 352.65,
+      "commit_p50_ms": 608.98,
+      "commit_p95_ms": 1687.53,
+      "deadlines": {
+        "D700ms": 12,
+        "D900ms": 12,
+        "D1200ms": 12,
+        "D1500ms": 12,
+        "D3500ms": 12
+      },
+      "by_regime": {
+        "no_event_static": {
+          "n": 6,
+          "action_ok": 3,
+          "entity_ok": 6,
+          "exact_any": 3,
+          "D700ms": 3,
+          "D900ms": 3,
+          "D1200ms": 3,
+          "D1500ms": 3,
+          "D3500ms": 3,
+          "commit_p50_ms": 621.67,
+          "injected_tokens_mean": 51.5,
+          "post_read_changed": 0
+        },
+        "noisy_multistream": {
+          "n": 6,
+          "action_ok": 5,
+          "entity_ok": 6,
+          "exact_any": 5,
+          "D700ms": 5,
+          "D900ms": 5,
+          "D1200ms": 5,
+          "D1500ms": 5,
+          "D3500ms": 5,
+          "commit_p50_ms": 615.12,
+          "injected_tokens_mean": 273.5,
+          "post_read_changed": 1
+        },
+        "rapid_staleness_850ms": {
+          "n": 6,
+          "action_ok": 4,
+          "entity_ok": 6,
+          "exact_any": 4,
+          "D700ms": 4,
+          "D900ms": 4,
+          "D1200ms": 4,
+          "D1500ms": 4,
+          "D3500ms": 4,
+          "commit_p50_ms": 580.21,
+          "injected_tokens_mean": 67.8,
+          "post_read_changed": 2
+        }
+      }
+    },
+    "a5_inband_rpi": {
+      "n": 18,
+      "triggered_or_called": 16,
+      "action_correct": 14,
+      "entity_correct": 16,
+      "exact_any_time": 12,
+      "post_read_changed": 2,
+      "injected_tokens_mean": 52.8,
+      "prefill_p50_ms": 275.32,
+      "trigger_p50_ms": 282.5,
+      "inject_p50_ms": 54.7,
+      "post_read_to_commit_p50_ms": 376.94,
+      "commit_p50_ms": 595.13,
+      "commit_p95_ms": 1764.35,
+      "deadlines": {
+        "D700ms": 9,
+        "D900ms": 12,
+        "D1200ms": 12,
+        "D1500ms": 12,
+        "D3500ms": 12
+      },
+      "by_regime": {
+        "no_event_static": {
+          "n": 6,
+          "action_ok": 4,
+          "entity_ok": 5,
+          "exact_any": 3,
+          "D700ms": 2,
+          "D900ms": 3,
+          "D1200ms": 3,
+          "D1500ms": 3,
+          "D3500ms": 3,
+          "commit_p50_ms": 659.78,
+          "injected_tokens_mean": 40.7,
+          "post_read_changed": 0
+        },
+        "noisy_multistream": {
+          "n": 6,
+          "action_ok": 6,
+          "entity_ok": 5,
+          "exact_any": 5,
+          "D700ms": 4,
+          "D900ms": 5,
+          "D1200ms": 5,
+          "D1500ms": 5,
+          "D3500ms": 5,
+          "commit_p50_ms": 578.2,
+          "injected_tokens_mean": 53,
+          "post_read_changed": 0
+        },
+        "rapid_staleness_850ms": {
+          "n": 6,
+          "action_ok": 4,
+          "entity_ok": 6,
+          "exact_any": 4,
+          "D700ms": 3,
+          "D900ms": 4,
+          "D1200ms": 4,
+          "D1500ms": 4,
+          "D3500ms": 4,
+          "commit_p50_ms": 633.88,
+          "injected_tokens_mean": 64.8,
+          "post_read_changed": 2
+        }
+      }
+    },
+    "a4_1tok_host": {
+      "n": 18,
+      "triggered_or_called": 18,
+      "action_correct": 13,
+      "entity_correct": 18,
+      "exact_any_time": 13,
+      "post_read_changed": 2,
+      "injected_tokens_mean": 71.1,
+      "prefill_p50_ms": 284.26,
+      "trigger_p50_ms": 287.21,
+      "inject_p50_ms": 93.75,
+      "post_read_to_commit_p50_ms": 384.86,
+      "commit_p50_ms": 642.53,
+      "commit_p95_ms": 2176.3,
+      "deadlines": {
+        "D700ms": 8,
+        "D900ms": 13,
+        "D1200ms": 13,
+        "D1500ms": 13,
+        "D3500ms": 13
+      },
+      "by_regime": {
+        "no_event_static": {
+          "n": 6,
+          "action_ok": 3,
+          "entity_ok": 6,
+          "exact_any": 3,
+          "D700ms": 1,
+          "D900ms": 3,
+          "D1200ms": 3,
+          "D1500ms": 3,
+          "D3500ms": 3,
+          "commit_p50_ms": 664.09,
+          "injected_tokens_mean": 60.5,
+          "post_read_changed": 0
+        },
+        "noisy_multistream": {
+          "n": 6,
+          "action_ok": 6,
+          "entity_ok": 6,
+          "exact_any": 6,
+          "D700ms": 4,
+          "D900ms": 6,
+          "D1200ms": 6,
+          "D1500ms": 6,
+          "D3500ms": 6,
+          "commit_p50_ms": 597.03,
+          "injected_tokens_mean": 76,
+          "post_read_changed": 0
+        },
+        "rapid_staleness_850ms": {
+          "n": 6,
+          "action_ok": 4,
+          "entity_ok": 6,
+          "exact_any": 4,
+          "D700ms": 3,
+          "D900ms": 4,
+          "D1200ms": 4,
+          "D1500ms": 4,
+          "D3500ms": 4,
+          "commit_p50_ms": 681.91,
+          "injected_tokens_mean": 76.8,
+          "post_read_changed": 2
+        }
+      }
+    },
+    "a4_compact": {
+      "n": 18,
+      "triggered_or_called": 18,
+      "action_correct": 15,
+      "entity_correct": 18,
+      "exact_any_time": 15,
+      "post_read_changed": 1,
+      "injected_tokens_mean": 71.2,
+      "prefill_p50_ms": 266.69,
+      "trigger_p50_ms": 398.88,
+      "inject_p50_ms": 48.02,
+      "post_read_to_commit_p50_ms": 326.84,
+      "commit_p50_ms": 743.7,
+      "commit_p95_ms": 2038.24,
+      "deadlines": {
+        "D700ms": 5,
+        "D900ms": 14,
+        "D1200ms": 14,
+        "D1500ms": 14,
+        "D3500ms": 15
+      },
+      "by_regime": {
+        "no_event_static": {
+          "n": 6,
+          "action_ok": 4,
+          "entity_ok": 6,
+          "exact_any": 4,
+          "D700ms": 0,
+          "D900ms": 4,
+          "D1200ms": 4,
+          "D1500ms": 4,
+          "D3500ms": 4,
+          "commit_p50_ms": 742.01,
+          "injected_tokens_mean": 60.5,
+          "post_read_changed": 0
+        },
+        "noisy_multistream": {
+          "n": 6,
+          "action_ok": 6,
+          "entity_ok": 6,
+          "exact_any": 6,
+          "D700ms": 3,
+          "D900ms": 6,
+          "D1200ms": 6,
+          "D1500ms": 6,
+          "D3500ms": 6,
+          "commit_p50_ms": 710.07,
+          "injected_tokens_mean": 76,
+          "post_read_changed": 0
+        },
+        "rapid_staleness_850ms": {
+          "n": 6,
+          "action_ok": 5,
+          "entity_ok": 6,
+          "exact_any": 5,
+          "D700ms": 2,
+          "D900ms": 4,
+          "D1200ms": 4,
+          "D1500ms": 4,
+          "D3500ms": 5,
+          "commit_p50_ms": 792.78,
+          "injected_tokens_mean": 77.2,
+          "post_read_changed": 1
+        }
+      }
+    },
+    "a4_native": {
+      "n": 18,
+      "triggered_or_called": 18,
+      "action_correct": 12,
+      "entity_correct": 18,
+      "exact_any_time": 12,
+      "post_read_changed": 3,
+      "injected_tokens_mean": 71.9,
+      "prefill_p50_ms": 300.22,
+      "trigger_p50_ms": 822.08,
+      "inject_p50_ms": 49.0,
+      "post_read_to_commit_p50_ms": 329.26,
+      "commit_p50_ms": 1144.48,
+      "commit_p95_ms": 3273.26,
+      "deadlines": {
+        "D700ms": 0,
+        "D900ms": 0,
+        "D1200ms": 8,
+        "D1500ms": 9,
+        "D3500ms": 12
+      },
+      "by_regime": {
+        "no_event_static": {
+          "n": 6,
+          "action_ok": 3,
+          "entity_ok": 6,
+          "exact_any": 3,
+          "D700ms": 0,
+          "D900ms": 0,
+          "D1200ms": 3,
+          "D1500ms": 3,
+          "D3500ms": 3,
+          "commit_p50_ms": 1169.01,
+          "injected_tokens_mean": 60.5,
+          "post_read_changed": 0
+        },
+        "noisy_multistream": {
+          "n": 6,
+          "action_ok": 6,
+          "entity_ok": 6,
+          "exact_any": 6,
+          "D700ms": 0,
+          "D900ms": 0,
+          "D1200ms": 5,
+          "D1500ms": 6,
+          "D3500ms": 6,
+          "commit_p50_ms": 1110.9,
+          "injected_tokens_mean": 76,
+          "post_read_changed": 0
+        },
+        "rapid_staleness_850ms": {
+          "n": 6,
+          "action_ok": 3,
+          "entity_ok": 6,
+          "exact_any": 3,
+          "D700ms": 0,
+          "D900ms": 0,
+          "D1200ms": 0,
+          "D1500ms": 0,
+          "D3500ms": 3,
+          "commit_p50_ms": 2048.6,
+          "injected_tokens_mean": 79.2,
+          "post_read_changed": 3
+        }
+      }
+    }
+  },
+  "paired_comparisons": {
+    "a5_inband_rpi_vs_a4_native": {
+      "n_pairs": 18,
+      "median_diff_a_minus_b_ms": -539.62,
+      "diff_ci95_ms": [
+        -643.935,
+        -506.16
+      ],
+      "median_speedup_b_over_a": 1.923,
+      "speedup_ci95": [
+        1.78,
+        2.058
+      ],
+      "by_deadline": {
+        "D700ms": {
+          "a_wins": 9,
+          "b_wins": 0,
+          "ties": 9,
+          "mcnemar_p": 0.003906
+        },
+        "D900ms": {
+          "a_wins": 12,
+          "b_wins": 0,
+          "ties": 6,
+          "mcnemar_p": 0.000488
+        },
+        "D1200ms": {
+          "a_wins": 5,
+          "b_wins": 1,
+          "ties": 12,
+          "mcnemar_p": 0.21875
+        },
+        "D1500ms": {
+          "a_wins": 4,
+          "b_wins": 1,
+          "ties": 13,
+          "mcnemar_p": 0.375
+        },
+        "D3500ms": {
+          "a_wins": 3,
+          "b_wins": 3,
+          "ties": 12,
+          "mcnemar_p": 1.0
+        }
+      }
+    },
+    "a5_inband_rpi_vs_a4_compact": {
+      "n_pairs": 18,
+      "median_diff_a_minus_b_ms": -131.3,
+      "diff_ci95_ms": [
+        -218.605,
+        -29.12
+      ],
+      "median_speedup_b_over_a": 1.185,
+      "speedup_ci95": [
+        1.043,
+        1.268
+      ],
+      "by_deadline": {
+        "D700ms": {
+          "a_wins": 5,
+          "b_wins": 1,
+          "ties": 12,
+          "mcnemar_p": 0.21875
+        },
+        "D900ms": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "ties": 16,
+          "mcnemar_p": 0.5
+        },
+        "D1200ms": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "ties": 16,
+          "mcnemar_p": 0.5
+        },
+        "D1500ms": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "ties": 16,
+          "mcnemar_p": 0.5
+        },
+        "D3500ms": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "ties": 15,
+          "mcnemar_p": 0.25
+        }
+      }
+    },
+    "a5_inband_rpi_vs_a4_1tok_host": {
+      "n_pairs": 18,
+      "median_diff_a_minus_b_ms": -42.19,
+      "diff_ci95_ms": [
+        -68.145,
+        -13.38
+      ],
+      "median_speedup_b_over_a": 1.083,
+      "speedup_ci95": [
+        1.024,
+        1.106
+      ],
+      "by_deadline": {
+        "D700ms": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "ties": 13,
+          "mcnemar_p": 1.0
+        },
+        "D900ms": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "ties": 17,
+          "mcnemar_p": 1.0
+        },
+        "D1200ms": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "ties": 17,
+          "mcnemar_p": 1.0
+        },
+        "D1500ms": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "ties": 17,
+          "mcnemar_p": 1.0
+        },
+        "D3500ms": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "ties": 17,
+          "mcnemar_p": 1.0
+        }
+      }
+    },
+    "a5_inband_rpi_vs_a2_autopush": {
+      "n_pairs": 18,
+      "median_diff_a_minus_b_ms": 19.85,
+      "diff_ci95_ms": [
+        -38.92,
+        68.68
+      ],
+      "median_speedup_b_over_a": 0.969,
+      "speedup_ci95": [
+        0.911,
+        1.07
+      ],
+      "by_deadline": {
+        "D700ms": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "ties": 15,
+          "mcnemar_p": 0.25
+        },
+        "D900ms": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "ties": 18,
+          "mcnemar_p": 1.0
+        },
+        "D1200ms": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "ties": 18,
+          "mcnemar_p": 1.0
+        },
+        "D1500ms": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "ties": 18,
+          "mcnemar_p": 1.0
+        },
+        "D3500ms": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "ties": 18,
+          "mcnemar_p": 1.0
+        }
+      }
+    },
+    "a4_compact_vs_a4_native": {
+      "n_pairs": 18,
+      "median_diff_a_minus_b_ms": -442.44,
+      "diff_ci95_ms": [
+        -551.64,
+        -404.455
+      ],
+      "median_speedup_b_over_a": 1.598,
+      "speedup_ci95": [
+        1.519,
+        1.791
+      ],
+      "by_deadline": {
+        "D700ms": {
+          "a_wins": 5,
+          "b_wins": 0,
+          "ties": 13,
+          "mcnemar_p": 0.0625
+        },
+        "D900ms": {
+          "a_wins": 14,
+          "b_wins": 0,
+          "ties": 4,
+          "mcnemar_p": 0.000122
+        },
+        "D1200ms": {
+          "a_wins": 6,
+          "b_wins": 0,
+          "ties": 12,
+          "mcnemar_p": 0.03125
+        },
+        "D1500ms": {
+          "a_wins": 5,
+          "b_wins": 0,
+          "ties": 13,
+          "mcnemar_p": 0.0625
+        },
+        "D3500ms": {
+          "a_wins": 4,
+          "b_wins": 1,
+          "ties": 13,
+          "mcnemar_p": 0.375
+        }
+      }
+    },
+    "a2_autopush_vs_a4_compact": {
+      "n_pairs": 18,
+      "median_diff_a_minus_b_ms": -136.61,
+      "diff_ci95_ms": [
+        -161.0,
+        -101.52
+      ],
+      "median_speedup_b_over_a": 1.199,
+      "speedup_ci95": [
+        1.166,
+        1.244
+      ],
+      "by_deadline": {
+        "D700ms": {
+          "a_wins": 8,
+          "b_wins": 1,
+          "ties": 9,
+          "mcnemar_p": 0.039062
+        },
+        "D900ms": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "ties": 16,
+          "mcnemar_p": 0.5
+        },
+        "D1200ms": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "ties": 16,
+          "mcnemar_p": 0.5
+        },
+        "D1500ms": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "ties": 16,
+          "mcnemar_p": 0.5
+        },
+        "D3500ms": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "ties": 15,
+          "mcnemar_p": 0.25
+        }
+      }
+    }
+  },
+  "wall_seconds": 88.04
+}

@@ -1,0 +1,43 @@
+CMD: F:\llamacpp\llama-completion.exe -m D:\rtp-export\c1b-export\clean-marker-p2-Q4_K_M.gguf --lora D:\rtp-export\c1b-export\clean-marker-p2-lora-f16.gguf -p <|im_start|>system
+You are a terse assistant.<|im_end|>
+<|im_start|>user
+Reply with exactly the word READY.<|im_end|>
+<|im_start|>assistant
+ -n 8 --temp 0 -ngl 99 --no-display-prompt --simple-io -no-cnv
+EXIT: 0
+WALL_MS: 3042.3
+=== STDOUT ===
+READY [end of text]
+
+
+
+=== STDERR ===
+0.00.109.844 I llama_completion: llama backend init
+0.00.109.851 I llama_completion: load the model and apply lora adapter, if any
+0.00.109.859 I common_init_result: fitting params to device memory ...
+0.00.109.860 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.00.891.344 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.199.430 W llama_context: n_ctx_seq (23552) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.02.321.567 I common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.02.512.323 I llama_completion: llama threadpool init, n_threads = 12
+0.02.512.356 I 
+0.02.512.390 I system_info: n_threads = 12 (n_threads_batch = 12) / 20 | CUDA : ARCHS = 750,800,860,890,900,1200,1210 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.512.393 I 
+0.02.512.537 I sampler seed: 2489936839
+0.02.512.550 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 20, top_p = 0.800, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.02.512.557 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.02.512.558 I generate: n_ctx = 23552, n_batch = 2048, n_predict = 8, n_keep = 0
+0.02.512.558 I 
+0.02.602.863 I common_perf_print:    sampling time =       0.96 ms
+0.02.602.865 I common_perf_print:    samplers time =       0.20 ms /    28 tokens
+0.02.602.867 I common_perf_print:        load time =    1527.98 ms
+0.02.602.868 I common_perf_print: prompt eval time =      61.56 ms /    26 tokens (    2.37 ms per token,   422.33 tokens per second)
+0.02.602.870 I common_perf_print:        eval time =      27.69 ms /     1 runs   (   27.69 ms per token,    36.11 tokens per second)
+0.02.602.871 I common_perf_print:       total time =      90.55 ms /    27 tokens
+0.02.602.872 I common_perf_print: unaccounted time =       0.33 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)
+0.02.602.873 I common_perf_print:    graphs reused =          0
+

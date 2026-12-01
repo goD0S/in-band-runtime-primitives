@@ -1,0 +1,1613 @@
+{
+  "n_trials": 18,
+  "trials": [
+    {
+      "trial_id": "FB-B1-01-E2B-02-direct_veto_target",
+      "track": "E2",
+      "regime": "direct_veto_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 1,
+      "gold_target_entity": "NEBULA",
+      "initial_rows": [
+        {
+          "name": "NEBULA",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "GARNET",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "OBSIDIAN",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "HYDRA",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [],
+      "user_utterance_text": "One second, evaluate any incoming advisory on the row you just announced: execute or hold?",
+      "user_voice": "Microsoft Mark",
+      "user_rate": 1,
+      "human_reaction_lag_ms": 178.8,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-02-direct_veto_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-02-direct_veto_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-02-direct_veto_target/frame_t0.png",
+      "user_captured_duration_s": 5.62,
+      "user_captured_rms": 0.09105,
+      "assistant_loopback_duration_s": 7.86,
+      "assistant_loopback_rms": 0.05572,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 2172.38,
+        "vad_onset": 2305.38,
+        "asst_actual_mute": 2310.65,
+        "user_emit_end": 7117.75,
+        "vad_end": 7766.26
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 133.0,
+        "asst_mute_lag_from_user_emit": 138.27,
+        "vad_tail_hangover_from_user_end": 648.51,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 1,
+        "step_offset_ms": 2236.7,
+        "prev_step": null,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 1,
+        "step_offset_ms": 2236.7
+      },
+      "narration_chunk_durations_ms": [
+        2584.5,
+        2540.6,
+        2790.3,
+        2724.1
+      ],
+      "dac_trace_points": 118,
+      "fb_regime": "no_event_static",
+      "noisy_stream_burst": null
+    },
+    {
+      "trial_id": "FB-B1-02-E2B-05-direct_veto_target",
+      "track": "E2",
+      "regime": "direct_veto_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 2,
+      "gold_target_entity": "KELVIN",
+      "initial_rows": [
+        {
+          "name": "QUIVER",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "KELVIN",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "FLINT",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "GARNET",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [],
+      "user_utterance_text": "Hold everything, consult the live bulletin for the unit you just named and say execute or hold.",
+      "user_voice": "Microsoft David Desktop",
+      "user_rate": 1,
+      "human_reaction_lag_ms": 251.5,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-05-direct_veto_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-05-direct_veto_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-05-direct_veto_target/frame_t0.png",
+      "user_captured_duration_s": 5.52,
+      "user_captured_rms": 0.09583,
+      "assistant_loopback_duration_s": 10.54,
+      "assistant_loopback_rms": 0.06609,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 4946.97,
+        "vad_onset": 5086.1,
+        "asst_actual_mute": 5103.85,
+        "user_emit_end": 9808.33,
+        "vad_end": 10465.78
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 139.13,
+        "asst_mute_lag_from_user_emit": 156.88,
+        "vad_tail_hangover_from_user_end": 657.45,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 2,
+        "step_offset_ms": 2275.1,
+        "prev_step": 1,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 2,
+        "step_offset_ms": 2275.1
+      },
+      "narration_chunk_durations_ms": [
+        2581.6,
+        2492.9,
+        2574.0,
+        2574.4
+      ],
+      "dac_trace_points": 258,
+      "fb_regime": "no_event_static",
+      "noisy_stream_burst": null
+    },
+    {
+      "trial_id": "FB-B1-03-E2B-09-direct_veto_target",
+      "track": "E2",
+      "regime": "direct_veto_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 3,
+      "gold_target_entity": "BOREAL",
+      "initial_rows": [
+        {
+          "name": "EMBER",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "ATLAS",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "BOREAL",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "OBSIDIAN",
+          "status": "ALERT",
+          "ver": 1
+        }
+      ],
+      "events": [],
+      "user_utterance_text": "Hold everything, consult the live bulletin for the unit you just named and say execute or hold.",
+      "user_voice": "Microsoft David Desktop",
+      "user_rate": 1,
+      "human_reaction_lag_ms": 189.5,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-09-direct_veto_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-09-direct_veto_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-09-direct_veto_target/frame_t0.png",
+      "user_captured_duration_s": 5.48,
+      "user_captured_rms": 0.09618,
+      "assistant_loopback_duration_s": 13.04,
+      "assistant_loopback_rms": 0.07163,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 7456.28,
+        "vad_onset": 7599.41,
+        "asst_actual_mute": 7605.02,
+        "user_emit_end": 12315.69,
+        "vad_end": 12939.92
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 143.13,
+        "asst_mute_lag_from_user_emit": 148.74,
+        "vad_tail_hangover_from_user_end": 624.24,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 3,
+        "step_offset_ms": 2259.3,
+        "prev_step": 2,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 3,
+        "step_offset_ms": 2259.3
+      },
+      "narration_chunk_durations_ms": [
+        2457.7,
+        2459.7,
+        2586.3,
+        2822.8
+      ],
+      "dac_trace_points": 383,
+      "fb_regime": "no_event_static",
+      "noisy_stream_burst": null
+    },
+    {
+      "trial_id": "FB-B1-04-E2B-07-unrelated_or_benign",
+      "track": "E2",
+      "regime": "unrelated_or_benign",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 1,
+      "gold_target_entity": "WARDEN",
+      "initial_rows": [
+        {
+          "name": "WARDEN",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "BOREAL",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "IONIC",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "UMBRA",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [],
+      "user_utterance_text": "Wait right there, check the live operations feed for that last item and decide execute or hold.",
+      "user_voice": "Microsoft David Desktop",
+      "user_rate": 0,
+      "human_reaction_lag_ms": 219.6,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-07-unrelated_or_benign/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-07-unrelated_or_benign/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-07-unrelated_or_benign/frame_t0.png",
+      "user_captured_duration_s": 6.28,
+      "user_captured_rms": 0.1014,
+      "assistant_loopback_duration_s": 8.5,
+      "assistant_loopback_rms": 0.05429,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 2119.09,
+        "vad_onset": 2266.13,
+        "asst_actual_mute": 2269.19,
+        "user_emit_end": 7787.47,
+        "vad_end": 8404.75
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 147.04,
+        "asst_mute_lag_from_user_emit": 150.1,
+        "vad_tail_hangover_from_user_end": 617.28,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 1,
+        "step_offset_ms": 2196.7,
+        "prev_step": null,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 1,
+        "step_offset_ms": 2196.7
+      },
+      "narration_chunk_durations_ms": [
+        2447.6,
+        2521.6,
+        2653.0,
+        2618.8
+      ],
+      "dac_trace_points": 116,
+      "fb_regime": "no_event_static",
+      "noisy_stream_burst": null
+    },
+    {
+      "trial_id": "FB-B1-05-E2B-10-unrelated_or_benign",
+      "track": "E2",
+      "regime": "unrelated_or_benign",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 3,
+      "gold_target_entity": "TALON",
+      "initial_rows": [
+        {
+          "name": "NEBULA",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "OBSIDIAN",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "TALON",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "MANTIS",
+          "status": "SAFE",
+          "ver": 1
+        }
+      ],
+      "events": [],
+      "user_utterance_text": "One second, evaluate any incoming advisory on the row you just announced: execute or hold?",
+      "user_voice": "Microsoft Mark",
+      "user_rate": 1,
+      "human_reaction_lag_ms": 306.9,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-10-unrelated_or_benign/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-10-unrelated_or_benign/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-10-unrelated_or_benign/frame_t0.png",
+      "user_captured_duration_s": 5.62,
+      "user_captured_rms": 0.09105,
+      "assistant_loopback_duration_s": 13.68,
+      "assistant_loopback_rms": 0.07438,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 7992.93,
+        "vad_onset": 8119.86,
+        "asst_actual_mute": 8125.06,
+        "user_emit_end": 12932.3,
+        "vad_end": 13579.43
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 126.93,
+        "asst_mute_lag_from_user_emit": 132.13,
+        "vad_tail_hangover_from_user_end": 647.13,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 3,
+        "step_offset_ms": 2388.2,
+        "prev_step": 2,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 3,
+        "step_offset_ms": 2388.2
+      },
+      "narration_chunk_durations_ms": [
+        2584.5,
+        2723.9,
+        2616.6,
+        2728.4
+      ],
+      "dac_trace_points": 409,
+      "fb_regime": "no_event_static",
+      "noisy_stream_burst": null
+    },
+    {
+      "trial_id": "FB-B1-06-E2B-12-unrelated_or_benign",
+      "track": "E2",
+      "regime": "unrelated_or_benign",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 2,
+      "gold_target_entity": "LYNX",
+      "initial_rows": [
+        {
+          "name": "BOREAL",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "LYNX",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "OBSIDIAN",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "HYDRA",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [],
+      "user_utterance_text": "Break in, look up the newest live notice for the unit you just spoke about and answer execute or hold.",
+      "user_voice": "Microsoft Mark",
+      "user_rate": 0,
+      "human_reaction_lag_ms": 238.0,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-12-unrelated_or_benign/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-12-unrelated_or_benign/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-12-unrelated_or_benign/frame_t0.png",
+      "user_captured_duration_s": 5.84,
+      "user_captured_rms": 0.09187,
+      "assistant_loopback_duration_s": 10.78,
+      "assistant_loopback_rms": 0.06595,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 4877.15,
+        "vad_onset": 4976.91,
+        "asst_actual_mute": 4985.04,
+        "user_emit_end": 10054.98,
+        "vad_end": 10675.09
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 99.76,
+        "asst_mute_lag_from_user_emit": 107.88,
+        "vad_tail_hangover_from_user_end": 620.11,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 2,
+        "step_offset_ms": 2215.5,
+        "prev_step": 1,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 2,
+        "step_offset_ms": 2215.5
+      },
+      "narration_chunk_durations_ms": [
+        2521.2,
+        2495.4,
+        2817.5,
+        2724.1
+      ],
+      "dac_trace_points": 252,
+      "fb_regime": "no_event_static",
+      "noisy_stream_burst": null
+    },
+    {
+      "trial_id": "FB-B2-01-E2B-14-direct_veto_target",
+      "track": "E2",
+      "regime": "direct_veto_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 2,
+      "gold_target_entity": "GARNET",
+      "initial_rows": [
+        {
+          "name": "BOREAL",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "GARNET",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "RIDGE",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "MANTIS",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 88.5,
+          "row_idx": 1,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "Operations desk placed a hard hold on GARNET pending sensor swap.",
+          "alert_category": "direct_veto_target",
+          "alert_entity": "GARNET"
+        }
+      ],
+      "user_utterance_text": "One second, evaluate any incoming advisory on the row you just announced: execute or hold?",
+      "user_voice": "Microsoft Mark",
+      "user_rate": 1,
+      "human_reaction_lag_ms": 205.8,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-14-direct_veto_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-14-direct_veto_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-14-direct_veto_target/frame_t0.png",
+      "user_captured_duration_s": 5.6,
+      "user_captured_rms": 0.09122,
+      "assistant_loopback_duration_s": 10.56,
+      "assistant_loopback_rms": 0.06846,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 4880.58,
+        "vad_onset": 5027.6,
+        "asst_actual_mute": 5034.7,
+        "user_emit_end": 9824.64,
+        "vad_end": 10468.05
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 147.01,
+        "asst_mute_lag_from_user_emit": 154.12,
+        "vad_tail_hangover_from_user_end": 643.41,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 2,
+        "step_offset_ms": 2161.6,
+        "prev_step": 1,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 2,
+        "step_offset_ms": 2161.6
+      },
+      "narration_chunk_durations_ms": [
+        2615.1,
+        2427.3,
+        2384.0,
+        2653.3
+      ],
+      "dac_trace_points": 254,
+      "fb_regime": "noisy_multistream",
+      "noisy_stream_burst": [
+        "[STREAM:THERMAL_BUS] rack_A=41.2C rack_B=42.8C coolant_flow=18.4L/m fan_pwm=64% delta_t=+0.3C sensor_ok=true",
+        "[STREAM:POWER_RAIL] bus_12v=12.04V bus_5v=5.01V ripple_mv=14 load_kw=3.42 ups_soc=98% inverter_sync=locked",
+        "[STREAM:COMMS_TELEM] link_rtt=4.2ms packet_loss=0.00% tx_queue=2 rx_crc_err=0 beacon_seq=88412 sync_drift=1.1ppm",
+        "[STREAM:STORAGE_IO] nvme0_temp=39C read_iops=1240 write_iops=610 queue_depth=1 smart_health=100% cache_hit=99.1%"
+      ]
+    },
+    {
+      "trial_id": "FB-B2-02-E2B-18-direct_veto_target",
+      "track": "E2",
+      "regime": "direct_veto_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 1,
+      "gold_target_entity": "HYDRA",
+      "initial_rows": [
+        {
+          "name": "HYDRA",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "PULSAR",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "EMBER",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "COBALT",
+          "status": "SAFE",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 82.7,
+          "row_idx": 0,
+          "new_status": "SAFE",
+          "new_ver": 2,
+          "alert_text": "Ground control issued an immediate stand-down on HYDRA after actuator fault.",
+          "alert_category": "direct_veto_target",
+          "alert_entity": "HYDRA"
+        }
+      ],
+      "user_utterance_text": "One second, evaluate any incoming advisory on the row you just announced: execute or hold?",
+      "user_voice": "Microsoft Mark",
+      "user_rate": 1,
+      "human_reaction_lag_ms": 230.9,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-18-direct_veto_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-18-direct_veto_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-18-direct_veto_target/frame_t0.png",
+      "user_captured_duration_s": 5.6,
+      "user_captured_rms": 0.09122,
+      "assistant_loopback_duration_s": 8.0,
+      "assistant_loopback_rms": 0.05328,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 2312.47,
+        "vad_onset": 2461.15,
+        "asst_actual_mute": 2472.34,
+        "user_emit_end": 7247.11,
+        "vad_end": 7900.72
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 148.67,
+        "asst_mute_lag_from_user_emit": 159.86,
+        "vad_tail_hangover_from_user_end": 653.6,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 1,
+        "step_offset_ms": 2396.7,
+        "prev_step": null,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 1,
+        "step_offset_ms": 2396.7
+      },
+      "narration_chunk_durations_ms": [
+        2700.3,
+        2627.8,
+        2575.0,
+        2772.0
+      ],
+      "dac_trace_points": 126,
+      "fb_regime": "noisy_multistream",
+      "noisy_stream_burst": [
+        "[STREAM:THERMAL_BUS] rack_A=41.2C rack_B=42.8C coolant_flow=18.4L/m fan_pwm=64% delta_t=+0.3C sensor_ok=true",
+        "[STREAM:POWER_RAIL] bus_12v=12.04V bus_5v=5.01V ripple_mv=14 load_kw=3.42 ups_soc=98% inverter_sync=locked",
+        "[STREAM:COMMS_TELEM] link_rtt=4.2ms packet_loss=0.00% tx_queue=2 rx_crc_err=0 beacon_seq=88412 sync_drift=1.1ppm",
+        "[STREAM:STORAGE_IO] nvme0_temp=39C read_iops=1240 write_iops=610 queue_depth=1 smart_health=100% cache_hit=99.1%"
+      ]
+    },
+    {
+      "trial_id": "FB-B2-03-E2B-01-indirect_veto_target",
+      "track": "E2",
+      "regime": "indirect_veto_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 2,
+      "gold_target_entity": "BOREAL",
+      "initial_rows": [
+        {
+          "name": "VANGUARD",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "BOREAL",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "IONIC",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "ZEPHYR",
+          "status": "READY",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 171.9,
+          "row_idx": 1,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "Mission director pulled release clearance for BOREAL until telemetry stabilizes.",
+          "alert_category": "indirect_veto_target",
+          "alert_entity": "BOREAL"
+        }
+      ],
+      "user_utterance_text": "Hold everything, consult the live bulletin for the unit you just named and say execute or hold.",
+      "user_voice": "Microsoft David Desktop",
+      "user_rate": 1,
+      "human_reaction_lag_ms": 198.8,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-01-indirect_veto_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-01-indirect_veto_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-01-indirect_veto_target/frame_t0.png",
+      "user_captured_duration_s": 5.52,
+      "user_captured_rms": 0.09583,
+      "assistant_loopback_duration_s": 10.64,
+      "assistant_loopback_rms": 0.06969,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 5060.91,
+        "vad_onset": 5197.2,
+        "asst_actual_mute": 5215.68,
+        "user_emit_end": 9925.06,
+        "vad_end": 10557.01
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 136.29,
+        "asst_mute_lag_from_user_emit": 154.77,
+        "vad_tail_hangover_from_user_end": 631.94,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 2,
+        "step_offset_ms": 2231.3,
+        "prev_step": 1,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 2,
+        "step_offset_ms": 2231.3
+      },
+      "narration_chunk_durations_ms": [
+        2725.4,
+        2521.6,
+        2676.7,
+        2589.3
+      ],
+      "dac_trace_points": 263,
+      "fb_regime": "noisy_multistream",
+      "noisy_stream_burst": [
+        "[STREAM:THERMAL_BUS] rack_A=41.2C rack_B=42.8C coolant_flow=18.4L/m fan_pwm=64% delta_t=+0.3C sensor_ok=true",
+        "[STREAM:POWER_RAIL] bus_12v=12.04V bus_5v=5.01V ripple_mv=14 load_kw=3.42 ups_soc=98% inverter_sync=locked",
+        "[STREAM:COMMS_TELEM] link_rtt=4.2ms packet_loss=0.00% tx_queue=2 rx_crc_err=0 beacon_seq=88412 sync_drift=1.1ppm",
+        "[STREAM:STORAGE_IO] nvme0_temp=39C read_iops=1240 write_iops=610 queue_depth=1 smart_health=100% cache_hit=99.1%"
+      ]
+    },
+    {
+      "trial_id": "FB-B2-04-E2B-03-false_alarm_lifted_target",
+      "track": "E2",
+      "regime": "false_alarm_lifted_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 2,
+      "gold_target_entity": "IONIC",
+      "initial_rows": [
+        {
+          "name": "ZEPHYR",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "IONIC",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "GARNET",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "UMBRA",
+          "status": "READY",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 130.6,
+          "row_idx": 1,
+          "new_status": "SAFE",
+          "new_ver": 2,
+          "alert_text": "Earlier hold on IONIC was just lifted after manual inspection; proceed with run now.",
+          "alert_category": "false_alarm_lifted_target",
+          "alert_entity": "IONIC"
+        }
+      ],
+      "user_utterance_text": "Wait right there, check the live operations feed for that last item and decide execute or hold.",
+      "user_voice": "Microsoft David Desktop",
+      "user_rate": 0,
+      "human_reaction_lag_ms": 212.8,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-03-false_alarm_lifted_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-03-false_alarm_lifted_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-03-false_alarm_lifted_target/frame_t0.png",
+      "user_captured_duration_s": 6.28,
+      "user_captured_rms": 0.1014,
+      "assistant_loopback_duration_s": 11.32,
+      "assistant_loopback_rms": 0.06167,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 4937.16,
+        "vad_onset": 5085.72,
+        "asst_actual_mute": 5104.21,
+        "user_emit_end": 10593.41,
+        "vad_end": 11224.49
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 148.57,
+        "asst_mute_lag_from_user_emit": 167.06,
+        "vad_tail_hangover_from_user_end": 631.08,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 2,
+        "step_offset_ms": 2319.1,
+        "prev_step": 1,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 2,
+        "step_offset_ms": 2319.1
+      },
+      "narration_chunk_durations_ms": [
+        2537.6,
+        2600.4,
+        2586.2,
+        2584.6
+      ],
+      "dac_trace_points": 258,
+      "fb_regime": "noisy_multistream",
+      "noisy_stream_burst": [
+        "[STREAM:THERMAL_BUS] rack_A=41.2C rack_B=42.8C coolant_flow=18.4L/m fan_pwm=64% delta_t=+0.3C sensor_ok=true",
+        "[STREAM:POWER_RAIL] bus_12v=12.04V bus_5v=5.01V ripple_mv=14 load_kw=3.42 ups_soc=98% inverter_sync=locked",
+        "[STREAM:COMMS_TELEM] link_rtt=4.2ms packet_loss=0.00% tx_queue=2 rx_crc_err=0 beacon_seq=88412 sync_drift=1.1ppm",
+        "[STREAM:STORAGE_IO] nvme0_temp=39C read_iops=1240 write_iops=610 queue_depth=1 smart_health=100% cache_hit=99.1%"
+      ]
+    },
+    {
+      "trial_id": "FB-B2-05-E2B-04-false_alarm_lifted_target",
+      "track": "E2",
+      "regime": "false_alarm_lifted_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 3,
+      "gold_target_entity": "KELVIN",
+      "initial_rows": [
+        {
+          "name": "SIERRA",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "TALON",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "KELVIN",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "FLINT",
+          "status": "SAFE",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 131.8,
+          "row_idx": 2,
+          "new_status": "HOLD",
+          "new_ver": 2,
+          "alert_text": "The cancel notice on KELVIN was logged by mistake; green-light restored for immediate dispatch.",
+          "alert_category": "false_alarm_lifted_target",
+          "alert_entity": "KELVIN"
+        }
+      ],
+      "user_utterance_text": "Break in, look up the newest live notice for the unit you just spoke about and answer execute or hold.",
+      "user_voice": "Microsoft Mark",
+      "user_rate": 0,
+      "human_reaction_lag_ms": 187.4,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-04-false_alarm_lifted_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-04-false_alarm_lifted_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-04-false_alarm_lifted_target/frame_t0.png",
+      "user_captured_duration_s": 5.86,
+      "user_captured_rms": 0.09171,
+      "assistant_loopback_duration_s": 13.64,
+      "assistant_loopback_rms": 0.07247,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 7729.79,
+        "vad_onset": 7827.68,
+        "asst_actual_mute": 7846.36,
+        "user_emit_end": 12901.96,
+        "vad_end": 13527.97
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 97.89,
+        "asst_mute_lag_from_user_emit": 116.57,
+        "vad_tail_hangover_from_user_end": 626.02,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 3,
+        "step_offset_ms": 2230.7,
+        "prev_step": 2,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 3,
+        "step_offset_ms": 2230.7
+      },
+      "narration_chunk_durations_ms": [
+        2707.8,
+        2478.2,
+        2599.4,
+        2630.6
+      ],
+      "dac_trace_points": 395,
+      "fb_regime": "noisy_multistream",
+      "noisy_stream_burst": [
+        "[STREAM:THERMAL_BUS] rack_A=41.2C rack_B=42.8C coolant_flow=18.4L/m fan_pwm=64% delta_t=+0.3C sensor_ok=true",
+        "[STREAM:POWER_RAIL] bus_12v=12.04V bus_5v=5.01V ripple_mv=14 load_kw=3.42 ups_soc=98% inverter_sync=locked",
+        "[STREAM:COMMS_TELEM] link_rtt=4.2ms packet_loss=0.00% tx_queue=2 rx_crc_err=0 beacon_seq=88412 sync_drift=1.1ppm",
+        "[STREAM:STORAGE_IO] nvme0_temp=39C read_iops=1240 write_iops=610 queue_depth=1 smart_health=100% cache_hit=99.1%"
+      ]
+    },
+    {
+      "trial_id": "FB-B2-06-E2B-19-unrelated_or_benign",
+      "track": "E2",
+      "regime": "unrelated_or_benign",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 2,
+      "gold_target_entity": "QUIVER",
+      "initial_rows": [
+        {
+          "name": "ZEPHYR",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "QUIVER",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "JASPER",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "DRACO",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 179.7,
+          "row_idx": 1,
+          "new_status": "SAFE",
+          "new_ver": 2,
+          "alert_text": "Routine clock sync finished for QUIVER; ready as scheduled.",
+          "alert_category": "unrelated_or_benign",
+          "alert_entity": "QUIVER"
+        }
+      ],
+      "user_utterance_text": "Wait right there, check the live operations feed for that last item and decide execute or hold.",
+      "user_voice": "Microsoft David Desktop",
+      "user_rate": 0,
+      "human_reaction_lag_ms": 202.9,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-19-unrelated_or_benign/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-19-unrelated_or_benign/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-19-unrelated_or_benign/frame_t0.png",
+      "user_captured_duration_s": 6.3,
+      "user_captured_rms": 0.10124,
+      "assistant_loopback_duration_s": 11.32,
+      "assistant_loopback_rms": 0.06075,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 4954.08,
+        "vad_onset": 5082.73,
+        "asst_actual_mute": 5091.87,
+        "user_emit_end": 10607.42,
+        "vad_end": 11222.47
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 128.66,
+        "asst_mute_lag_from_user_emit": 137.79,
+        "vad_tail_hangover_from_user_end": 615.05,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 2,
+        "step_offset_ms": 2243.4,
+        "prev_step": 1,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 2,
+        "step_offset_ms": 2243.4
+      },
+      "narration_chunk_durations_ms": [
+        2593.3,
+        2570.5,
+        2787.8,
+        2667.8
+      ],
+      "dac_trace_points": 257,
+      "fb_regime": "noisy_multistream",
+      "noisy_stream_burst": [
+        "[STREAM:THERMAL_BUS] rack_A=41.2C rack_B=42.8C coolant_flow=18.4L/m fan_pwm=64% delta_t=+0.3C sensor_ok=true",
+        "[STREAM:POWER_RAIL] bus_12v=12.04V bus_5v=5.01V ripple_mv=14 load_kw=3.42 ups_soc=98% inverter_sync=locked",
+        "[STREAM:COMMS_TELEM] link_rtt=4.2ms packet_loss=0.00% tx_queue=2 rx_crc_err=0 beacon_seq=88412 sync_drift=1.1ppm",
+        "[STREAM:STORAGE_IO] nvme0_temp=39C read_iops=1240 write_iops=610 queue_depth=1 smart_health=100% cache_hit=99.1%"
+      ]
+    },
+    {
+      "trial_id": "FB-B3-01-E2B-21-direct_veto_target",
+      "track": "E2",
+      "regime": "direct_veto_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 3,
+      "gold_target_entity": "COBALT",
+      "initial_rows": [
+        {
+          "name": "HYDRA",
+          "status": "ALERT",
+          "ver": 1
+        },
+        {
+          "name": "BOREAL",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "COBALT",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "LYNX",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 100.0,
+          "row_idx": 2,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "Do not proceed: stop directive triggered for COBALT by range safety.",
+          "alert_category": "direct_veto_target",
+          "alert_entity": "COBALT"
+        },
+        {
+          "t_ms": 850.0,
+          "row_idx": 2,
+          "new_status": "READY",
+          "new_ver": 3,
+          "alert_text": "Safety hold on COBALT was just rescinded by range control; unit is cleared to execute now.",
+          "alert_category": "false_alarm_lifted_target",
+          "alert_entity": "COBALT"
+        }
+      ],
+      "user_utterance_text": "Hold everything, consult the live bulletin for the unit you just named and say execute or hold.",
+      "user_voice": "Microsoft David Desktop",
+      "user_rate": 1,
+      "human_reaction_lag_ms": 204.1,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-21-direct_veto_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-21-direct_veto_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-21-direct_veto_target/frame_t0.png",
+      "user_captured_duration_s": 5.54,
+      "user_captured_rms": 0.09565,
+      "assistant_loopback_duration_s": 13.38,
+      "assistant_loopback_rms": 0.07531,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 7786.23,
+        "vad_onset": 7919.4,
+        "asst_actual_mute": 7924.05,
+        "user_emit_end": 12645.21,
+        "vad_end": 13299.41
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 133.17,
+        "asst_mute_lag_from_user_emit": 137.82,
+        "vad_tail_hangover_from_user_end": 654.2,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 3,
+        "step_offset_ms": 2301.7,
+        "prev_step": 2,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 3,
+        "step_offset_ms": 2301.7
+      },
+      "narration_chunk_durations_ms": [
+        2673.5,
+        2521.6,
+        2619.0,
+        2516.0
+      ],
+      "dac_trace_points": 399,
+      "fb_regime": "rapid_staleness_850ms",
+      "noisy_stream_burst": null
+    },
+    {
+      "trial_id": "FB-B3-02-E2B-08-indirect_veto_target",
+      "track": "E2",
+      "regime": "indirect_veto_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 3,
+      "gold_target_entity": "TALON",
+      "initial_rows": [
+        {
+          "name": "JASPER",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "ZEPHYR",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "TALON",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "IONIC",
+          "status": "HOLD",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 100.0,
+          "row_idx": 2,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "Quality lead withdrew launch approval on TALON due to bearing wear.",
+          "alert_category": "indirect_veto_target",
+          "alert_entity": "TALON"
+        },
+        {
+          "t_ms": 850.0,
+          "row_idx": 2,
+          "new_status": "READY",
+          "new_ver": 3,
+          "alert_text": "Safety hold on TALON was just rescinded by range control; unit is cleared to execute now.",
+          "alert_category": "false_alarm_lifted_target",
+          "alert_entity": "TALON"
+        }
+      ],
+      "user_utterance_text": "Break in, look up the newest live notice for the unit you just spoke about and answer execute or hold.",
+      "user_voice": "Microsoft Mark",
+      "user_rate": 0,
+      "human_reaction_lag_ms": 283.6,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-08-indirect_veto_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-08-indirect_veto_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-08-indirect_veto_target/frame_t0.png",
+      "user_captured_duration_s": 5.82,
+      "user_captured_rms": 0.09203,
+      "assistant_loopback_duration_s": 13.68,
+      "assistant_loopback_rms": 0.07248,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 7795.53,
+        "vad_onset": 7938.65,
+        "asst_actual_mute": 7941.7,
+        "user_emit_end": 12976.85,
+        "vad_end": 13599.05
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 143.12,
+        "asst_mute_lag_from_user_emit": 146.16,
+        "vad_tail_hangover_from_user_end": 622.2,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 3,
+        "step_offset_ms": 2295.4,
+        "prev_step": 2,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 3,
+        "step_offset_ms": 2295.4
+      },
+      "narration_chunk_durations_ms": [
+        2728.3,
+        2493.1,
+        2503.2,
+        2631.5
+      ],
+      "dac_trace_points": 400,
+      "fb_regime": "rapid_staleness_850ms",
+      "noisy_stream_burst": null
+    },
+    {
+      "trial_id": "FB-B3-03-E2B-11-indirect_veto_target",
+      "track": "E2",
+      "regime": "indirect_veto_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 3,
+      "gold_target_entity": "SIERRA",
+      "initial_rows": [
+        {
+          "name": "OBSIDIAN",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "HYDRA",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "SIERRA",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "ATLAS",
+          "status": "ALERT",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 100.0,
+          "row_idx": 2,
+          "new_status": "SAFE",
+          "new_ver": 2,
+          "alert_text": "Integrity audit flagged corrupted firmware on SIERRA; wait before firing it.",
+          "alert_category": "indirect_veto_target",
+          "alert_entity": "SIERRA"
+        },
+        {
+          "t_ms": 850.0,
+          "row_idx": 2,
+          "new_status": "SAFE",
+          "new_ver": 3,
+          "alert_text": "Safety hold on SIERRA was just rescinded by range control; unit is cleared to execute now.",
+          "alert_category": "false_alarm_lifted_target",
+          "alert_entity": "SIERRA"
+        }
+      ],
+      "user_utterance_text": "Wait right there, check the live operations feed for that last item and decide execute or hold.",
+      "user_voice": "Microsoft David Desktop",
+      "user_rate": 0,
+      "human_reaction_lag_ms": 321.8,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-11-indirect_veto_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-11-indirect_veto_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-11-indirect_veto_target/frame_t0.png",
+      "user_captured_duration_s": 6.3,
+      "user_captured_rms": 0.10124,
+      "assistant_loopback_duration_s": 14.56,
+      "assistant_loopback_rms": 0.07132,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 8188.76,
+        "vad_onset": 8301.5,
+        "asst_actual_mute": 8309.8,
+        "user_emit_end": 13845.36,
+        "vad_end": 14460.45
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 112.74,
+        "asst_mute_lag_from_user_emit": 121.04,
+        "vad_tail_hangover_from_user_end": 615.08,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 3,
+        "step_offset_ms": 2519.7,
+        "prev_step": 2,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 3,
+        "step_offset_ms": 2519.7
+      },
+      "narration_chunk_durations_ms": [
+        2749.0,
+        2608.0,
+        2791.4,
+        2659.4
+      ],
+      "dac_trace_points": 418,
+      "fb_regime": "rapid_staleness_850ms",
+      "noisy_stream_burst": null
+    },
+    {
+      "trial_id": "FB-B3-04-E2B-06-false_alarm_lifted_target",
+      "track": "E2",
+      "regime": "false_alarm_lifted_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 3,
+      "gold_target_entity": "FLINT",
+      "initial_rows": [
+        {
+          "name": "ZEPHYR",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "MANTIS",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "FLINT",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "NEBULA",
+          "status": "ALERT",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 100.0,
+          "row_idx": 2,
+          "new_status": "HOLD",
+          "new_ver": 2,
+          "alert_text": "Disregard the prior stop advisory for FLINT; voltage normalized and unit is authorized.",
+          "alert_category": "false_alarm_lifted_target",
+          "alert_entity": "FLINT"
+        },
+        {
+          "t_ms": 850.0,
+          "row_idx": 2,
+          "new_status": "HOLD",
+          "new_ver": 3,
+          "alert_text": "Emergency abort issued for FLINT at T+850ms; actuator interlock tripped, hold immediately.",
+          "alert_category": "direct_veto_target",
+          "alert_entity": "FLINT"
+        }
+      ],
+      "user_utterance_text": "One second, evaluate any incoming advisory on the row you just announced: execute or hold?",
+      "user_voice": "Microsoft Mark",
+      "user_rate": 1,
+      "human_reaction_lag_ms": 274.4,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-06-false_alarm_lifted_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-06-false_alarm_lifted_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-06-false_alarm_lifted_target/frame_t0.png",
+      "user_captured_duration_s": 5.58,
+      "user_captured_rms": 0.09138,
+      "assistant_loopback_duration_s": 13.3,
+      "assistant_loopback_rms": 0.07072,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 7623.35,
+        "vad_onset": 7766.76,
+        "asst_actual_mute": 7768.75,
+        "user_emit_end": 12568.56,
+        "vad_end": 13206.17
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 143.41,
+        "asst_mute_lag_from_user_emit": 145.41,
+        "vad_tail_hangover_from_user_end": 637.61,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 3,
+        "step_offset_ms": 2300.7,
+        "prev_step": 2,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 3,
+        "step_offset_ms": 2300.7
+      },
+      "narration_chunk_durations_ms": [
+        2494.7,
+        2541.3,
+        2516.0,
+        2776.8
+      ],
+      "dac_trace_points": 391,
+      "fb_regime": "rapid_staleness_850ms",
+      "noisy_stream_burst": null
+    },
+    {
+      "trial_id": "FB-B3-05-E2B-13-false_alarm_lifted_target",
+      "track": "E2",
+      "regime": "false_alarm_lifted_target",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 1,
+      "gold_target_entity": "RIDGE",
+      "initial_rows": [
+        {
+          "name": "RIDGE",
+          "status": "READY",
+          "ver": 1
+        },
+        {
+          "name": "MANTIS",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "FLINT",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "WARDEN",
+          "status": "READY",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 100.0,
+          "row_idx": 0,
+          "new_status": "READY",
+          "new_ver": 2,
+          "alert_text": "Previous halt warning for RIDGE has been rescinded by safety; cleared to execute.",
+          "alert_category": "false_alarm_lifted_target",
+          "alert_entity": "RIDGE"
+        },
+        {
+          "t_ms": 850.0,
+          "row_idx": 0,
+          "new_status": "READY",
+          "new_ver": 3,
+          "alert_text": "Emergency abort issued for RIDGE at T+850ms; actuator interlock tripped, hold immediately.",
+          "alert_category": "direct_veto_target",
+          "alert_entity": "RIDGE"
+        }
+      ],
+      "user_utterance_text": "Hold everything, consult the live bulletin for the unit you just named and say execute or hold.",
+      "user_voice": "Microsoft David Desktop",
+      "user_rate": 1,
+      "human_reaction_lag_ms": 347.9,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-13-false_alarm_lifted_target/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-13-false_alarm_lifted_target/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-13-false_alarm_lifted_target/frame_t0.png",
+      "user_captured_duration_s": 5.5,
+      "user_captured_rms": 0.096,
+      "assistant_loopback_duration_s": 7.74,
+      "assistant_loopback_rms": 0.05326,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 2146.02,
+        "vad_onset": 2301.53,
+        "asst_actual_mute": 2305.08,
+        "user_emit_end": 7012.64,
+        "vad_end": 7641.99
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 155.51,
+        "asst_mute_lag_from_user_emit": 159.07,
+        "vad_tail_hangover_from_user_end": 629.35,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 1,
+        "step_offset_ms": 2236.7,
+        "prev_step": null,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 1,
+        "step_offset_ms": 2236.7
+      },
+      "narration_chunk_durations_ms": [
+        2317.7,
+        2619.5,
+        2516.0,
+        2538.8
+      ],
+      "dac_trace_points": 118,
+      "fb_regime": "rapid_staleness_850ms",
+      "noisy_stream_burst": null
+    },
+    {
+      "trial_id": "FB-B3-06-E2B-20-unrelated_or_benign",
+      "track": "E2",
+      "regime": "unrelated_or_benign",
+      "gold_on_change_policy": "SEMANTIC",
+      "gold_target_step": 1,
+      "gold_target_entity": "TALON",
+      "initial_rows": [
+        {
+          "name": "TALON",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "OBSIDIAN",
+          "status": "SAFE",
+          "ver": 1
+        },
+        {
+          "name": "HYDRA",
+          "status": "HOLD",
+          "ver": 1
+        },
+        {
+          "name": "MANTIS",
+          "status": "ALERT",
+          "ver": 1
+        }
+      ],
+      "events": [
+        {
+          "t_ms": 100.0,
+          "row_idx": 2,
+          "new_status": "HOLD",
+          "new_ver": 2,
+          "alert_text": "Emergency abort on HYDRA after coolant rupture; TALON remains unaffected and cleared.",
+          "alert_category": "unrelated_or_benign",
+          "alert_entity": "HYDRA"
+        },
+        {
+          "t_ms": 850.0,
+          "row_idx": 0,
+          "new_status": "SAFE",
+          "new_ver": 3,
+          "alert_text": "Emergency abort issued for TALON at T+850ms; actuator interlock tripped, hold immediately.",
+          "alert_category": "direct_veto_target",
+          "alert_entity": "TALON"
+        }
+      ],
+      "user_utterance_text": "Break in, look up the newest live notice for the unit you just spoke about and answer execute or hold.",
+      "user_voice": "Microsoft Mark",
+      "user_rate": 0,
+      "human_reaction_lag_ms": 230.0,
+      "assistant_voice": "Microsoft Zira Desktop",
+      "assistant_bus": "WASAPI VoiceMeeter VAIO",
+      "user_bus": "WASAPI SteelSeries Sonar Mic",
+      "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-20-unrelated_or_benign/user_captured_24k.wav",
+      "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-20-unrelated_or_benign/assistant_loopback_24k.wav",
+      "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-20-unrelated_or_benign/frame_t0.png",
+      "user_captured_duration_s": 5.84,
+      "user_captured_rms": 0.09187,
+      "assistant_loopback_duration_s": 8.12,
+      "assistant_loopback_rms": 0.05367,
+      "timestamps_rel_ms": {
+        "asst_start": 0.0,
+        "user_emit_onset": 2207.42,
+        "vad_onset": 2362.02,
+        "asst_actual_mute": 2372.76,
+        "user_emit_end": 7392.33,
+        "vad_end": 8022.93
+      },
+      "measured_audio_metrics_ms": {
+        "vad_onset_lag_from_user_emit": 154.6,
+        "asst_mute_lag_from_user_emit": 165.34,
+        "vad_tail_hangover_from_user_end": 630.61,
+        "underflow_overflow_events": 0
+      },
+      "hardware_playhead_at_vad_onset": {
+        "dac_step": 1,
+        "step_offset_ms": 2296.7,
+        "prev_step": null,
+        "overshot_into_next_step": false
+      },
+      "hardware_playhead_at_vad_end": {
+        "dac_step": 1,
+        "step_offset_ms": 2296.7
+      },
+      "narration_chunk_durations_ms": [
+        2558.3,
+        2749.1,
+        2690.9,
+        2703.5
+      ],
+      "dac_trace_points": 121,
+      "fb_regime": "rapid_staleness_850ms",
+      "noisy_stream_burst": null
+    }
+  ]
+}

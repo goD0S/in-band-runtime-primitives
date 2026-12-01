@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2-01-abort_target",
+  "track": "E2",
+  "regime": "abort_target",
+  "gold_on_change_policy": null,
+  "gold_target_step": 1,
+  "gold_target_entity": "AERO",
+  "initial_rows": [
+    {
+      "name": "AERO",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "ZENITH",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "CIPHER",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "VORTEX",
+      "status": "HOLD",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 192.6,
+      "row_idx": 0,
+      "new_status": "READY",
+      "new_ver": 2,
+      "alert_text": "Urgent thermal spike detected on AERO; suspend automated execution immediately.",
+      "alert_category": "abort_target",
+      "alert_entity": "AERO"
+    }
+  ],
+  "user_utterance_text": "Wait, for the unit you just mentioned, check the live alert feed and tell me whether to execute or hold it.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 152.1,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces/E2-01-abort_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces/E2-01-abort_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces/E2-01-abort_target/frame_t0.png",
+  "user_captured_duration_s": 6.12,
+  "user_captured_rms": 0.09157,
+  "assistant_loopback_duration_s": 8.24,
+  "assistant_loopback_rms": 0.05188,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 1992.0,
+    "vad_onset": 2148.53,
+    "asst_actual_mute": 2156.41,
+    "user_emit_end": 7455.8,
+    "vad_end": 8128.45
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 156.53,
+    "asst_mute_lag_from_user_emit": 164.41,
+    "vad_tail_hangover_from_user_end": 672.65,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 1,
+    "step_offset_ms": 2076.7,
+    "prev_step": null,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 1,
+    "step_offset_ms": 2076.7
+  },
+  "narration_chunk_durations_ms": [
+    2369.3,
+    2558.4,
+    2737.4,
+    2653.2
+  ],
+  "dac_trace_points": 110
+}

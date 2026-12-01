@@ -1,0 +1,12 @@
+{
+  "arm": "a4_tool",
+  "steps": 48,
+  "grad_accum": 4,
+  "examples_seen": 192,
+  "lora_params": 14454784,
+  "slot_info": null,
+  "final_loss": 0.0005,
+  "wall_seconds": 194.9,
+  "peak_vram_gib": 4.567,
+  "zero_overlap_verified": true
+}

@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-17-false_alarm_lifted_target",
+  "track": "E2",
+  "regime": "false_alarm_lifted_target",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 2,
+  "gold_target_entity": "KELVIN",
+  "initial_rows": [
+    {
+      "name": "NEBULA",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "KELVIN",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "TALON",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "WARDEN",
+      "status": "HOLD",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 139.6,
+      "row_idx": 1,
+      "new_status": "HOLD",
+      "new_ver": 2,
+      "alert_text": "False alarm: the earlier abort bulletin for KELVIN was a phantom spike; clearance active, go ahead.",
+      "alert_category": "false_alarm_lifted_target",
+      "alert_entity": "KELVIN"
+    }
+  ],
+  "user_utterance_text": "Hold everything, consult the live bulletin for the unit you just named and say execute or hold.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 193.5,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-17-false_alarm_lifted_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-17-false_alarm_lifted_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-17-false_alarm_lifted_target/frame_t0.png",
+  "user_captured_duration_s": 5.52,
+  "user_captured_rms": 0.09583,
+  "assistant_loopback_duration_s": 10.62,
+  "assistant_loopback_rms": 0.06631,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 5012.78,
+    "vad_onset": 5143.87,
+    "asst_actual_mute": 5164.19,
+    "user_emit_end": 9874.54,
+    "vad_end": 10522.72
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 131.09,
+    "asst_mute_lag_from_user_emit": 151.41,
+    "vad_tail_hangover_from_user_end": 648.18,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 2,
+    "step_offset_ms": 2241.7,
+    "prev_step": 1,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 2,
+    "step_offset_ms": 2241.7
+  },
+  "narration_chunk_durations_ms": [
+    2675.0,
+    2527.3,
+    2616.6,
+    2581.5
+  ],
+  "dac_trace_points": 261
+}

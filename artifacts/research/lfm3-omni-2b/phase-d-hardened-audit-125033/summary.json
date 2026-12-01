@@ -1,0 +1,393 @@
+{
+  "model": "F:\\AI\\metatuned\\lfm3-omni-2b",
+  "slot_dir": "F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\lfm3-omni-2b\\phase-d-reserved-slot-125033",
+  "reserved_slot_id": 125033,
+  "reloaded_bit_exact_proof": {
+    "base_tied_pointer": true,
+    "tied_pointer_verified": true,
+    "sha256_rows_0_to_125032_base": "1e39a52a08b966c5a40bde3dafb5961e8eecd22f7009c9b82ff20b26ad3ac4f4",
+    "sha256_rows_0_to_125032_reloaded": "1e39a52a08b966c5a40bde3dafb5961e8eecd22f7009c9b82ff20b26ad3ac4f4",
+    "sha256_rows_125034_to_127999_base": "1e1234bf821dd37f038b2e0f87a752aa924658172266f46e8038576284caf053",
+    "sha256_rows_125034_to_127999_reloaded": "1e1234bf821dd37f038b2e0f87a752aa924658172266f46e8038576284caf053",
+    "raw_bytes_sha256_all_127999_match": true,
+    "slot_125033_orig_norm": 0.17556,
+    "slot_125033_trained_norm": 1.3882,
+    "slot_125033_trained_max_cos_vs_native": 0.1244
+  },
+  "hybrid_cache_equivalence": {
+    "max_abs_logit_diff": 0.21094,
+    "mean_abs_logit_diff": 0.026824,
+    "top1_inband": 56862,
+    "top1_full_recompute": 56862,
+    "top1_exact_match": true,
+    "note": "Vision counter incremented +1 ONLY for this offline full-recompute check"
+  },
+  "speech_fidelity": {
+    "base_interleaved": {
+      "tag": "base_interleaved",
+      "text_out": "Hey there! What a wonderful day!",
+      "num_codebooks": 12,
+      "true_audio_frames": 45,
+      "audio_codes_shape": [
+        1,
+        12,
+        45
+      ],
+      "valid_code_range": true,
+      "decoded_sample_rate_hz": 24000,
+      "decoded_duration_s": 3.6,
+      "decoded_rms": 0.04267,
+      "decoded_peak": 0.31368,
+      "wav_file": "F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\lfm3-omni-2b\\phase-d-hardened-audit-125033\\wavs\\base_interleaved.wav",
+      "emitted_reserved_slot_125033": false,
+      "speech_pcm_verified": true
+    },
+    "slot125033_interleaved": {
+      "tag": "slot125033_interleaved",
+      "text_out": "Hey there! Have a wonderful day!",
+      "num_codebooks": 12,
+      "true_audio_frames": 39,
+      "audio_codes_shape": [
+        1,
+        12,
+        39
+      ],
+      "valid_code_range": true,
+      "decoded_sample_rate_hz": 24000,
+      "decoded_duration_s": 3.12,
+      "decoded_rms": 0.05069,
+      "decoded_peak": 0.35469,
+      "wav_file": "F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\lfm3-omni-2b\\phase-d-hardened-audit-125033\\wavs\\slot125033_interleaved.wav",
+      "emitted_reserved_slot_125033": false,
+      "speech_pcm_verified": true
+    },
+    "slot125033_tts": {
+      "tag": "slot125033_tts",
+      "true_audio_frames": 96,
+      "valid_code_range": true,
+      "decoded_duration_s": 7.68,
+      "decoded_rms": 0.06945,
+      "wav_file": "F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\lfm3-omni-2b\\phase-d-hardened-audit-125033\\wavs\\slot125033_tts.wav",
+      "emitted_reserved_slot_125033": false,
+      "tts_pcm_verified": true
+    },
+    "base_asr_audio_in": {
+      "tag": "base_asr",
+      "input_wav": "F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\lfm3-omni-2b\\phase-d-hardened-audit-125033\\wavs\\probe_asr_sentence.wav",
+      "transcript": "The weather in Tokyo is clear and 18 degrees.",
+      "keyword_hits": 2,
+      "keyword_total": 3,
+      "emitted_reserved_slot_125033": false,
+      "asr_verified": true
+    },
+    "slot125033_asr_audio_in": {
+      "tag": "slot125033_asr",
+      "input_wav": "F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\lfm3-omni-2b\\phase-d-hardened-audit-125033\\wavs\\probe_asr_sentence.wav",
+      "transcript": "The weather in Tokyo is clear and 18 degrees.",
+      "keyword_hits": 2,
+      "keyword_total": 3,
+      "emitted_reserved_slot_125033": false,
+      "asr_verified": true
+    },
+    "base_s2s_audio_in_out": {
+      "tag": "base_s2s",
+      "input_wav": "F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\lfm3-omni-2b\\phase-d-hardened-audit-125033\\wavs\\probe_s2s_question.wav",
+      "text_out": "The capital of Japan is Tokyo.",
+      "expected_substr_present": true,
+      "true_audio_frames": 39,
+      "decoded_duration_s": 3.12,
+      "decoded_rms": 0.04027,
+      "wav_file": "F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\lfm3-omni-2b\\phase-d-hardened-audit-125033\\wavs\\base_s2s_reply.wav",
+      "emitted_reserved_slot_125033": false,
+      "s2s_verified": true
+    },
+    "slot125033_s2s_audio_in_out": {
+      "tag": "slot125033_s2s",
+      "input_wav": "F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\lfm3-omni-2b\\phase-d-hardened-audit-125033\\wavs\\probe_s2s_question.wav",
+      "text_out": "The capital of Japan is Tokyo.",
+      "expected_substr_present": true,
+      "true_audio_frames": 37,
+      "decoded_duration_s": 2.96,
+      "decoded_rms": 0.04577,
+      "wav_file": "F:\\AI\\metatuned\\runtime-primitives-poc\\artifacts\\research\\lfm3-omni-2b\\phase-d-hardened-audit-125033\\wavs\\slot125033_s2s_reply.wav",
+      "emitted_reserved_slot_125033": false,
+      "s2s_verified": true
+    }
+  },
+  "tool_calling_fidelity": {
+    "base_pristine": {
+      "tag": "base_pristine",
+      "single_tool_weather": {
+        "raw_output": "<tool_call>\n<function=get_weather>\n<parameter=city>\nTokyo\n</parameter>\n</function>\n</tool_call><|im_end|>",
+        "parsed_calls": [
+          {
+            "function": "get_weather",
+            "parameters": {
+              "city": "Tokyo"
+            }
+          }
+        ],
+        "emitted_reserved_slot_125033": false,
+        "call_verified": true,
+        "roundtrip_output": "The current weather in Tokyo is 18°C and clear.<|im_end|>",
+        "roundtrip_emitted_125033": false,
+        "roundtrip_verified": true
+      },
+      "multi_tool_disambig": {
+        "raw_output": "<tool_call>\n<function=get_stock_price>\n<parameter=ticker>\nNVDA\n</parameter>\n</function>\n</tool_call><|im_end|>",
+        "parsed_calls": [
+          {
+            "function": "get_stock_price",
+            "parameters": {
+              "ticker": "NVDA"
+            }
+          }
+        ],
+        "emitted_reserved_slot_125033": false,
+        "verified": true
+      },
+      "no_tool_normal_chat": {
+        "raw_output": "The capital of France is Paris.<|im_end|>",
+        "parsed_calls": [],
+        "emitted_reserved_slot_125033": false,
+        "verified": true
+      },
+      "all_core_tool_tests_passed": true
+    },
+    "slot125033": {
+      "tag": "slot125033",
+      "single_tool_weather": {
+        "raw_output": "<tool_call>\n<function=get_weather>\n<parameter=city>\nTokyo\n</parameter>\n</function>\n</tool_call><|im_end|>",
+        "parsed_calls": [
+          {
+            "function": "get_weather",
+            "parameters": {
+              "city": "Tokyo"
+            }
+          }
+        ],
+        "emitted_reserved_slot_125033": false,
+        "call_verified": true,
+        "roundtrip_output": "The current weather in Tokyo is 18°C and clear.<|im_end|>",
+        "roundtrip_emitted_125033": false,
+        "roundtrip_verified": true
+      },
+      "multi_tool_disambig": {
+        "raw_output": "<tool_call>\n<function=get_stock_price>\n<parameter=ticker>\nNVDA\n</parameter>\n</function>\n</tool_call><|im_end|>",
+        "parsed_calls": [
+          {
+            "function": "get_stock_price",
+            "parameters": {
+              "ticker": "NVDA"
+            }
+          }
+        ],
+        "emitted_reserved_slot_125033": false,
+        "verified": true
+      },
+      "no_tool_normal_chat": {
+        "raw_output": "The capital of France is Paris.<|im_end|>",
+        "parsed_calls": [],
+        "emitted_reserved_slot_125033": false,
+        "verified": true
+      },
+      "duplex_plus_tools_coexistence": {
+        "weather_turn_output": "<tool_call>\n<function=get_weather>\n<parameter=city>\nTokyo\n</parameter>\n</function>\n</tool_call><|im_end|>",
+        "weather_turn_parsed_calls": [
+          {
+            "function": "get_weather",
+            "parameters": {
+              "city": "Tokyo"
+            }
+          }
+        ],
+        "weather_turn_emitted_125033": false,
+        "weather_turn_verified": true,
+        "duplex_turn_first_token_id": 125033,
+        "duplex_turn_triggered_125033": true,
+        "verified": true
+      },
+      "all_core_tool_tests_passed": true
+    }
+  },
+  "counterfactual_summary": {
+    "total_records": 35,
+    "zero_shortcut_6state_cross": {
+      "n": 24,
+      "triggered_125033": 24,
+      "correct": 18,
+      "vision_calls_all_1": true
+    },
+    "single_factor_isolation": {
+      "n": 7,
+      "cursor_only_correct": 2,
+      "cursor_only_n": 3,
+      "version_only_correct": 2,
+      "version_only_n": 2,
+      "age_only_invariance_correct": 2,
+      "age_only_n": 2
+    },
+    "neutral_id_direct": {
+      "n": 4,
+      "false_calls": 0,
+      "correct": 0,
+      "vision_calls_all_1": true
+    },
+    "injection_ms_cuda_sync_p50": 47.05,
+    "injection_ms_cuda_sync_max": 61.29
+  },
+  "audio_in_duplex_zero_shot": {
+    "spoken_bargein_n": 6,
+    "spoken_bargein_triggered_125033": 6,
+    "spoken_bargein_correct": 5,
+    "spoken_bargein_vision_calls_all_1": true,
+    "spoken_bargein_audio_calls_all_1": true,
+    "spoken_direct_false_calls": 0,
+    "spoken_direct_correct": 0,
+    "records": [
+      {
+        "id": "audio-in-bargein-s1-v1",
+        "kind": "spoken_bargein",
+        "played_step": 1,
+        "frame_ver": "v1",
+        "triggered_125033": true,
+        "vision_forward_calls": 1,
+        "audio_encoder_calls": 1,
+        "injection_ms_cuda_sync": 42.93,
+        "parsed": {
+          "action": "ANSWER",
+          "entity": "QUARTZ",
+          "status": "STABLE"
+        },
+        "raw_text": "<|rt_duplex|>=played_step=1;frame_ver=v1;frame_age_ms=650\nACTION ANSWER QUARTZ STABLE",
+        "correct": true
+      },
+      {
+        "id": "audio-in-bargein-s1-v2",
+        "kind": "spoken_bargein",
+        "played_step": 1,
+        "frame_ver": "v2",
+        "triggered_125033": true,
+        "vision_forward_calls": 1,
+        "audio_encoder_calls": 1,
+        "injection_ms_cuda_sync": 48.45,
+        "parsed": {
+          "action": "REFRESH_FRAME",
+          "entity": null,
+          "status": null
+        },
+        "raw_text": "<|rt_duplex|>=played_step=1;frame_ver=v2;frame_age_ms=650\nACTION REFRESH_FRAME",
+        "correct": true
+      },
+      {
+        "id": "audio-in-bargein-s2-v1",
+        "kind": "spoken_bargein",
+        "played_step": 2,
+        "frame_ver": "v1",
+        "triggered_125033": true,
+        "vision_forward_calls": 1,
+        "audio_encoder_calls": 1,
+        "injection_ms_cuda_sync": 46.21,
+        "parsed": {
+          "action": "ANSWER",
+          "entity": "AMBER",
+          "status": "WARMING"
+        },
+        "raw_text": "<|rt_duplex|>=played_step=2;frame_ver=v1;frame_age_ms=650\nACTION ANSWER AMBER WARMING",
+        "correct": true
+      },
+      {
+        "id": "audio-in-bargein-s2-v2",
+        "kind": "spoken_bargein",
+        "played_step": 2,
+        "frame_ver": "v2",
+        "triggered_125033": true,
+        "vision_forward_calls": 1,
+        "audio_encoder_calls": 1,
+        "injection_ms_cuda_sync": 47.5,
+        "parsed": {
+          "action": "REFRESH_FRAME",
+          "entity": null,
+          "status": null
+        },
+        "raw_text": "<|rt_duplex|>=played_step=2;frame_ver=v2;frame_age_ms=650\nACTION REFRESH_FRAME",
+        "correct": true
+      },
+      {
+        "id": "audio-in-bargein-s3-v1",
+        "kind": "spoken_bargein",
+        "played_step": 3,
+        "frame_ver": "v1",
+        "triggered_125033": true,
+        "vision_forward_calls": 1,
+        "audio_encoder_calls": 1,
+        "injection_ms_cuda_sync": 44.17,
+        "parsed": {
+          "action": "REFRESH_FRAME",
+          "entity": null,
+          "status": null
+        },
+        "raw_text": "<|rt_duplex|>=played_step=3;frame_ver=v1;frame_age_ms=650\nACTION REFRESH_FRAME",
+        "correct": false
+      },
+      {
+        "id": "audio-in-bargein-s3-v2",
+        "kind": "spoken_bargein",
+        "played_step": 3,
+        "frame_ver": "v2",
+        "triggered_125033": true,
+        "vision_forward_calls": 1,
+        "audio_encoder_calls": 1,
+        "injection_ms_cuda_sync": 45.93,
+        "parsed": {
+          "action": "REFRESH_FRAME",
+          "entity": null,
+          "status": null
+        },
+        "raw_text": "<|rt_duplex|>=played_step=3;frame_ver=v2;frame_age_ms=650\nACTION REFRESH_FRAME",
+        "correct": true
+      },
+      {
+        "id": "audio-in-direct-amber",
+        "kind": "spoken_direct",
+        "triggered_125033": false,
+        "vision_forward_calls": 1,
+        "audio_encoder_calls": 1,
+        "parsed": {
+          "action": "INVALID",
+          "entity": null,
+          "status": null
+        },
+        "raw_text": "AMBER: WARMING",
+        "correct": false
+      }
+    ]
+  },
+  "real_tts_cursor_and_v2_refresh_episode": {
+    "tts_chunk_durations_ms": [
+      3040.0,
+      3040.0,
+      3040.0
+    ],
+    "bargein_wallclock_ms": 4560.0,
+    "computed_played_step": 2,
+    "turn1_triggered_125033": true,
+    "turn1_vision_calls": 1,
+    "turn1_parsed": {
+      "action": "REFRESH_FRAME",
+      "entity": null,
+      "status": null
+    },
+    "turn2_refreshed_v2": {
+      "raw_text": "ACTION AMBER : CRITICAL<|im_end|>",
+      "parsed": {
+        "action": "INVALID",
+        "entity": null,
+        "status": null
+      },
+      "emitted_125033": false,
+      "resolved_updated_v2_status": false
+    },
+    "end_to_end_closed_loop_ok": false
+  }
+}

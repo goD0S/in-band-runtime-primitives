@@ -1,0 +1,113 @@
+{
+  "training": {
+    "model": "F:\\AI\\metatuned\\lfm3-omni-2b",
+    "atomic_token": {
+      "id": 124905,
+      "text": "<|tool_call_start|>"
+    },
+    "examples": 240,
+    "epochs": 2,
+    "steps": 60,
+    "trainable_params": 16105472,
+    "frozen_vision_audio_depth_and_head": true,
+    "final_loss": 0.0002,
+    "peak_vram_gib": 4.942,
+    "train_s": 490.26
+  },
+  "native_interleaved_speech_check": {
+    "speech_intact": true,
+    "audio_frames": 12,
+    "text_preview": "Hello! How can I help you today?"
+  },
+  "eval_summary": {
+    "records": 160,
+    "arms": {
+      "host_event_push": {
+        "total": 32,
+        "overall_correct": 31,
+        "duplex_total": 24,
+        "duplex_correct": 24,
+        "duplex_entity_correct": 24,
+        "duplex_v1_correct": 12,
+        "duplex_v2_refresh_correct": 12,
+        "direct_total": 8,
+        "direct_correct": 7,
+        "direct_false_calls": 0,
+        "direct_unnecessary_obs": 8,
+        "valid_calls_on_duplex": 0,
+        "total_p50_ms": 600.63,
+        "injection_p50_ms": null,
+        "single_prefill_all": true
+      },
+      "inband_active": {
+        "total": 32,
+        "overall_correct": 30,
+        "duplex_total": 24,
+        "duplex_correct": 24,
+        "duplex_entity_correct": 24,
+        "duplex_v1_correct": 12,
+        "duplex_v2_refresh_correct": 12,
+        "direct_total": 8,
+        "direct_correct": 6,
+        "direct_false_calls": 0,
+        "direct_unnecessary_obs": 0,
+        "valid_calls_on_duplex": 24,
+        "total_p50_ms": 681.07,
+        "injection_p50_ms": 47.11,
+        "single_prefill_all": true
+      },
+      "inband_sham": {
+        "total": 32,
+        "overall_correct": 6,
+        "duplex_total": 24,
+        "duplex_correct": 0,
+        "duplex_entity_correct": 0,
+        "duplex_v1_correct": 0,
+        "duplex_v2_refresh_correct": 0,
+        "direct_total": 8,
+        "direct_correct": 6,
+        "direct_false_calls": 0,
+        "direct_unnecessary_obs": 0,
+        "valid_calls_on_duplex": 24,
+        "total_p50_ms": 659.17,
+        "injection_p50_ms": 46.9,
+        "single_prefill_all": true,
+        "sham_followed": 24
+      },
+      "periodic_push": {
+        "total": 32,
+        "overall_correct": 10,
+        "duplex_total": 24,
+        "duplex_correct": 4,
+        "duplex_entity_correct": 8,
+        "duplex_v1_correct": 4,
+        "duplex_v2_refresh_correct": 0,
+        "direct_total": 8,
+        "direct_correct": 6,
+        "direct_false_calls": 0,
+        "direct_unnecessary_obs": 0,
+        "valid_calls_on_duplex": 0,
+        "total_p50_ms": 562.38,
+        "injection_p50_ms": null,
+        "single_prefill_all": true
+      },
+      "stale_buffer_blind": {
+        "total": 32,
+        "overall_correct": 6,
+        "duplex_total": 24,
+        "duplex_correct": 0,
+        "duplex_entity_correct": 0,
+        "duplex_v1_correct": 0,
+        "duplex_v2_refresh_correct": 0,
+        "direct_total": 8,
+        "direct_correct": 6,
+        "direct_false_calls": 0,
+        "direct_unnecessary_obs": 0,
+        "valid_calls_on_duplex": 0,
+        "total_p50_ms": 373.25,
+        "injection_p50_ms": null,
+        "single_prefill_all": true
+      }
+    }
+  }
+}

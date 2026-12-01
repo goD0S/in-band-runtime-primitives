@@ -1,0 +1,31 @@
+{
+  "model": "F:\\AI\\metatuned\\lfm3-omni-2b",
+  "dedicated_reserved_slot_id": 125033,
+  "data_manifest": {
+    "total_examples": 256,
+    "v1_age_range": [
+      220,
+      3465
+    ],
+    "v2_age_range": [
+      169,
+      3422
+    ],
+    "v1_vs_v2_age_roc_auc": 0.5425,
+    "overlapping_age_verified": true,
+    "tool_coexist_replay_examples": 16,
+    "neutral_board_id_shared_across_duplex_and_direct": true,
+    "disjoint_from_ood_and_counterfactual_entities": true
+  },
+  "sha256_rows_0_to_125032_before": "1e39a52a08b966c5a40bde3dafb5961e8eecd22f7009c9b82ff20b26ad3ac4f4",
+  "sha256_rows_0_to_125032_after": "1e39a52a08b966c5a40bde3dafb5961e8eecd22f7009c9b82ff20b26ad3ac4f4",
+  "sha256_rows_125034_to_127999_before": "1e1234bf821dd37f038b2e0f87a752aa924658172266f46e8038576284caf053",
+  "sha256_rows_125034_to_127999_after": "1e1234bf821dd37f038b2e0f87a752aa924658172266f46e8038576284caf053",
+  "raw_bytes_sha256_all_127999_match": true,
+  "trained_slot_norm": 1.3537,
+  "trained_slot_max_cos_vs_vocab": 0.1411,
+  "steps": 64,
+  "final_loss": 0.0002,
+  "peak_vram_gib": 5.054,
+  "train_s": 429.7
+}

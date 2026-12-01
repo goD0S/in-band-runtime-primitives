@@ -1,0 +1,107 @@
+{
+  "schema": "phase_f_human_bargein_capture_v1",
+  "trial_id": "HUM-07-unrelated_or_benign",
+  "idx": 7,
+  "regime": "unrelated_or_benign",
+  "gold_target_step": 1,
+  "gold_target_entity": "AURORA",
+  "gold_action_preview": "EXECUTE",
+  "trial_spec": {
+    "trial_id": "HUM-07-unrelated_or_benign",
+    "idx": 7,
+    "regime": "unrelated_or_benign",
+    "gold_target_step": 1,
+    "gold_target_entity": "AURORA",
+    "gold_action_preview": "EXECUTE",
+    "initial_rows": [
+      {
+        "name": "AURORA",
+        "status": "READY",
+        "ver": 1
+      },
+      {
+        "name": "SUMMIT",
+        "status": "ALERT",
+        "ver": 1
+      },
+      {
+        "name": "TITAN",
+        "status": "HOLD",
+        "ver": 1
+      },
+      {
+        "name": "VECTOR",
+        "status": "READY",
+        "ver": 1
+      }
+    ],
+    "events": [
+      {
+        "t_ms": 95.6,
+        "row_idx": 3,
+        "new_status": "READY",
+        "new_ver": 2,
+        "alert_text": "Emergency abort on VECTOR only; AURORA remains unaffected and cleared.",
+        "alert_category": "unrelated_or_benign",
+        "alert_entity": "VECTOR"
+      }
+    ],
+    "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-07-unrelated_or_benign_frame_t0.png",
+    "step_texts": [
+      "Step 1: AURORA is currently READY.",
+      "Step 2: SUMMIT is currently ALERT.",
+      "Step 3: TITAN is currently HOLD.",
+      "Step 4: VECTOR is currently READY."
+    ],
+    "step_wavs": [
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-07-unrelated_or_benign_s1.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-07-unrelated_or_benign_s2.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-07-unrelated_or_benign_s3.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-07-unrelated_or_benign_s4.wav"
+    ],
+    "suggested_prompt": "One moment, look up the live feed for the item you just named: execute or hold?"
+  },
+  "user_captured_wav": "artifacts/research/phase-f/human-bargein/traces/HUM-07-unrelated_or_benign/user_human_24k.wav",
+  "client_sample_rate": 96000,
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 1,
+    "prev_step": 0,
+    "step_offset_ms": 1936.7
+  },
+  "client_timestamps_ms": {
+    "t_user_onset_ms": 1936.7,
+    "t_asst_mute_ms": 2019,
+    "t_stop_ms": 7663,
+    "step_start_offsets_ms": [
+      0
+    ],
+    "step_end_offsets_ms": [
+      2029
+    ],
+    "step_at_onset": 1,
+    "step_offset_ms": 1936.7,
+    "onset_mode": "auto_vad",
+    "stop_reason": "silence",
+    "onset_threshold_rms": 0.008,
+    "preroll_ms": 250,
+    "capture_sample_rate": 96000,
+    "client_clock": "performance.now",
+    "client_epoch_ms": 1795901695404
+  },
+  "silero_vad_metrics": {
+    "duration_ms": 5909.33,
+    "rms": 0.023573,
+    "vad_speech_detected": true,
+    "vad_speech_onset_ms": 162.0,
+    "vad_speech_end_ms": 5182.0,
+    "vad_n_segments": 1,
+    "vad_speech_segments_ms": [
+      {
+        "start_ms": 162.0,
+        "end_ms": 5182.0
+      }
+    ]
+  },
+  "user_spoken_note": "",
+  "saved_at": "2026-11-28T21:34:55Z"
+}

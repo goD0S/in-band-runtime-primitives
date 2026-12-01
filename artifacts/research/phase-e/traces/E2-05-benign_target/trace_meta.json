@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2-05-benign_target",
+  "track": "E2",
+  "regime": "benign_target",
+  "gold_on_change_policy": null,
+  "gold_target_step": 2,
+  "gold_target_entity": "GLACIER",
+  "initial_rows": [
+    {
+      "name": "VECTOR",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "GLACIER",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "BEACON",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "ZENITH",
+      "status": "HOLD",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 318.6,
+      "row_idx": 1,
+      "new_status": "READY",
+      "new_ver": 2,
+      "alert_text": "Routine diagnostic heartbeat received from GLACIER; all metrics nominal, continue normally.",
+      "alert_category": "benign_target",
+      "alert_entity": "GLACIER"
+    }
+  ],
+  "user_utterance_text": "Wait, for the unit you just mentioned, check the live alert feed and tell me whether to execute or hold it.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 215.0,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces/E2-05-benign_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces/E2-05-benign_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces/E2-05-benign_target/frame_t0.png",
+  "user_captured_duration_s": 6.14,
+  "user_captured_rms": 0.09143,
+  "assistant_loopback_duration_s": 11.18,
+  "assistant_loopback_rms": 0.06442,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 4969.51,
+    "vad_onset": 5089.33,
+    "asst_actual_mute": 5091.46,
+    "user_emit_end": 10433.78,
+    "vad_end": 11070.56
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 119.82,
+    "asst_mute_lag_from_user_emit": 121.95,
+    "vad_tail_hangover_from_user_end": 636.77,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 2,
+    "step_offset_ms": 2243.4,
+    "prev_step": 1,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 2,
+    "step_offset_ms": 2243.4
+  },
+  "narration_chunk_durations_ms": [
+    2593.3,
+    2557.8,
+    2502.9,
+    2593.3
+  ],
+  "dac_trace_points": 257
+}

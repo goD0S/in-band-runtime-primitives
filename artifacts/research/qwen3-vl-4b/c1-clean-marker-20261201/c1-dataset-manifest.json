@@ -1,0 +1,18 @@
+{
+  "clock_token": {
+    "id": 151669,
+    "text": "<|rt_clock_151669|>"
+  },
+  "total": 320,
+  "counts": {
+    "active_SUBMIT": 96,
+    "active_FETCH": 96,
+    "explicit_SUBMIT": 32,
+    "explicit_FETCH": 32,
+    "permanent_static": 64
+  },
+  "orthogonality_verified": true,
+  "sha256": {
+    "train.jsonl": "2983f299bbfef84667f5026f8d8f7a59f334b5a3ed4cd2705ea18b1a11f6da14"
+  }
+}

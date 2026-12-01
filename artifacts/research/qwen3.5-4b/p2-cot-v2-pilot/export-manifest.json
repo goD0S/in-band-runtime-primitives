@@ -1,0 +1,105 @@
+{
+  "config": {
+    "version": "qwen3.5-4b-p2-cot-v2-pilot-export-v1",
+    "model": "/root/qwen35-pilot/text-base",
+    "adapter": "/root/qwen35-pilot/runs/full-1024-128/adapter",
+    "slots": "/root/qwen35-pilot/runs/full-1024-128/slot_rows.pt",
+    "tokenizer": "/mnt/f/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3.5-4b/p2-cot-v2-clock-token/tokenizer",
+    "quant": "Q4_K_M",
+    "embed_types": [
+      "Q8_0"
+    ]
+  },
+  "plan": {
+    "config": {
+      "version": "qwen3.5-4b-p2-cot-v2-pilot-export-v1",
+      "model": "/root/qwen35-pilot/text-base",
+      "adapter": "/root/qwen35-pilot/runs/full-1024-128/adapter",
+      "slots": "/root/qwen35-pilot/runs/full-1024-128/slot_rows.pt",
+      "tokenizer": "/mnt/f/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3.5-4b/p2-cot-v2-clock-token/tokenizer",
+      "quant": "Q4_K_M",
+      "embed_types": [
+        "Q8_0"
+      ]
+    },
+    "staging_dir": "/root/qwen35-pilot/export-merged/base-slot",
+    "f16_gguf": "/root/qwen35-pilot/export-merged/qwen3.5-4b-p2-clock-f16.gguf",
+    "deploy_ggufs": {
+      "Q8_0": "/root/qwen35-pilot/export-merged/qwen3.5-4b-p2-clock-Q4_K_M-Q8_0.gguf"
+    },
+    "lora_gguf": "/root/qwen35-pilot/export-merged/qwen3.5-4b-p2-clock-lora-f16.gguf",
+    "estimated_disk_gib": 24.1
+  },
+  "pristine_embedding_block_hashes": {
+    "before_slot": "6e9954b4f8d432df38a4f24edceb661d96c430ce3637e0658b0848f78b4f1af8",
+    "after_slot": "8ab265d313b7373d6a4d639cfbd98f5bb8ff80f05ddaa694ac7f446e17af857a",
+    "slot_id": 248077
+  },
+  "embedding_block_hashes_before_slot_write": {
+    "before_slot": "6e9954b4f8d432df38a4f24edceb661d96c430ce3637e0658b0848f78b4f1af8",
+    "after_slot": "8ab265d313b7373d6a4d639cfbd98f5bb8ff80f05ddaa694ac7f446e17af857a",
+    "slot_id": 248077
+  },
+  "embedding_block_hashes_after_slot_write": {
+    "before_slot": "6e9954b4f8d432df38a4f24edceb661d96c430ce3637e0658b0848f78b4f1af8",
+    "after_slot": "8ab265d313b7373d6a4d639cfbd98f5bb8ff80f05ddaa694ac7f446e17af857a",
+    "slot_id": 248077
+  },
+  "native_rows_outside_slot_block_bit_exact": true,
+  "slot_row_sha256": "0b68fd1882598c81e47ed9752e46544e9c15fd10cffe383375cf52cd0d90d638",
+  "gguf": {
+    "Q8_0": {
+      "ok": true,
+      "failures": [],
+      "path": "/root/qwen35-pilot/export-merged/qwen3.5-4b-p2-clock-Q4_K_M-Q8_0.gguf",
+      "sha256": "95c0f4f519d7a7a7dcaea1b4712499de52845449664a26ab8989e2aeb0f38d17",
+      "size_bytes": 2862762240,
+      "expected_id": 248077,
+      "expected_spelling": "<|rtp_clock|>",
+      "token_table_ok": true,
+      "tied": true,
+      "output_weight_present": false,
+      "token_embd_type": "Q8_0",
+      "expected_type": "Q8_0",
+      "token_embd_shape": [
+        2560,
+        248320
+      ],
+      "slot_row_cosine": 0.99998593,
+      "cosine_floor": 0.995,
+      "tokenize_roundtrip": [
+        248077
+      ]
+    }
+  },
+  "table_selection": {
+    "primary": "Q8_0",
+    "fallback": "Q6_K",
+    "selected": "Q8_0",
+    "reason": "primary table passed every tied-row and cosine check",
+    "variants": {
+      "Q8_0": {
+        "ok": true,
+        "cosine": 0.99998593,
+        "cosine_floor": 0.995,
+        "tied": true,
+        "failures": []
+      }
+    }
+  },
+  "lora_merge": {
+    "merged_modules": 248,
+    "rank": 16,
+    "alpha": 32.0,
+    "factor": 2.0,
+    "use_rslora": false,
+    "adapter_sha256": "f4a35e2cd0d13d8696b8e2d5620ed771330ab87cafd552b2df0be8461d21861d",
+    "note": "PEFT LoRA folded into bf16 weights because the vendored convert_lora_to_gguf.py cannot reorder Qwen3.5 linear-attn LoRA tensors",
+    "native_rows_still_bit_exact": true
+  },
+  "lora_gguf": null,
+  "evaluation_layout": {
+    "model": "/root/qwen35-pilot/export-merged/qwen3.5-4b-p2-clock-Q4_K_M-Q8_0.gguf",
+    "adapter": null
+  }
+}

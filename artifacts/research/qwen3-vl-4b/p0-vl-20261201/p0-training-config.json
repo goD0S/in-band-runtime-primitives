@@ -1,0 +1,37 @@
+{
+  "model": "F:\\AI\\metatuned\\qwen3-vl-4b-instruct",
+  "train_sha256": "f039a425dc42589670762a8c9188b2d803a501ea9f44596f2e0ae12340b084dd",
+  "examples": 1024,
+  "base_dtype": "bfloat16",
+  "epochs": 1,
+  "seed": 261126,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 8,
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "device_map": {
+      "": 0
+    }
+  },
+  "r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.0,
+  "modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "learning_rate": 0.0002,
+  "scheduler": "cosine",
+  "warmup_steps": 8,
+  "optimizer": "adamw_torch",
+  "gradient_checkpointing": "non-reentrant",
+  "save_steps": 20
+}

@@ -1,0 +1,1629 @@
+0.00.149.577 I log_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.149.584 I device_info:
+0.00.290.211 I   - CUDA0   : NVIDIA GeForce RTX 3070 (8191 MiB, 7113 MiB free)
+0.00.290.224 I   - CPU     : 12th Gen Intel(R) Core(TM) i7-12700F (32627 MiB, 9367 MiB free)
+0.00.290.291 I system_info: n_threads = 12 (n_threads_batch = 12) / 20 | CUDA : ARCHS = 750,800,860,890,900,1200,1210 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.290.356 I srv          init: running without SSL
+0.00.290.385 I srv          init: using 19 threads for HTTP server
+0.00.290.540 I srv         start: binding port with default address family
+0.00.305.755 I srv  llama_server: loading model
+0.00.305.774 I srv    load_model: loading model 'F:\AI\metatuned\qwen3.5-4b-Q4_K_M.gguf'
+0.00.305.856 I common_init_result: fitting params to device memory ...
+0.00.305.862 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.02.950.391 W llama_context: n_ctx_seq (2048) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.02.966.360 I common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.03.104.964 I srv    load_model: initializing slots, n_slots = 1
+0.03.154.524 W srv    load_model: speculative decoding will use checkpoints
+0.03.154.540 W common_speculative_init: no implementations specified for speculative decoding
+0.03.154.554 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 2048
+0.03.154.685 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.03.154.687 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+0.03.154.689 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+0.03.154.690 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 256
+0.03.154.725 W srv          init: --cache-idle-slots requires --kv-unified, disabling
+0.03.247.192 I init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+<think>
+'
+0.03.300.249 I srv          init: init: chat template, thinking = 1
+0.03.300.298 I srv  llama_server: model loaded
+0.03.300.301 I srv  llama_server: server is listening on http://127.0.0.1:53666
+0.03.300.316 I srv  update_slots: all slots are idle
+0.03.372.572 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.03.519.934 I slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.03.568.277 I slot print_timing: id  0 | task 0 | prompt eval time =     195.66 ms /   128 tokens (    1.53 ms per token,   654.19 tokens per second)
+0.03.568.285 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.03.568.287 I slot print_timing: id  0 | task 0 |       total time =     195.66 ms /   129 tokens
+0.03.568.288 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+0.03.568.368 I slot      release: id  0 | task 0 | stop processing: n_tokens = 128, truncated = 0
+0.03.568.379 I srv  update_slots: all slots are idle
+0.03.569.876 I slot launch_slot_: id  0 | task 3 | processing task, is_child = 0
+0.03.569.898 I slot update_slots: id  0 | task 3 | Checking checkpoint with [123, 123] against 127...
+0.03.588.421 W slot update_slots: id  0 | task 3 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.03.649.636 I slot print_timing: id  0 | task 3 | prompt eval time =      79.73 ms /     6 tokens (   13.29 ms per token,    75.26 tokens per second)
+0.03.649.646 I slot print_timing: id  0 | task 3 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.03.649.648 I slot print_timing: id  0 | task 3 |       total time =      79.73 ms /     7 tokens
+0.03.649.649 I slot print_timing: id  0 | task 3 |    graphs reused =          1
+0.03.649.751 I slot      release: id  0 | task 3 | stop processing: n_tokens = 130, truncated = 0
+0.03.650.127 I srv  update_slots: all slots are idle
+0.03.651.227 I slot launch_slot_: id  0 | task 6 | processing task, is_child = 0
+0.03.651.244 W slot update_slots: id  0 | task 6 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.03.769.047 I slot create_check: id  0 | task 6 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.03.806.144 I slot print_timing: id  0 | task 6 | prompt eval time =     154.88 ms /   128 tokens (    1.21 ms per token,   826.44 tokens per second)
+0.03.806.155 I slot print_timing: id  0 | task 6 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.03.806.157 I slot print_timing: id  0 | task 6 |       total time =     154.88 ms /   129 tokens
+0.03.806.158 I slot print_timing: id  0 | task 6 |    graphs reused =          1
+0.03.806.193 I slot      release: id  0 | task 6 | stop processing: n_tokens = 128, truncated = 0
+0.03.806.209 I srv  update_slots: all slots are idle
+0.03.807.730 I slot launch_slot_: id  0 | task 9 | processing task, is_child = 0
+0.03.807.746 I slot update_slots: id  0 | task 9 | Checking checkpoint with [123, 123] against 127...
+0.03.826.650 W slot update_slots: id  0 | task 9 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.03.899.088 I slot print_timing: id  0 | task 9 | prompt eval time =      91.31 ms /    16 tokens (    5.71 ms per token,   175.23 tokens per second)
+0.03.899.154 I slot print_timing: id  0 | task 9 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.03.899.178 I slot print_timing: id  0 | task 9 |       total time =      91.31 ms /    17 tokens
+0.03.899.201 I slot print_timing: id  0 | task 9 |    graphs reused =          1
+0.03.899.739 I slot      release: id  0 | task 9 | stop processing: n_tokens = 140, truncated = 0
+0.03.899.781 I srv  update_slots: all slots are idle
+0.03.901.319 I slot launch_slot_: id  0 | task 12 | processing task, is_child = 0
+0.03.901.334 W slot update_slots: id  0 | task 12 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.04.254.357 I slot create_check: id  0 | task 12 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.04.602.067 I slot create_check: id  0 | task 12 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.04.640.388 I slot print_timing: id  0 | task 12 | prompt eval time =     739.01 ms /  1024 tokens (    0.72 ms per token,  1385.64 tokens per second)
+0.04.640.423 I slot print_timing: id  0 | task 12 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.04.640.425 I slot print_timing: id  0 | task 12 |       total time =     739.01 ms /  1025 tokens
+0.04.640.426 I slot print_timing: id  0 | task 12 |    graphs reused =          1
+0.04.640.494 I slot      release: id  0 | task 12 | stop processing: n_tokens = 1024, truncated = 0
+0.04.640.509 I srv  update_slots: all slots are idle
+0.04.642.849 I slot launch_slot_: id  0 | task 16 | processing task, is_child = 0
+0.04.642.869 I slot update_slots: id  0 | task 16 | Checking checkpoint with [1019, 1019] against 1023...
+0.04.662.812 W slot update_slots: id  0 | task 16 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.04.734.164 I slot print_timing: id  0 | task 16 | prompt eval time =      91.28 ms /     6 tokens (   15.21 ms per token,    65.73 tokens per second)
+0.04.734.173 I slot print_timing: id  0 | task 16 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.04.734.174 I slot print_timing: id  0 | task 16 |       total time =      91.29 ms /     7 tokens
+0.04.734.175 I slot print_timing: id  0 | task 16 |    graphs reused =          1
+0.04.734.220 I slot      release: id  0 | task 16 | stop processing: n_tokens = 1026, truncated = 0
+0.04.734.230 I srv  update_slots: all slots are idle
+0.04.736.717 I slot launch_slot_: id  0 | task 19 | processing task, is_child = 0
+0.04.736.740 W slot update_slots: id  0 | task 19 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.04.746.126 W slot update_slots: id  0 | task 19 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.05.108.876 I slot create_check: id  0 | task 19 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.05.444.462 I slot create_check: id  0 | task 19 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.05.487.010 I slot print_timing: id  0 | task 19 | prompt eval time =     750.26 ms /  1024 tokens (    0.73 ms per token,  1364.86 tokens per second)
+0.05.487.020 I slot print_timing: id  0 | task 19 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.05.487.021 I slot print_timing: id  0 | task 19 |       total time =     750.26 ms /  1025 tokens
+0.05.487.022 I slot print_timing: id  0 | task 19 |    graphs reused =          1
+0.05.487.065 I slot      release: id  0 | task 19 | stop processing: n_tokens = 1024, truncated = 0
+0.05.487.077 I srv  update_slots: all slots are idle
+0.05.488.973 I slot launch_slot_: id  0 | task 23 | processing task, is_child = 0
+0.05.488.996 I slot update_slots: id  0 | task 23 | Checking checkpoint with [1019, 1019] against 1023...
+0.05.506.022 W slot update_slots: id  0 | task 23 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.05.580.091 I slot print_timing: id  0 | task 23 | prompt eval time =      91.09 ms /    16 tokens (    5.69 ms per token,   175.66 tokens per second)
+0.05.580.133 I slot print_timing: id  0 | task 23 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.05.580.135 I slot print_timing: id  0 | task 23 |       total time =      91.09 ms /    17 tokens
+0.05.580.136 I slot print_timing: id  0 | task 23 |    graphs reused =          1
+0.05.580.246 I slot      release: id  0 | task 23 | stop processing: n_tokens = 1036, truncated = 0
+0.05.580.261 I srv  update_slots: all slots are idle
+0.05.583.533 I slot launch_slot_: id  0 | task 26 | processing task, is_child = 0
+0.05.583.578 W slot update_slots: id  0 | task 26 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.05.587.373 W slot update_slots: id  0 | task 26 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.05.926.179 I slot create_check: id  0 | task 26 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.06.258.572 I slot create_check: id  0 | task 26 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.06.294.767 I slot print_timing: id  0 | task 26 | prompt eval time =     711.20 ms /  1024 tokens (    0.69 ms per token,  1439.82 tokens per second)
+0.06.294.776 I slot print_timing: id  0 | task 26 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.06.294.778 I slot print_timing: id  0 | task 26 |       total time =     711.20 ms /  1025 tokens
+0.06.294.779 I slot print_timing: id  0 | task 26 |    graphs reused =          1
+0.06.294.824 I slot      release: id  0 | task 26 | stop processing: n_tokens = 1024, truncated = 0
+0.06.294.836 I srv  update_slots: all slots are idle
+0.06.297.664 I slot launch_slot_: id  0 | task 30 | processing task, is_child = 0
+0.06.297.682 I slot update_slots: id  0 | task 30 | Checking checkpoint with [1019, 1019] against 1023...
+0.06.314.459 W slot update_slots: id  0 | task 30 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.06.376.636 I slot print_timing: id  0 | task 30 | prompt eval time =      78.94 ms /     6 tokens (   13.16 ms per token,    76.01 tokens per second)
+0.06.376.646 I slot print_timing: id  0 | task 30 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.06.376.648 I slot print_timing: id  0 | task 30 |       total time =      78.94 ms /     7 tokens
+0.06.376.649 I slot print_timing: id  0 | task 30 |    graphs reused =          1
+0.06.376.703 I slot      release: id  0 | task 30 | stop processing: n_tokens = 1026, truncated = 0
+0.06.376.717 I srv  update_slots: all slots are idle
+0.06.378.501 I slot launch_slot_: id  0 | task 33 | processing task, is_child = 0
+0.06.378.525 W slot update_slots: id  0 | task 33 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.06.380.887 W slot update_slots: id  0 | task 33 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.06.502.159 I slot create_check: id  0 | task 33 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.06.538.006 I slot print_timing: id  0 | task 33 | prompt eval time =     159.47 ms /   128 tokens (    1.25 ms per token,   802.66 tokens per second)
+0.06.538.022 I slot print_timing: id  0 | task 33 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.06.538.024 I slot print_timing: id  0 | task 33 |       total time =     159.47 ms /   129 tokens
+0.06.538.025 I slot print_timing: id  0 | task 33 |    graphs reused =          1
+0.06.538.127 I slot      release: id  0 | task 33 | stop processing: n_tokens = 128, truncated = 0
+0.06.538.144 I srv  update_slots: all slots are idle
+0.06.539.791 I slot launch_slot_: id  0 | task 36 | processing task, is_child = 0
+0.06.539.812 I slot update_slots: id  0 | task 36 | Checking checkpoint with [123, 123] against 127...
+0.06.557.868 W slot update_slots: id  0 | task 36 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.06.629.297 I slot print_timing: id  0 | task 36 | prompt eval time =      89.47 ms /    16 tokens (    5.59 ms per token,   178.82 tokens per second)
+0.06.629.305 I slot print_timing: id  0 | task 36 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.06.629.306 I slot print_timing: id  0 | task 36 |       total time =      89.47 ms /    17 tokens
+0.06.629.307 I slot print_timing: id  0 | task 36 |    graphs reused =          1
+0.06.629.337 I slot      release: id  0 | task 36 | stop processing: n_tokens = 140, truncated = 0
+0.06.629.351 I srv  update_slots: all slots are idle
+0.06.631.044 I slot launch_slot_: id  0 | task 39 | processing task, is_child = 0
+0.06.631.063 W slot update_slots: id  0 | task 39 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.06.745.942 I slot create_check: id  0 | task 39 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.06.781.428 I slot print_timing: id  0 | task 39 | prompt eval time =     150.35 ms /   128 tokens (    1.17 ms per token,   851.34 tokens per second)
+0.06.781.438 I slot print_timing: id  0 | task 39 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.06.781.439 I slot print_timing: id  0 | task 39 |       total time =     150.35 ms /   129 tokens
+0.06.781.440 I slot print_timing: id  0 | task 39 |    graphs reused =          1
+0.06.781.467 I slot      release: id  0 | task 39 | stop processing: n_tokens = 128, truncated = 0
+0.06.781.482 I srv  update_slots: all slots are idle
+0.06.784.084 I slot launch_slot_: id  0 | task 42 | processing task, is_child = 0
+0.06.784.107 I slot update_slots: id  0 | task 42 | Checking checkpoint with [123, 123] against 127...
+0.06.799.945 W slot update_slots: id  0 | task 42 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.06.867.597 I slot print_timing: id  0 | task 42 | prompt eval time =      83.48 ms /    16 tokens (    5.22 ms per token,   191.67 tokens per second)
+0.06.867.608 I slot print_timing: id  0 | task 42 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.06.867.610 I slot print_timing: id  0 | task 42 |       total time =      83.48 ms /    17 tokens
+0.06.867.611 I slot print_timing: id  0 | task 42 |    graphs reused =          1
+0.06.868.301 I slot      release: id  0 | task 42 | stop processing: n_tokens = 140, truncated = 0
+0.06.868.322 I srv  update_slots: all slots are idle
+0.06.870.036 I slot launch_slot_: id  0 | task 45 | processing task, is_child = 0
+0.06.870.053 W slot update_slots: id  0 | task 45 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.07.200.379 I slot create_check: id  0 | task 45 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.07.530.609 I slot create_check: id  0 | task 45 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.07.566.841 I slot print_timing: id  0 | task 45 | prompt eval time =     696.78 ms /  1024 tokens (    0.68 ms per token,  1469.62 tokens per second)
+0.07.566.855 I slot print_timing: id  0 | task 45 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.07.566.857 I slot print_timing: id  0 | task 45 |       total time =     696.78 ms /  1025 tokens
+0.07.566.858 I slot print_timing: id  0 | task 45 |    graphs reused =          1
+0.07.566.904 I slot      release: id  0 | task 45 | stop processing: n_tokens = 1024, truncated = 0
+0.07.566.916 I srv  update_slots: all slots are idle
+0.07.569.302 I slot launch_slot_: id  0 | task 49 | processing task, is_child = 0
+0.07.569.323 I slot update_slots: id  0 | task 49 | Checking checkpoint with [1019, 1019] against 1023...
+0.07.587.107 W slot update_slots: id  0 | task 49 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.07.645.946 I slot print_timing: id  0 | task 49 | prompt eval time =      76.61 ms /     6 tokens (   12.77 ms per token,    78.32 tokens per second)
+0.07.645.957 I slot print_timing: id  0 | task 49 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.07.645.959 I slot print_timing: id  0 | task 49 |       total time =      76.61 ms /     7 tokens
+0.07.645.960 I slot print_timing: id  0 | task 49 |    graphs reused =          1
+0.07.646.007 I slot      release: id  0 | task 49 | stop processing: n_tokens = 1026, truncated = 0
+0.07.646.019 I srv  update_slots: all slots are idle
+0.07.648.123 I slot launch_slot_: id  0 | task 52 | processing task, is_child = 0
+0.07.648.144 W slot update_slots: id  0 | task 52 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.07.650.921 W slot update_slots: id  0 | task 52 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.07.769.742 I slot create_check: id  0 | task 52 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.07.806.216 I slot print_timing: id  0 | task 52 | prompt eval time =     158.06 ms /   128 tokens (    1.23 ms per token,   809.82 tokens per second)
+0.07.806.230 I slot print_timing: id  0 | task 52 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.07.806.232 I slot print_timing: id  0 | task 52 |       total time =     158.06 ms /   129 tokens
+0.07.806.233 I slot print_timing: id  0 | task 52 |    graphs reused =          1
+0.07.806.258 I slot      release: id  0 | task 52 | stop processing: n_tokens = 128, truncated = 0
+0.07.806.273 I srv  update_slots: all slots are idle
+0.07.808.489 I slot launch_slot_: id  0 | task 55 | processing task, is_child = 0
+0.07.808.513 I slot update_slots: id  0 | task 55 | Checking checkpoint with [123, 123] against 127...
+0.07.832.219 W slot update_slots: id  0 | task 55 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.07.896.449 I slot print_timing: id  0 | task 55 | prompt eval time =      87.93 ms /     6 tokens (   14.65 ms per token,    68.24 tokens per second)
+0.07.896.458 I slot print_timing: id  0 | task 55 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.07.896.460 I slot print_timing: id  0 | task 55 |       total time =      87.93 ms /     7 tokens
+0.07.896.461 I slot print_timing: id  0 | task 55 |    graphs reused =          1
+0.07.896.490 I slot      release: id  0 | task 55 | stop processing: n_tokens = 130, truncated = 0
+0.07.896.504 I srv  update_slots: all slots are idle
+0.07.898.574 I slot launch_slot_: id  0 | task 58 | processing task, is_child = 0
+0.07.898.594 W slot update_slots: id  0 | task 58 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.08.034.755 I slot create_check: id  0 | task 58 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.08.074.527 I slot print_timing: id  0 | task 58 | prompt eval time =     175.91 ms /   128 tokens (    1.37 ms per token,   727.66 tokens per second)
+0.08.074.586 I slot print_timing: id  0 | task 58 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.08.074.598 I slot print_timing: id  0 | task 58 |       total time =     175.91 ms /   129 tokens
+0.08.074.599 I slot print_timing: id  0 | task 58 |    graphs reused =          1
+0.08.075.143 I slot      release: id  0 | task 58 | stop processing: n_tokens = 128, truncated = 0
+0.08.075.159 I srv  update_slots: all slots are idle
+0.08.076.673 I slot launch_slot_: id  0 | task 61 | processing task, is_child = 0
+0.08.076.695 I slot update_slots: id  0 | task 61 | Checking checkpoint with [123, 123] against 127...
+0.08.102.605 W slot update_slots: id  0 | task 61 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.08.166.653 I slot print_timing: id  0 | task 61 | prompt eval time =      89.94 ms /     6 tokens (   14.99 ms per token,    66.71 tokens per second)
+0.08.166.667 I slot print_timing: id  0 | task 61 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.08.166.668 I slot print_timing: id  0 | task 61 |       total time =      89.94 ms /     7 tokens
+0.08.166.669 I slot print_timing: id  0 | task 61 |    graphs reused =          1
+0.08.166.705 I slot      release: id  0 | task 61 | stop processing: n_tokens = 130, truncated = 0
+0.08.166.720 I srv  update_slots: all slots are idle
+0.08.169.147 I slot launch_slot_: id  0 | task 64 | processing task, is_child = 0
+0.08.169.246 W slot update_slots: id  0 | task 64 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.08.296.337 I slot create_check: id  0 | task 64 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.08.333.794 I slot print_timing: id  0 | task 64 | prompt eval time =     164.55 ms /   128 tokens (    1.29 ms per token,   777.87 tokens per second)
+0.08.333.807 I slot print_timing: id  0 | task 64 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.08.333.809 I slot print_timing: id  0 | task 64 |       total time =     164.55 ms /   129 tokens
+0.08.333.810 I slot print_timing: id  0 | task 64 |    graphs reused =          1
+0.08.333.841 I slot      release: id  0 | task 64 | stop processing: n_tokens = 128, truncated = 0
+0.08.333.856 I srv  update_slots: all slots are idle
+0.08.338.350 I slot launch_slot_: id  0 | task 67 | processing task, is_child = 0
+0.08.338.369 I slot update_slots: id  0 | task 67 | Checking checkpoint with [123, 123] against 127...
+0.08.363.141 W slot update_slots: id  0 | task 67 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.08.428.459 I slot print_timing: id  0 | task 67 | prompt eval time =      90.08 ms /     6 tokens (   15.01 ms per token,    66.61 tokens per second)
+0.08.428.470 I slot print_timing: id  0 | task 67 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.08.428.471 I slot print_timing: id  0 | task 67 |       total time =      90.08 ms /     7 tokens
+0.08.428.472 I slot print_timing: id  0 | task 67 |    graphs reused =          1
+0.08.428.503 I slot      release: id  0 | task 67 | stop processing: n_tokens = 130, truncated = 0
+0.08.428.516 I srv  update_slots: all slots are idle
+0.08.430.789 I slot launch_slot_: id  0 | task 70 | processing task, is_child = 0
+0.08.430.806 W slot update_slots: id  0 | task 70 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.08.779.349 I slot create_check: id  0 | task 70 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.09.124.955 I slot create_check: id  0 | task 70 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.09.164.040 I slot print_timing: id  0 | task 70 | prompt eval time =     733.22 ms /  1024 tokens (    0.72 ms per token,  1396.58 tokens per second)
+0.09.164.053 I slot print_timing: id  0 | task 70 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.09.164.055 I slot print_timing: id  0 | task 70 |       total time =     733.22 ms /  1025 tokens
+0.09.164.056 I slot print_timing: id  0 | task 70 |    graphs reused =          1
+0.09.164.104 I slot      release: id  0 | task 70 | stop processing: n_tokens = 1024, truncated = 0
+0.09.164.116 I srv  update_slots: all slots are idle
+0.09.166.452 I slot launch_slot_: id  0 | task 74 | processing task, is_child = 0
+0.09.166.487 I slot update_slots: id  0 | task 74 | Checking checkpoint with [1019, 1019] against 1023...
+0.09.191.669 W slot update_slots: id  0 | task 74 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.09.251.542 I slot print_timing: id  0 | task 74 | prompt eval time =      85.05 ms /     6 tokens (   14.17 ms per token,    70.55 tokens per second)
+0.09.251.551 I slot print_timing: id  0 | task 74 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.09.251.552 I slot print_timing: id  0 | task 74 |       total time =      85.05 ms /     7 tokens
+0.09.251.553 I slot print_timing: id  0 | task 74 |    graphs reused =          1
+0.09.251.599 I slot      release: id  0 | task 74 | stop processing: n_tokens = 1026, truncated = 0
+0.09.251.610 I srv  update_slots: all slots are idle
+0.09.253.986 I slot launch_slot_: id  0 | task 77 | processing task, is_child = 0
+0.09.254.006 W slot update_slots: id  0 | task 77 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.09.256.883 W slot update_slots: id  0 | task 77 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.09.600.055 I slot create_check: id  0 | task 77 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.09.938.837 I slot create_check: id  0 | task 77 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.09.976.232 I slot print_timing: id  0 | task 77 | prompt eval time =     722.22 ms /  1024 tokens (    0.71 ms per token,  1417.86 tokens per second)
+0.09.976.733 I slot print_timing: id  0 | task 77 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.09.976.799 I slot print_timing: id  0 | task 77 |       total time =     722.22 ms /  1025 tokens
+0.09.976.824 I slot print_timing: id  0 | task 77 |    graphs reused =          1
+0.09.978.231 I slot      release: id  0 | task 77 | stop processing: n_tokens = 1024, truncated = 0
+0.09.978.252 I srv  update_slots: all slots are idle
+0.09.978.957 I slot launch_slot_: id  0 | task 81 | processing task, is_child = 0
+0.09.978.972 I slot update_slots: id  0 | task 81 | Checking checkpoint with [1019, 1019] against 1023...
+0.09.993.063 W slot update_slots: id  0 | task 81 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.10.054.160 I slot print_timing: id  0 | task 81 | prompt eval time =      75.18 ms /     6 tokens (   12.53 ms per token,    79.81 tokens per second)
+0.10.054.172 I slot print_timing: id  0 | task 81 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.10.054.174 I slot print_timing: id  0 | task 81 |       total time =      75.18 ms /     7 tokens
+0.10.054.175 I slot print_timing: id  0 | task 81 |    graphs reused =          1
+0.10.054.218 I slot      release: id  0 | task 81 | stop processing: n_tokens = 1026, truncated = 0
+0.10.054.230 I srv  update_slots: all slots are idle
+0.10.056.089 I slot launch_slot_: id  0 | task 84 | processing task, is_child = 0
+0.10.056.109 W slot update_slots: id  0 | task 84 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.10.058.847 W slot update_slots: id  0 | task 84 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.10.174.700 I slot create_check: id  0 | task 84 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.10.210.536 I slot print_timing: id  0 | task 84 | prompt eval time =     154.42 ms /   128 tokens (    1.21 ms per token,   828.92 tokens per second)
+0.10.210.547 I slot print_timing: id  0 | task 84 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.10.210.548 I slot print_timing: id  0 | task 84 |       total time =     154.42 ms /   129 tokens
+0.10.210.549 I slot print_timing: id  0 | task 84 |    graphs reused =          1
+0.10.210.578 I slot      release: id  0 | task 84 | stop processing: n_tokens = 128, truncated = 0
+0.10.210.592 I srv  update_slots: all slots are idle
+0.10.211.707 I slot launch_slot_: id  0 | task 87 | processing task, is_child = 0
+0.10.211.722 I slot update_slots: id  0 | task 87 | Checking checkpoint with [123, 123] against 127...
+0.10.223.654 W slot update_slots: id  0 | task 87 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.10.293.325 I slot print_timing: id  0 | task 87 | prompt eval time =      81.59 ms /    16 tokens (    5.10 ms per token,   196.10 tokens per second)
+0.10.293.340 I slot print_timing: id  0 | task 87 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.10.293.342 I slot print_timing: id  0 | task 87 |       total time =      81.59 ms /    17 tokens
+0.10.293.343 I slot print_timing: id  0 | task 87 |    graphs reused =          1
+0.10.293.370 I slot      release: id  0 | task 87 | stop processing: n_tokens = 140, truncated = 0
+0.10.293.383 I srv  update_slots: all slots are idle
+0.10.295.111 I slot launch_slot_: id  0 | task 90 | processing task, is_child = 0
+0.10.295.133 W slot update_slots: id  0 | task 90 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.10.633.501 I slot create_check: id  0 | task 90 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.10.967.768 I slot create_check: id  0 | task 90 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.11.002.570 I slot print_timing: id  0 | task 90 | prompt eval time =     707.43 ms /  1024 tokens (    0.69 ms per token,  1447.50 tokens per second)
+0.11.002.581 I slot print_timing: id  0 | task 90 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.11.002.582 I slot print_timing: id  0 | task 90 |       total time =     707.43 ms /  1025 tokens
+0.11.002.583 I slot print_timing: id  0 | task 90 |    graphs reused =          1
+0.11.002.633 I slot      release: id  0 | task 90 | stop processing: n_tokens = 1024, truncated = 0
+0.11.002.646 I srv  update_slots: all slots are idle
+0.11.004.532 I slot launch_slot_: id  0 | task 94 | processing task, is_child = 0
+0.11.004.553 I slot update_slots: id  0 | task 94 | Checking checkpoint with [1019, 1019] against 1023...
+0.11.018.846 W slot update_slots: id  0 | task 94 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.11.088.992 I slot print_timing: id  0 | task 94 | prompt eval time =      84.43 ms /    16 tokens (    5.28 ms per token,   189.51 tokens per second)
+0.11.089.006 I slot print_timing: id  0 | task 94 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.11.089.008 I slot print_timing: id  0 | task 94 |       total time =      84.43 ms /    17 tokens
+0.11.089.009 I slot print_timing: id  0 | task 94 |    graphs reused =          1
+0.11.089.058 I slot      release: id  0 | task 94 | stop processing: n_tokens = 1036, truncated = 0
+0.11.089.070 I srv  update_slots: all slots are idle
+0.11.090.327 I slot launch_slot_: id  0 | task 97 | processing task, is_child = 0
+0.11.090.342 W slot update_slots: id  0 | task 97 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.11.092.870 W slot update_slots: id  0 | task 97 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.11.204.625 I slot create_check: id  0 | task 97 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.11.240.940 I slot print_timing: id  0 | task 97 | prompt eval time =     150.59 ms /   128 tokens (    1.18 ms per token,   850.00 tokens per second)
+0.11.240.953 I slot print_timing: id  0 | task 97 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.11.240.954 I slot print_timing: id  0 | task 97 |       total time =     150.59 ms /   129 tokens
+0.11.240.955 I slot print_timing: id  0 | task 97 |    graphs reused =          1
+0.11.240.979 I slot      release: id  0 | task 97 | stop processing: n_tokens = 128, truncated = 0
+0.11.240.993 I srv  update_slots: all slots are idle
+0.11.242.492 I slot launch_slot_: id  0 | task 100 | processing task, is_child = 0
+0.11.242.508 I slot update_slots: id  0 | task 100 | Checking checkpoint with [123, 123] against 127...
+0.11.255.942 W slot update_slots: id  0 | task 100 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.11.315.642 I slot print_timing: id  0 | task 100 | prompt eval time =      73.12 ms /     6 tokens (   12.19 ms per token,    82.05 tokens per second)
+0.11.315.654 I slot print_timing: id  0 | task 100 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.11.315.655 I slot print_timing: id  0 | task 100 |       total time =      73.12 ms /     7 tokens
+0.11.315.656 I slot print_timing: id  0 | task 100 |    graphs reused =          1
+0.11.315.684 I slot      release: id  0 | task 100 | stop processing: n_tokens = 130, truncated = 0
+0.11.315.696 I srv  update_slots: all slots are idle
+0.11.317.422 I slot launch_slot_: id  0 | task 103 | processing task, is_child = 0
+0.11.317.442 W slot update_slots: id  0 | task 103 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.11.655.105 I slot create_check: id  0 | task 103 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.11.991.894 I slot create_check: id  0 | task 103 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.12.027.773 I slot print_timing: id  0 | task 103 | prompt eval time =     710.32 ms /  1024 tokens (    0.69 ms per token,  1441.61 tokens per second)
+0.12.027.851 I slot print_timing: id  0 | task 103 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.12.027.874 I slot print_timing: id  0 | task 103 |       total time =     710.32 ms /  1025 tokens
+0.12.027.893 I slot print_timing: id  0 | task 103 |    graphs reused =          1
+0.12.028.735 I slot      release: id  0 | task 103 | stop processing: n_tokens = 1024, truncated = 0
+0.12.028.817 I srv  update_slots: all slots are idle
+0.12.030.522 I slot launch_slot_: id  0 | task 107 | processing task, is_child = 0
+0.12.030.542 I slot update_slots: id  0 | task 107 | Checking checkpoint with [1019, 1019] against 1023...
+0.12.045.799 W slot update_slots: id  0 | task 107 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.12.108.740 I slot print_timing: id  0 | task 107 | prompt eval time =      78.19 ms /     6 tokens (   13.03 ms per token,    76.74 tokens per second)
+0.12.108.750 I slot print_timing: id  0 | task 107 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.12.108.752 I slot print_timing: id  0 | task 107 |       total time =      78.19 ms /     7 tokens
+0.12.108.753 I slot print_timing: id  0 | task 107 |    graphs reused =          1
+0.12.108.799 I slot      release: id  0 | task 107 | stop processing: n_tokens = 1026, truncated = 0
+0.12.108.812 I srv  update_slots: all slots are idle
+0.12.110.832 I slot launch_slot_: id  0 | task 110 | processing task, is_child = 0
+0.12.110.854 W slot update_slots: id  0 | task 110 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.12.113.959 W slot update_slots: id  0 | task 110 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.12.229.754 I slot create_check: id  0 | task 110 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.12.266.438 I slot print_timing: id  0 | task 110 | prompt eval time =     155.57 ms /   128 tokens (    1.22 ms per token,   822.78 tokens per second)
+0.12.266.452 I slot print_timing: id  0 | task 110 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.12.266.454 I slot print_timing: id  0 | task 110 |       total time =     155.57 ms /   129 tokens
+0.12.266.455 I slot print_timing: id  0 | task 110 |    graphs reused =          1
+0.12.266.569 I slot      release: id  0 | task 110 | stop processing: n_tokens = 128, truncated = 0
+0.12.266.586 I srv  update_slots: all slots are idle
+0.12.268.685 I slot launch_slot_: id  0 | task 113 | processing task, is_child = 0
+0.12.268.705 I slot update_slots: id  0 | task 113 | Checking checkpoint with [123, 123] against 127...
+0.12.284.807 W slot update_slots: id  0 | task 113 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.12.357.145 I slot print_timing: id  0 | task 113 | prompt eval time =      88.42 ms /    16 tokens (    5.53 ms per token,   180.95 tokens per second)
+0.12.357.155 I slot print_timing: id  0 | task 113 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.12.357.156 I slot print_timing: id  0 | task 113 |       total time =      88.42 ms /    17 tokens
+0.12.357.157 I slot print_timing: id  0 | task 113 |    graphs reused =          1
+0.12.357.191 I slot      release: id  0 | task 113 | stop processing: n_tokens = 140, truncated = 0
+0.12.357.211 I srv  update_slots: all slots are idle
+0.12.359.129 I slot launch_slot_: id  0 | task 116 | processing task, is_child = 0
+0.12.359.154 W slot update_slots: id  0 | task 116 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.12.699.518 I slot create_check: id  0 | task 116 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.13.034.125 I slot create_check: id  0 | task 116 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.13.074.125 I slot print_timing: id  0 | task 116 | prompt eval time =     714.96 ms /  1024 tokens (    0.70 ms per token,  1432.24 tokens per second)
+0.13.074.134 I slot print_timing: id  0 | task 116 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.13.074.136 I slot print_timing: id  0 | task 116 |       total time =     714.96 ms /  1025 tokens
+0.13.074.137 I slot print_timing: id  0 | task 116 |    graphs reused =          1
+0.13.074.181 I slot      release: id  0 | task 116 | stop processing: n_tokens = 1024, truncated = 0
+0.13.074.194 I srv  update_slots: all slots are idle
+0.13.076.398 I slot launch_slot_: id  0 | task 120 | processing task, is_child = 0
+0.13.076.417 I slot update_slots: id  0 | task 120 | Checking checkpoint with [1019, 1019] against 1023...
+0.13.090.360 W slot update_slots: id  0 | task 120 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.13.150.521 I slot print_timing: id  0 | task 120 | prompt eval time =      74.07 ms /     6 tokens (   12.35 ms per token,    81.00 tokens per second)
+0.13.150.601 I slot print_timing: id  0 | task 120 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.13.150.623 I slot print_timing: id  0 | task 120 |       total time =      74.07 ms /     7 tokens
+0.13.150.624 I slot print_timing: id  0 | task 120 |    graphs reused =          1
+0.13.150.731 I slot      release: id  0 | task 120 | stop processing: n_tokens = 1026, truncated = 0
+0.13.150.752 I srv  update_slots: all slots are idle
+0.13.152.492 I slot launch_slot_: id  0 | task 123 | processing task, is_child = 0
+0.13.152.510 W slot update_slots: id  0 | task 123 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.13.155.328 W slot update_slots: id  0 | task 123 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.13.499.425 I slot create_check: id  0 | task 123 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.13.834.941 I slot create_check: id  0 | task 123 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.13.872.946 I slot print_timing: id  0 | task 123 | prompt eval time =     720.41 ms /  1024 tokens (    0.70 ms per token,  1421.42 tokens per second)
+0.13.872.955 I slot print_timing: id  0 | task 123 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.13.872.957 I slot print_timing: id  0 | task 123 |       total time =     720.41 ms /  1025 tokens
+0.13.872.958 I slot print_timing: id  0 | task 123 |    graphs reused =          1
+0.13.873.152 I slot      release: id  0 | task 123 | stop processing: n_tokens = 1024, truncated = 0
+0.13.873.301 I srv  update_slots: all slots are idle
+0.13.875.145 I slot launch_slot_: id  0 | task 127 | processing task, is_child = 0
+0.13.875.164 I slot update_slots: id  0 | task 127 | Checking checkpoint with [1019, 1019] against 1023...
+0.13.894.543 W slot update_slots: id  0 | task 127 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.13.956.214 I slot print_timing: id  0 | task 127 | prompt eval time =      81.04 ms /     6 tokens (   13.51 ms per token,    74.04 tokens per second)
+0.13.956.229 I slot print_timing: id  0 | task 127 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.13.956.230 I slot print_timing: id  0 | task 127 |       total time =      81.04 ms /     7 tokens
+0.13.956.231 I slot print_timing: id  0 | task 127 |    graphs reused =          1
+0.13.956.283 I slot      release: id  0 | task 127 | stop processing: n_tokens = 1026, truncated = 0
+0.13.956.298 I srv  update_slots: all slots are idle
+0.13.958.561 I slot launch_slot_: id  0 | task 130 | processing task, is_child = 0
+0.13.958.597 W slot update_slots: id  0 | task 130 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.13.961.580 W slot update_slots: id  0 | task 130 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.14.081.281 I slot create_check: id  0 | task 130 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.14.117.328 I slot print_timing: id  0 | task 130 | prompt eval time =     158.73 ms /   128 tokens (    1.24 ms per token,   806.38 tokens per second)
+0.14.117.335 I slot print_timing: id  0 | task 130 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.14.117.336 I slot print_timing: id  0 | task 130 |       total time =     158.74 ms /   129 tokens
+0.14.117.337 I slot print_timing: id  0 | task 130 |    graphs reused =          1
+0.14.117.362 I slot      release: id  0 | task 130 | stop processing: n_tokens = 128, truncated = 0
+0.14.117.376 I srv  update_slots: all slots are idle
+0.14.119.332 I slot launch_slot_: id  0 | task 133 | processing task, is_child = 0
+0.14.119.352 I slot update_slots: id  0 | task 133 | Checking checkpoint with [123, 123] against 127...
+0.14.135.385 W slot update_slots: id  0 | task 133 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.14.197.721 I slot print_timing: id  0 | task 133 | prompt eval time =      78.35 ms /     6 tokens (   13.06 ms per token,    76.58 tokens per second)
+0.14.197.738 I slot print_timing: id  0 | task 133 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.14.197.740 I slot print_timing: id  0 | task 133 |       total time =      78.35 ms /     7 tokens
+0.14.197.741 I slot print_timing: id  0 | task 133 |    graphs reused =          1
+0.14.197.773 I slot      release: id  0 | task 133 | stop processing: n_tokens = 130, truncated = 0
+0.14.197.786 I srv  update_slots: all slots are idle
+0.14.199.218 I slot launch_slot_: id  0 | task 136 | processing task, is_child = 0
+0.14.199.238 W slot update_slots: id  0 | task 136 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.14.325.766 I slot create_check: id  0 | task 136 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.14.364.574 I slot print_timing: id  0 | task 136 | prompt eval time =     165.32 ms /   128 tokens (    1.29 ms per token,   774.26 tokens per second)
+0.14.364.587 I slot print_timing: id  0 | task 136 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.14.364.589 I slot print_timing: id  0 | task 136 |       total time =     165.32 ms /   129 tokens
+0.14.364.591 I slot print_timing: id  0 | task 136 |    graphs reused =          1
+0.14.364.658 I slot      release: id  0 | task 136 | stop processing: n_tokens = 128, truncated = 0
+0.14.364.751 I srv  update_slots: all slots are idle
+0.14.366.508 I slot launch_slot_: id  0 | task 139 | processing task, is_child = 0
+0.14.366.524 I slot update_slots: id  0 | task 139 | Checking checkpoint with [123, 123] against 127...
+0.14.381.016 W slot update_slots: id  0 | task 139 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.14.448.144 I slot print_timing: id  0 | task 139 | prompt eval time =      81.61 ms /    16 tokens (    5.10 ms per token,   196.06 tokens per second)
+0.14.448.152 I slot print_timing: id  0 | task 139 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.14.448.154 I slot print_timing: id  0 | task 139 |       total time =      81.61 ms /    17 tokens
+0.14.448.155 I slot print_timing: id  0 | task 139 |    graphs reused =          1
+0.14.448.181 I slot      release: id  0 | task 139 | stop processing: n_tokens = 140, truncated = 0
+0.14.448.349 I srv  update_slots: all slots are idle
+0.14.449.885 I slot launch_slot_: id  0 | task 142 | processing task, is_child = 0
+0.14.449.902 W slot update_slots: id  0 | task 142 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.14.794.562 I slot create_check: id  0 | task 142 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.15.128.837 I slot create_check: id  0 | task 142 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.15.167.128 I slot print_timing: id  0 | task 142 | prompt eval time =     717.21 ms /  1024 tokens (    0.70 ms per token,  1427.75 tokens per second)
+0.15.167.135 I slot print_timing: id  0 | task 142 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.15.167.137 I slot print_timing: id  0 | task 142 |       total time =     717.22 ms /  1025 tokens
+0.15.167.138 I slot print_timing: id  0 | task 142 |    graphs reused =          1
+0.15.169.813 I slot      release: id  0 | task 142 | stop processing: n_tokens = 1024, truncated = 0
+0.15.169.866 I srv  update_slots: all slots are idle
+0.15.171.247 I slot launch_slot_: id  0 | task 146 | processing task, is_child = 0
+0.15.171.263 I slot update_slots: id  0 | task 146 | Checking checkpoint with [1019, 1019] against 1023...
+0.15.185.724 W slot update_slots: id  0 | task 146 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.15.254.602 I slot print_timing: id  0 | task 146 | prompt eval time =      83.33 ms /    16 tokens (    5.21 ms per token,   192.01 tokens per second)
+0.15.254.616 I slot print_timing: id  0 | task 146 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.15.254.618 I slot print_timing: id  0 | task 146 |       total time =      83.33 ms /    17 tokens
+0.15.254.619 I slot print_timing: id  0 | task 146 |    graphs reused =          1
+0.15.254.666 I slot      release: id  0 | task 146 | stop processing: n_tokens = 1036, truncated = 0
+0.15.254.678 I srv  update_slots: all slots are idle
+0.15.256.145 I slot launch_slot_: id  0 | task 149 | processing task, is_child = 0
+0.15.256.165 W slot update_slots: id  0 | task 149 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.15.259.846 W slot update_slots: id  0 | task 149 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.15.372.259 I slot create_check: id  0 | task 149 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.15.408.484 I slot print_timing: id  0 | task 149 | prompt eval time =     152.31 ms /   128 tokens (    1.19 ms per token,   840.39 tokens per second)
+0.15.408.497 I slot print_timing: id  0 | task 149 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.15.408.498 I slot print_timing: id  0 | task 149 |       total time =     152.31 ms /   129 tokens
+0.15.408.500 I slot print_timing: id  0 | task 149 |    graphs reused =          1
+0.15.408.528 I slot      release: id  0 | task 149 | stop processing: n_tokens = 128, truncated = 0
+0.15.408.541 I srv  update_slots: all slots are idle
+0.15.409.770 I slot launch_slot_: id  0 | task 152 | processing task, is_child = 0
+0.15.409.821 I slot update_slots: id  0 | task 152 | Checking checkpoint with [123, 123] against 127...
+0.15.422.250 W slot update_slots: id  0 | task 152 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.15.481.762 I slot print_timing: id  0 | task 152 | prompt eval time =      71.93 ms /     6 tokens (   11.99 ms per token,    83.41 tokens per second)
+0.15.481.775 I slot print_timing: id  0 | task 152 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.15.481.777 I slot print_timing: id  0 | task 152 |       total time =      71.93 ms /     7 tokens
+0.15.481.778 I slot print_timing: id  0 | task 152 |    graphs reused =          1
+0.15.481.804 I slot      release: id  0 | task 152 | stop processing: n_tokens = 130, truncated = 0
+0.15.481.816 I srv  update_slots: all slots are idle
+0.15.483.511 I slot launch_slot_: id  0 | task 155 | processing task, is_child = 0
+0.15.483.535 W slot update_slots: id  0 | task 155 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.15.827.673 I slot create_check: id  0 | task 155 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.16.171.991 I slot create_check: id  0 | task 155 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.16.210.812 I slot print_timing: id  0 | task 155 | prompt eval time =     727.26 ms /  1024 tokens (    0.71 ms per token,  1408.01 tokens per second)
+0.16.210.822 I slot print_timing: id  0 | task 155 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.16.210.823 I slot print_timing: id  0 | task 155 |       total time =     727.27 ms /  1025 tokens
+0.16.210.824 I slot print_timing: id  0 | task 155 |    graphs reused =          1
+0.16.210.869 I slot      release: id  0 | task 155 | stop processing: n_tokens = 1024, truncated = 0
+0.16.210.882 I srv  update_slots: all slots are idle
+0.16.214.991 I slot launch_slot_: id  0 | task 159 | processing task, is_child = 0
+0.16.215.035 I slot update_slots: id  0 | task 159 | Checking checkpoint with [1019, 1019] against 1023...
+0.16.235.795 W slot update_slots: id  0 | task 159 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.16.314.184 I slot print_timing: id  0 | task 159 | prompt eval time =      99.14 ms /    16 tokens (    6.20 ms per token,   161.38 tokens per second)
+0.16.314.199 I slot print_timing: id  0 | task 159 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.16.314.200 I slot print_timing: id  0 | task 159 |       total time =      99.14 ms /    17 tokens
+0.16.314.201 I slot print_timing: id  0 | task 159 |    graphs reused =          1
+0.16.314.254 I slot      release: id  0 | task 159 | stop processing: n_tokens = 1036, truncated = 0
+0.16.314.268 I srv  update_slots: all slots are idle
+0.16.316.999 I slot launch_slot_: id  0 | task 162 | processing task, is_child = 0
+0.16.317.019 W slot update_slots: id  0 | task 162 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.16.321.942 W slot update_slots: id  0 | task 162 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.16.470.096 I slot create_check: id  0 | task 162 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.16.510.172 I slot print_timing: id  0 | task 162 | prompt eval time =     193.14 ms /   128 tokens (    1.51 ms per token,   662.74 tokens per second)
+0.16.510.282 I slot print_timing: id  0 | task 162 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.16.510.443 I slot print_timing: id  0 | task 162 |       total time =     193.14 ms /   129 tokens
+0.16.510.453 I slot print_timing: id  0 | task 162 |    graphs reused =          1
+0.16.510.482 I slot      release: id  0 | task 162 | stop processing: n_tokens = 128, truncated = 0
+0.16.510.526 I srv  update_slots: all slots are idle
+0.16.511.872 I slot launch_slot_: id  0 | task 165 | processing task, is_child = 0
+0.16.511.891 I slot update_slots: id  0 | task 165 | Checking checkpoint with [123, 123] against 127...
+0.16.535.496 W slot update_slots: id  0 | task 165 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.16.602.976 I slot print_timing: id  0 | task 165 | prompt eval time =      91.08 ms /    16 tokens (    5.69 ms per token,   175.68 tokens per second)
+0.16.602.992 I slot print_timing: id  0 | task 165 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.16.602.993 I slot print_timing: id  0 | task 165 |       total time =      91.08 ms /    17 tokens
+0.16.602.994 I slot print_timing: id  0 | task 165 |    graphs reused =          1
+0.16.603.022 I slot      release: id  0 | task 165 | stop processing: n_tokens = 140, truncated = 0
+0.16.603.035 I srv  update_slots: all slots are idle
+0.16.604.335 I slot launch_slot_: id  0 | task 168 | processing task, is_child = 0
+0.16.604.360 W slot update_slots: id  0 | task 168 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.16.717.560 I slot create_check: id  0 | task 168 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.16.751.634 I slot print_timing: id  0 | task 168 | prompt eval time =     147.27 ms /   128 tokens (    1.15 ms per token,   869.18 tokens per second)
+0.16.751.648 I slot print_timing: id  0 | task 168 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.16.751.649 I slot print_timing: id  0 | task 168 |       total time =     147.27 ms /   129 tokens
+0.16.751.651 I slot print_timing: id  0 | task 168 |    graphs reused =          1
+0.16.751.680 I slot      release: id  0 | task 168 | stop processing: n_tokens = 128, truncated = 0
+0.16.751.694 I srv  update_slots: all slots are idle
+0.16.753.015 I slot launch_slot_: id  0 | task 171 | processing task, is_child = 0
+0.16.753.036 I slot update_slots: id  0 | task 171 | Checking checkpoint with [123, 123] against 127...
+0.16.766.433 W slot update_slots: id  0 | task 171 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.16.821.303 I slot print_timing: id  0 | task 171 | prompt eval time =      68.25 ms /     6 tokens (   11.38 ms per token,    87.91 tokens per second)
+0.16.821.319 I slot print_timing: id  0 | task 171 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.16.821.320 I slot print_timing: id  0 | task 171 |       total time =      68.26 ms /     7 tokens
+0.16.821.321 I slot print_timing: id  0 | task 171 |    graphs reused =          1
+0.16.821.351 I slot      release: id  0 | task 171 | stop processing: n_tokens = 130, truncated = 0
+0.16.821.366 I srv  update_slots: all slots are idle
+0.16.823.002 I slot launch_slot_: id  0 | task 174 | processing task, is_child = 0
+0.16.823.027 W slot update_slots: id  0 | task 174 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.17.147.553 I slot create_check: id  0 | task 174 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.17.470.293 I slot create_check: id  0 | task 174 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.17.504.565 I slot print_timing: id  0 | task 174 | prompt eval time =     681.53 ms /  1024 tokens (    0.67 ms per token,  1502.50 tokens per second)
+0.17.504.577 I slot print_timing: id  0 | task 174 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.17.504.579 I slot print_timing: id  0 | task 174 |       total time =     681.53 ms /  1025 tokens
+0.17.504.580 I slot print_timing: id  0 | task 174 |    graphs reused =          1
+0.17.504.623 I slot      release: id  0 | task 174 | stop processing: n_tokens = 1024, truncated = 0
+0.17.504.635 I srv  update_slots: all slots are idle
+0.17.507.135 I slot launch_slot_: id  0 | task 178 | processing task, is_child = 0
+0.17.507.157 I slot update_slots: id  0 | task 178 | Checking checkpoint with [1019, 1019] against 1023...
+0.17.520.098 W slot update_slots: id  0 | task 178 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.17.583.615 I slot print_timing: id  0 | task 178 | prompt eval time =      76.45 ms /    16 tokens (    4.78 ms per token,   209.29 tokens per second)
+0.17.583.629 I slot print_timing: id  0 | task 178 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.17.583.630 I slot print_timing: id  0 | task 178 |       total time =      76.45 ms /    17 tokens
+0.17.583.631 I slot print_timing: id  0 | task 178 |    graphs reused =          1
+0.17.584.292 I slot      release: id  0 | task 178 | stop processing: n_tokens = 1036, truncated = 0
+0.17.584.314 I srv  update_slots: all slots are idle
+0.17.586.241 I slot launch_slot_: id  0 | task 181 | processing task, is_child = 0
+0.17.586.260 W slot update_slots: id  0 | task 181 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.17.588.699 W slot update_slots: id  0 | task 181 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.17.929.106 I slot create_check: id  0 | task 181 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.18.269.314 I slot create_check: id  0 | task 181 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.18.315.372 I slot print_timing: id  0 | task 181 | prompt eval time =     729.10 ms /  1024 tokens (    0.71 ms per token,  1404.47 tokens per second)
+0.18.315.385 I slot print_timing: id  0 | task 181 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.18.315.387 I slot print_timing: id  0 | task 181 |       total time =     729.10 ms /  1025 tokens
+0.18.315.388 I slot print_timing: id  0 | task 181 |    graphs reused =          1
+0.18.315.433 I slot      release: id  0 | task 181 | stop processing: n_tokens = 1024, truncated = 0
+0.18.315.458 I srv  update_slots: all slots are idle
+0.18.317.679 I slot launch_slot_: id  0 | task 185 | processing task, is_child = 0
+0.18.317.704 I slot update_slots: id  0 | task 185 | Checking checkpoint with [1019, 1019] against 1023...
+0.18.333.789 W slot update_slots: id  0 | task 185 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.18.395.495 I slot print_timing: id  0 | task 185 | prompt eval time =      77.78 ms /     6 tokens (   12.96 ms per token,    77.14 tokens per second)
+0.18.395.511 I slot print_timing: id  0 | task 185 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.18.395.513 I slot print_timing: id  0 | task 185 |       total time =      77.78 ms /     7 tokens
+0.18.395.514 I slot print_timing: id  0 | task 185 |    graphs reused =          1
+0.18.395.609 I slot      release: id  0 | task 185 | stop processing: n_tokens = 1026, truncated = 0
+0.18.395.626 I srv  update_slots: all slots are idle
+0.18.397.358 I slot launch_slot_: id  0 | task 188 | processing task, is_child = 0
+0.18.397.386 W slot update_slots: id  0 | task 188 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.18.400.574 W slot update_slots: id  0 | task 188 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.18.518.847 I slot create_check: id  0 | task 188 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.18.554.919 I slot print_timing: id  0 | task 188 | prompt eval time =     157.53 ms /   128 tokens (    1.23 ms per token,   812.57 tokens per second)
+0.18.554.950 I slot print_timing: id  0 | task 188 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.18.554.952 I slot print_timing: id  0 | task 188 |       total time =     157.53 ms /   129 tokens
+0.18.554.954 I slot print_timing: id  0 | task 188 |    graphs reused =          1
+0.18.554.985 I slot      release: id  0 | task 188 | stop processing: n_tokens = 128, truncated = 0
+0.18.554.998 I srv  update_slots: all slots are idle
+0.18.556.494 I slot launch_slot_: id  0 | task 191 | processing task, is_child = 0
+0.18.556.520 I slot update_slots: id  0 | task 191 | Checking checkpoint with [123, 123] against 127...
+0.18.573.499 W slot update_slots: id  0 | task 191 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.18.643.757 I slot print_timing: id  0 | task 191 | prompt eval time =      87.23 ms /    16 tokens (    5.45 ms per token,   183.42 tokens per second)
+0.18.643.770 I slot print_timing: id  0 | task 191 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.18.643.771 I slot print_timing: id  0 | task 191 |       total time =      87.23 ms /    17 tokens
+0.18.643.772 I slot print_timing: id  0 | task 191 |    graphs reused =          1
+0.18.643.802 I slot      release: id  0 | task 191 | stop processing: n_tokens = 140, truncated = 0
+0.18.643.815 I srv  update_slots: all slots are idle
+0.18.645.535 I slot launch_slot_: id  0 | task 194 | processing task, is_child = 0
+0.18.645.560 W slot update_slots: id  0 | task 194 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.18.988.005 I slot create_check: id  0 | task 194 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.19.327.303 I slot create_check: id  0 | task 194 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.19.363.827 I slot print_timing: id  0 | task 194 | prompt eval time =     718.26 ms /  1024 tokens (    0.70 ms per token,  1425.67 tokens per second)
+0.19.363.836 I slot print_timing: id  0 | task 194 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.19.363.838 I slot print_timing: id  0 | task 194 |       total time =     718.26 ms /  1025 tokens
+0.19.363.839 I slot print_timing: id  0 | task 194 |    graphs reused =          1
+0.19.363.888 I slot      release: id  0 | task 194 | stop processing: n_tokens = 1024, truncated = 0
+0.19.363.902 I srv  update_slots: all slots are idle
+0.19.365.506 I slot launch_slot_: id  0 | task 198 | processing task, is_child = 0
+0.19.365.524 I slot update_slots: id  0 | task 198 | Checking checkpoint with [1019, 1019] against 1023...
+0.19.380.846 W slot update_slots: id  0 | task 198 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.19.454.053 I slot print_timing: id  0 | task 198 | prompt eval time =      88.51 ms /    16 tokens (    5.53 ms per token,   180.76 tokens per second)
+0.19.454.064 I slot print_timing: id  0 | task 198 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.19.454.065 I slot print_timing: id  0 | task 198 |       total time =      88.51 ms /    17 tokens
+0.19.454.067 I slot print_timing: id  0 | task 198 |    graphs reused =          1
+0.19.454.118 I slot      release: id  0 | task 198 | stop processing: n_tokens = 1036, truncated = 0
+0.19.454.132 I srv  update_slots: all slots are idle
+0.19.455.994 I slot launch_slot_: id  0 | task 201 | processing task, is_child = 0
+0.19.456.031 W slot update_slots: id  0 | task 201 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.19.458.974 W slot update_slots: id  0 | task 201 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.19.793.815 I slot create_check: id  0 | task 201 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.20.121.378 I slot create_check: id  0 | task 201 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.20.156.281 I slot print_timing: id  0 | task 201 | prompt eval time =     700.25 ms /  1024 tokens (    0.68 ms per token,  1462.33 tokens per second)
+0.20.156.292 I slot print_timing: id  0 | task 201 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.20.156.294 I slot print_timing: id  0 | task 201 |       total time =     700.25 ms /  1025 tokens
+0.20.156.295 I slot print_timing: id  0 | task 201 |    graphs reused =          1
+0.20.158.307 I slot      release: id  0 | task 201 | stop processing: n_tokens = 1024, truncated = 0
+0.20.158.328 I srv  update_slots: all slots are idle
+0.20.160.236 I slot launch_slot_: id  0 | task 205 | processing task, is_child = 0
+0.20.160.257 I slot update_slots: id  0 | task 205 | Checking checkpoint with [1019, 1019] against 1023...
+0.20.176.930 W slot update_slots: id  0 | task 205 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.20.245.308 I slot print_timing: id  0 | task 205 | prompt eval time =      85.04 ms /    16 tokens (    5.32 ms per token,   188.15 tokens per second)
+0.20.245.320 I slot print_timing: id  0 | task 205 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.20.245.321 I slot print_timing: id  0 | task 205 |       total time =      85.04 ms /    17 tokens
+0.20.245.322 I slot print_timing: id  0 | task 205 |    graphs reused =          1
+0.20.245.372 I slot      release: id  0 | task 205 | stop processing: n_tokens = 1036, truncated = 0
+0.20.245.385 I srv  update_slots: all slots are idle
+0.20.249.017 I slot launch_slot_: id  0 | task 208 | processing task, is_child = 0
+0.20.249.038 W slot update_slots: id  0 | task 208 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.20.252.827 W slot update_slots: id  0 | task 208 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.20.582.455 I slot create_check: id  0 | task 208 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.20.906.105 I slot create_check: id  0 | task 208 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.20.941.826 I slot print_timing: id  0 | task 208 | prompt eval time =     692.78 ms /  1024 tokens (    0.68 ms per token,  1478.11 tokens per second)
+0.20.941.838 I slot print_timing: id  0 | task 208 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.20.941.840 I slot print_timing: id  0 | task 208 |       total time =     692.78 ms /  1025 tokens
+0.20.941.840 I slot print_timing: id  0 | task 208 |    graphs reused =          1
+0.20.941.885 I slot      release: id  0 | task 208 | stop processing: n_tokens = 1024, truncated = 0
+0.20.941.897 I srv  update_slots: all slots are idle
+0.20.943.697 I slot launch_slot_: id  0 | task 212 | processing task, is_child = 0
+0.20.943.719 I slot update_slots: id  0 | task 212 | Checking checkpoint with [1019, 1019] against 1023...
+0.20.957.652 W slot update_slots: id  0 | task 212 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.21.011.796 I slot print_timing: id  0 | task 212 | prompt eval time =      68.06 ms /     6 tokens (   11.34 ms per token,    88.15 tokens per second)
+0.21.011.808 I slot print_timing: id  0 | task 212 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.21.011.809 I slot print_timing: id  0 | task 212 |       total time =      68.06 ms /     7 tokens
+0.21.011.810 I slot print_timing: id  0 | task 212 |    graphs reused =          1
+0.21.011.861 I slot      release: id  0 | task 212 | stop processing: n_tokens = 1026, truncated = 0
+0.21.011.875 I srv  update_slots: all slots are idle
+0.21.013.606 I slot launch_slot_: id  0 | task 215 | processing task, is_child = 0
+0.21.013.626 W slot update_slots: id  0 | task 215 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.21.016.776 W slot update_slots: id  0 | task 215 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.21.137.873 I slot create_check: id  0 | task 215 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.21.176.866 I slot print_timing: id  0 | task 215 | prompt eval time =     163.23 ms /   128 tokens (    1.28 ms per token,   784.19 tokens per second)
+0.21.176.927 I slot print_timing: id  0 | task 215 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.21.176.949 I slot print_timing: id  0 | task 215 |       total time =     163.23 ms /   129 tokens
+0.21.176.968 I slot print_timing: id  0 | task 215 |    graphs reused =          1
+0.21.177.334 I slot      release: id  0 | task 215 | stop processing: n_tokens = 128, truncated = 0
+0.21.177.353 I srv  update_slots: all slots are idle
+0.21.179.443 I slot launch_slot_: id  0 | task 218 | processing task, is_child = 0
+0.21.179.465 I slot update_slots: id  0 | task 218 | Checking checkpoint with [123, 123] against 127...
+0.21.200.099 W slot update_slots: id  0 | task 218 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.21.291.387 I slot print_timing: id  0 | task 218 | prompt eval time =     111.75 ms /    16 tokens (    6.98 ms per token,   143.18 tokens per second)
+0.21.291.404 I slot print_timing: id  0 | task 218 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.21.291.406 I slot print_timing: id  0 | task 218 |       total time =     111.75 ms /    17 tokens
+0.21.291.409 I slot print_timing: id  0 | task 218 |    graphs reused =          1
+0.21.291.444 I slot      release: id  0 | task 218 | stop processing: n_tokens = 140, truncated = 0
+0.21.291.460 I srv  update_slots: all slots are idle
+0.21.293.276 I slot launch_slot_: id  0 | task 221 | processing task, is_child = 0
+0.21.293.298 W slot update_slots: id  0 | task 221 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.21.430.709 I slot create_check: id  0 | task 221 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.21.466.473 I slot print_timing: id  0 | task 221 | prompt eval time =     173.16 ms /   128 tokens (    1.35 ms per token,   739.18 tokens per second)
+0.21.466.487 I slot print_timing: id  0 | task 221 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.21.466.489 I slot print_timing: id  0 | task 221 |       total time =     173.17 ms /   129 tokens
+0.21.466.490 I slot print_timing: id  0 | task 221 |    graphs reused =          1
+0.21.466.522 I slot      release: id  0 | task 221 | stop processing: n_tokens = 128, truncated = 0
+0.21.466.538 I srv  update_slots: all slots are idle
+0.21.467.978 I slot launch_slot_: id  0 | task 224 | processing task, is_child = 0
+0.21.468.000 I slot update_slots: id  0 | task 224 | Checking checkpoint with [123, 123] against 127...
+0.21.482.264 W slot update_slots: id  0 | task 224 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.21.549.612 I slot print_timing: id  0 | task 224 | prompt eval time =      81.60 ms /    16 tokens (    5.10 ms per token,   196.07 tokens per second)
+0.21.549.623 I slot print_timing: id  0 | task 224 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.21.549.625 I slot print_timing: id  0 | task 224 |       total time =      81.60 ms /    17 tokens
+0.21.549.626 I slot print_timing: id  0 | task 224 |    graphs reused =          1
+0.21.549.651 I slot      release: id  0 | task 224 | stop processing: n_tokens = 140, truncated = 0
+0.21.549.664 I srv  update_slots: all slots are idle
+0.21.551.469 I slot launch_slot_: id  0 | task 227 | processing task, is_child = 0
+0.21.551.487 W slot update_slots: id  0 | task 227 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.21.666.512 I slot create_check: id  0 | task 227 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.21.702.961 I slot print_timing: id  0 | task 227 | prompt eval time =     151.46 ms /   128 tokens (    1.18 ms per token,   845.09 tokens per second)
+0.21.702.972 I slot print_timing: id  0 | task 227 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.21.702.973 I slot print_timing: id  0 | task 227 |       total time =     151.47 ms /   129 tokens
+0.21.702.974 I slot print_timing: id  0 | task 227 |    graphs reused =          1
+0.21.703.000 I slot      release: id  0 | task 227 | stop processing: n_tokens = 128, truncated = 0
+0.21.703.013 I srv  update_slots: all slots are idle
+0.21.704.614 I slot launch_slot_: id  0 | task 230 | processing task, is_child = 0
+0.21.704.631 I slot update_slots: id  0 | task 230 | Checking checkpoint with [123, 123] against 127...
+0.21.719.159 W slot update_slots: id  0 | task 230 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.21.782.127 I slot print_timing: id  0 | task 230 | prompt eval time =      77.49 ms /     6 tokens (   12.91 ms per token,    77.43 tokens per second)
+0.21.782.141 I slot print_timing: id  0 | task 230 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.21.782.142 I slot print_timing: id  0 | task 230 |       total time =      77.49 ms /     7 tokens
+0.21.782.143 I slot print_timing: id  0 | task 230 |    graphs reused =          1
+0.21.782.174 I slot      release: id  0 | task 230 | stop processing: n_tokens = 130, truncated = 0
+0.21.782.191 I srv  update_slots: all slots are idle
+0.21.784.511 I slot launch_slot_: id  0 | task 233 | processing task, is_child = 0
+0.21.784.531 W slot update_slots: id  0 | task 233 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.22.121.198 I slot create_check: id  0 | task 233 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.22.458.337 I slot create_check: id  0 | task 233 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.22.493.040 I slot print_timing: id  0 | task 233 | prompt eval time =     708.50 ms /  1024 tokens (    0.69 ms per token,  1445.31 tokens per second)
+0.22.493.052 I slot print_timing: id  0 | task 233 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.22.493.054 I slot print_timing: id  0 | task 233 |       total time =     708.50 ms /  1025 tokens
+0.22.493.055 I slot print_timing: id  0 | task 233 |    graphs reused =          1
+0.22.493.098 I slot      release: id  0 | task 233 | stop processing: n_tokens = 1024, truncated = 0
+0.22.493.110 I srv  update_slots: all slots are idle
+0.22.495.302 I slot launch_slot_: id  0 | task 237 | processing task, is_child = 0
+0.22.495.322 I slot update_slots: id  0 | task 237 | Checking checkpoint with [1019, 1019] against 1023...
+0.22.507.776 W slot update_slots: id  0 | task 237 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.22.576.729 I slot print_timing: id  0 | task 237 | prompt eval time =      81.39 ms /    16 tokens (    5.09 ms per token,   196.58 tokens per second)
+0.22.576.740 I slot print_timing: id  0 | task 237 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.22.576.741 I slot print_timing: id  0 | task 237 |       total time =      81.39 ms /    17 tokens
+0.22.576.743 I slot print_timing: id  0 | task 237 |    graphs reused =          1
+0.22.576.792 I slot      release: id  0 | task 237 | stop processing: n_tokens = 1036, truncated = 0
+0.22.576.804 I srv  update_slots: all slots are idle
+0.22.580.850 I slot launch_slot_: id  0 | task 240 | processing task, is_child = 0
+0.22.580.870 W slot update_slots: id  0 | task 240 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.22.583.350 W slot update_slots: id  0 | task 240 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.22.921.952 I slot create_check: id  0 | task 240 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.23.264.359 I slot create_check: id  0 | task 240 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.23.321.156 I slot print_timing: id  0 | task 240 | prompt eval time =     740.27 ms /  1024 tokens (    0.72 ms per token,  1383.27 tokens per second)
+0.23.321.167 I slot print_timing: id  0 | task 240 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.23.321.168 I slot print_timing: id  0 | task 240 |       total time =     740.27 ms /  1025 tokens
+0.23.321.169 I slot print_timing: id  0 | task 240 |    graphs reused =          1
+0.23.321.213 I slot      release: id  0 | task 240 | stop processing: n_tokens = 1024, truncated = 0
+0.23.321.225 I srv  update_slots: all slots are idle
+0.23.329.233 I slot launch_slot_: id  0 | task 244 | processing task, is_child = 0
+0.23.329.300 I slot update_slots: id  0 | task 244 | Checking checkpoint with [1019, 1019] against 1023...
+0.23.356.881 W slot update_slots: id  0 | task 244 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.23.427.212 I slot print_timing: id  0 | task 244 | prompt eval time =      97.91 ms /    16 tokens (    6.12 ms per token,   163.41 tokens per second)
+0.23.427.226 I slot print_timing: id  0 | task 244 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.23.427.227 I slot print_timing: id  0 | task 244 |       total time =      97.91 ms /    17 tokens
+0.23.427.228 I slot print_timing: id  0 | task 244 |    graphs reused =          1
+0.23.427.281 I slot      release: id  0 | task 244 | stop processing: n_tokens = 1036, truncated = 0
+0.23.427.296 I srv  update_slots: all slots are idle
+0.23.429.268 I slot launch_slot_: id  0 | task 247 | processing task, is_child = 0
+0.23.429.287 W slot update_slots: id  0 | task 247 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.23.436.192 W slot update_slots: id  0 | task 247 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.23.778.483 I slot create_check: id  0 | task 247 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.24.154.162 I slot create_check: id  0 | task 247 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.24.206.218 I slot print_timing: id  0 | task 247 | prompt eval time =     776.86 ms /  1024 tokens (    0.76 ms per token,  1318.12 tokens per second)
+0.24.206.229 I slot print_timing: id  0 | task 247 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.24.206.230 I slot print_timing: id  0 | task 247 |       total time =     776.86 ms /  1025 tokens
+0.24.206.232 I slot print_timing: id  0 | task 247 |    graphs reused =          1
+0.24.206.287 I slot      release: id  0 | task 247 | stop processing: n_tokens = 1024, truncated = 0
+0.24.209.287 I slot launch_slot_: id  0 | task 251 | processing task, is_child = 0
+0.24.209.417 I slot update_slots: id  0 | task 251 | Checking checkpoint with [1019, 1019] against 1023...
+0.24.233.048 W slot update_slots: id  0 | task 251 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.24.306.676 I slot print_timing: id  0 | task 251 | prompt eval time =      97.25 ms /    16 tokens (    6.08 ms per token,   164.52 tokens per second)
+0.24.306.693 I slot print_timing: id  0 | task 251 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.24.306.694 I slot print_timing: id  0 | task 251 |       total time =      97.25 ms /    17 tokens
+0.24.306.695 I slot print_timing: id  0 | task 251 |    graphs reused =          1
+0.24.306.750 I slot      release: id  0 | task 251 | stop processing: n_tokens = 1036, truncated = 0
+0.24.306.762 I srv  update_slots: all slots are idle
+0.24.310.333 I slot launch_slot_: id  0 | task 254 | processing task, is_child = 0
+0.24.310.359 W slot update_slots: id  0 | task 254 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.24.314.885 W slot update_slots: id  0 | task 254 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.24.462.915 I slot create_check: id  0 | task 254 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.24.502.918 I slot print_timing: id  0 | task 254 | prompt eval time =     192.54 ms /   128 tokens (    1.50 ms per token,   664.79 tokens per second)
+0.24.502.928 I slot print_timing: id  0 | task 254 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.24.502.930 I slot print_timing: id  0 | task 254 |       total time =     192.54 ms /   129 tokens
+0.24.502.931 I slot print_timing: id  0 | task 254 |    graphs reused =          1
+0.24.502.963 I slot      release: id  0 | task 254 | stop processing: n_tokens = 128, truncated = 0
+0.24.504.136 I srv  update_slots: all slots are idle
+0.24.504.688 I slot launch_slot_: id  0 | task 257 | processing task, is_child = 0
+0.24.504.703 I slot update_slots: id  0 | task 257 | Checking checkpoint with [123, 123] against 127...
+0.24.525.666 W slot update_slots: id  0 | task 257 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.24.586.417 I slot print_timing: id  0 | task 257 | prompt eval time =      81.70 ms /     6 tokens (   13.62 ms per token,    73.44 tokens per second)
+0.24.586.482 I slot print_timing: id  0 | task 257 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.24.586.505 I slot print_timing: id  0 | task 257 |       total time =      81.70 ms /     7 tokens
+0.24.586.525 I slot print_timing: id  0 | task 257 |    graphs reused =          1
+0.24.586.792 I slot      release: id  0 | task 257 | stop processing: n_tokens = 130, truncated = 0
+0.24.586.809 I srv  update_slots: all slots are idle
+0.24.589.192 I slot launch_slot_: id  0 | task 260 | processing task, is_child = 0
+0.24.589.211 W slot update_slots: id  0 | task 260 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.24.713.722 I slot create_check: id  0 | task 260 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.24.753.250 I slot print_timing: id  0 | task 260 | prompt eval time =     164.03 ms /   128 tokens (    1.28 ms per token,   780.35 tokens per second)
+0.24.753.260 I slot print_timing: id  0 | task 260 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.24.753.261 I slot print_timing: id  0 | task 260 |       total time =     164.03 ms /   129 tokens
+0.24.753.263 I slot print_timing: id  0 | task 260 |    graphs reused =          1
+0.24.753.292 I slot      release: id  0 | task 260 | stop processing: n_tokens = 128, truncated = 0
+0.24.753.305 I srv  update_slots: all slots are idle
+0.24.754.999 I slot launch_slot_: id  0 | task 263 | processing task, is_child = 0
+0.24.755.017 I slot update_slots: id  0 | task 263 | Checking checkpoint with [123, 123] against 127...
+0.24.780.017 W slot update_slots: id  0 | task 263 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.24.855.462 I slot print_timing: id  0 | task 263 | prompt eval time =     100.42 ms /    16 tokens (    6.28 ms per token,   159.33 tokens per second)
+0.24.855.473 I slot print_timing: id  0 | task 263 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.24.855.475 I slot print_timing: id  0 | task 263 |       total time =     100.42 ms /    17 tokens
+0.24.855.476 I slot print_timing: id  0 | task 263 |    graphs reused =          1
+0.24.855.517 I slot      release: id  0 | task 263 | stop processing: n_tokens = 140, truncated = 0
+0.24.855.536 I srv  update_slots: all slots are idle
+0.24.858.142 I slot launch_slot_: id  0 | task 266 | processing task, is_child = 0
+0.24.858.162 W slot update_slots: id  0 | task 266 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.25.199.861 I slot create_check: id  0 | task 266 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.25.534.605 I slot create_check: id  0 | task 266 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.25.571.455 I slot print_timing: id  0 | task 266 | prompt eval time =     713.28 ms /  1024 tokens (    0.70 ms per token,  1435.62 tokens per second)
+0.25.571.469 I slot print_timing: id  0 | task 266 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.25.571.470 I slot print_timing: id  0 | task 266 |       total time =     713.28 ms /  1025 tokens
+0.25.571.471 I slot print_timing: id  0 | task 266 |    graphs reused =          1
+0.25.571.521 I slot      release: id  0 | task 266 | stop processing: n_tokens = 1024, truncated = 0
+0.25.571.548 I srv  update_slots: all slots are idle
+0.25.573.219 I slot launch_slot_: id  0 | task 270 | processing task, is_child = 0
+0.25.573.235 I slot update_slots: id  0 | task 270 | Checking checkpoint with [1019, 1019] against 1023...
+0.25.587.472 W slot update_slots: id  0 | task 270 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.25.657.503 I slot print_timing: id  0 | task 270 | prompt eval time =      84.26 ms /    16 tokens (    5.27 ms per token,   189.90 tokens per second)
+0.25.657.515 I slot print_timing: id  0 | task 270 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.25.657.517 I slot print_timing: id  0 | task 270 |       total time =      84.26 ms /    17 tokens
+0.25.657.518 I slot print_timing: id  0 | task 270 |    graphs reused =          1
+0.25.657.566 I slot      release: id  0 | task 270 | stop processing: n_tokens = 1036, truncated = 0
+0.25.657.578 I srv  update_slots: all slots are idle
+0.25.659.330 I slot launch_slot_: id  0 | task 273 | processing task, is_child = 0
+0.25.659.352 W slot update_slots: id  0 | task 273 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.25.662.096 W slot update_slots: id  0 | task 273 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.25.997.715 I slot create_check: id  0 | task 273 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.26.323.156 I slot create_check: id  0 | task 273 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.26.358.639 I slot print_timing: id  0 | task 273 | prompt eval time =     699.28 ms /  1024 tokens (    0.68 ms per token,  1464.37 tokens per second)
+0.26.358.652 I slot print_timing: id  0 | task 273 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.26.358.654 I slot print_timing: id  0 | task 273 |       total time =     699.28 ms /  1025 tokens
+0.26.358.655 I slot print_timing: id  0 | task 273 |    graphs reused =          1
+0.26.358.700 I slot      release: id  0 | task 273 | stop processing: n_tokens = 1024, truncated = 0
+0.26.358.713 I srv  update_slots: all slots are idle
+0.26.360.326 I slot launch_slot_: id  0 | task 277 | processing task, is_child = 0
+0.26.360.344 I slot update_slots: id  0 | task 277 | Checking checkpoint with [1019, 1019] against 1023...
+0.26.372.437 W slot update_slots: id  0 | task 277 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.26.431.669 I slot print_timing: id  0 | task 277 | prompt eval time =      71.31 ms /     6 tokens (   11.89 ms per token,    84.14 tokens per second)
+0.26.431.686 I slot print_timing: id  0 | task 277 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.26.431.688 I slot print_timing: id  0 | task 277 |       total time =      71.31 ms /     7 tokens
+0.26.431.689 I slot print_timing: id  0 | task 277 |    graphs reused =          1
+0.26.431.739 I slot      release: id  0 | task 277 | stop processing: n_tokens = 1026, truncated = 0
+0.26.431.753 I srv  update_slots: all slots are idle
+0.26.433.458 I slot launch_slot_: id  0 | task 280 | processing task, is_child = 0
+0.26.433.477 W slot update_slots: id  0 | task 280 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.26.436.462 W slot update_slots: id  0 | task 280 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.26.768.976 I slot create_check: id  0 | task 280 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.27.099.129 I slot create_check: id  0 | task 280 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.27.136.888 I slot print_timing: id  0 | task 280 | prompt eval time =     703.38 ms /  1024 tokens (    0.69 ms per token,  1455.82 tokens per second)
+0.27.136.897 I slot print_timing: id  0 | task 280 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.27.136.898 I slot print_timing: id  0 | task 280 |       total time =     703.38 ms /  1025 tokens
+0.27.136.899 I slot print_timing: id  0 | task 280 |    graphs reused =          1
+0.27.136.948 I slot      release: id  0 | task 280 | stop processing: n_tokens = 1024, truncated = 0
+0.27.136.962 I srv  update_slots: all slots are idle
+0.27.138.686 I slot launch_slot_: id  0 | task 284 | processing task, is_child = 0
+0.27.138.733 I slot update_slots: id  0 | task 284 | Checking checkpoint with [1019, 1019] against 1023...
+0.27.152.660 W slot update_slots: id  0 | task 284 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.27.214.944 I slot print_timing: id  0 | task 284 | prompt eval time =      76.20 ms /     6 tokens (   12.70 ms per token,    78.74 tokens per second)
+0.27.214.958 I slot print_timing: id  0 | task 284 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.27.214.960 I slot print_timing: id  0 | task 284 |       total time =      76.20 ms /     7 tokens
+0.27.214.961 I slot print_timing: id  0 | task 284 |    graphs reused =          1
+0.27.215.066 I slot      release: id  0 | task 284 | stop processing: n_tokens = 1026, truncated = 0
+0.27.215.083 I srv  update_slots: all slots are idle
+0.27.216.662 I slot launch_slot_: id  0 | task 287 | processing task, is_child = 0
+0.27.216.681 W slot update_slots: id  0 | task 287 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.27.219.143 W slot update_slots: id  0 | task 287 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.27.553.398 I slot create_check: id  0 | task 287 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.27.889.984 I slot create_check: id  0 | task 287 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.27.927.457 I slot print_timing: id  0 | task 287 | prompt eval time =     710.77 ms /  1024 tokens (    0.69 ms per token,  1440.70 tokens per second)
+0.27.927.472 I slot print_timing: id  0 | task 287 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.27.927.473 I slot print_timing: id  0 | task 287 |       total time =     710.77 ms /  1025 tokens
+0.27.927.474 I slot print_timing: id  0 | task 287 |    graphs reused =          1
+0.27.927.520 I slot      release: id  0 | task 287 | stop processing: n_tokens = 1024, truncated = 0
+0.27.927.532 I srv  update_slots: all slots are idle
+0.27.930.051 I slot launch_slot_: id  0 | task 291 | processing task, is_child = 0
+0.27.930.076 I slot update_slots: id  0 | task 291 | Checking checkpoint with [1019, 1019] against 1023...
+0.27.945.586 W slot update_slots: id  0 | task 291 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.28.006.684 I slot print_timing: id  0 | task 291 | prompt eval time =      76.60 ms /     6 tokens (   12.77 ms per token,    78.33 tokens per second)
+0.28.006.692 I slot print_timing: id  0 | task 291 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.28.006.694 I slot print_timing: id  0 | task 291 |       total time =      76.60 ms /     7 tokens
+0.28.006.695 I slot print_timing: id  0 | task 291 |    graphs reused =          1
+0.28.006.759 I slot      release: id  0 | task 291 | stop processing: n_tokens = 1026, truncated = 0
+0.28.008.103 I srv  update_slots: all slots are idle
+0.28.008.933 I slot launch_slot_: id  0 | task 294 | processing task, is_child = 0
+0.28.008.949 W slot update_slots: id  0 | task 294 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.28.013.060 W slot update_slots: id  0 | task 294 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.28.145.328 I slot create_check: id  0 | task 294 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.28.187.918 I slot print_timing: id  0 | task 294 | prompt eval time =     178.93 ms /   128 tokens (    1.40 ms per token,   715.38 tokens per second)
+0.28.187.945 I slot print_timing: id  0 | task 294 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.28.187.957 I slot print_timing: id  0 | task 294 |       total time =     178.93 ms /   129 tokens
+0.28.187.961 I slot print_timing: id  0 | task 294 |    graphs reused =          1
+0.28.188.102 I slot      release: id  0 | task 294 | stop processing: n_tokens = 128, truncated = 0
+0.28.188.181 I srv  update_slots: all slots are idle
+0.28.190.788 I slot launch_slot_: id  0 | task 297 | processing task, is_child = 0
+0.28.190.811 I slot update_slots: id  0 | task 297 | Checking checkpoint with [123, 123] against 127...
+0.28.216.716 W slot update_slots: id  0 | task 297 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.28.283.616 I slot print_timing: id  0 | task 297 | prompt eval time =      92.79 ms /     6 tokens (   15.47 ms per token,    64.66 tokens per second)
+0.28.283.625 I slot print_timing: id  0 | task 297 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.28.283.626 I slot print_timing: id  0 | task 297 |       total time =      92.79 ms /     7 tokens
+0.28.283.627 I slot print_timing: id  0 | task 297 |    graphs reused =          1
+0.28.283.654 I slot      release: id  0 | task 297 | stop processing: n_tokens = 130, truncated = 0
+0.28.283.666 I srv  update_slots: all slots are idle
+0.28.285.088 I slot launch_slot_: id  0 | task 300 | processing task, is_child = 0
+0.28.285.101 W slot update_slots: id  0 | task 300 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.28.440.982 I slot create_check: id  0 | task 300 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.28.476.920 I slot print_timing: id  0 | task 300 | prompt eval time =     191.80 ms /   128 tokens (    1.50 ms per token,   667.35 tokens per second)
+0.28.476.931 I slot print_timing: id  0 | task 300 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.28.476.933 I slot print_timing: id  0 | task 300 |       total time =     191.81 ms /   129 tokens
+0.28.476.934 I slot print_timing: id  0 | task 300 |    graphs reused =          1
+0.28.476.965 I slot      release: id  0 | task 300 | stop processing: n_tokens = 128, truncated = 0
+0.28.476.977 I srv  update_slots: all slots are idle
+0.28.478.871 I slot launch_slot_: id  0 | task 303 | processing task, is_child = 0
+0.28.478.890 I slot update_slots: id  0 | task 303 | Checking checkpoint with [123, 123] against 127...
+0.28.494.568 W slot update_slots: id  0 | task 303 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.28.564.809 I slot print_timing: id  0 | task 303 | prompt eval time =      85.91 ms /    16 tokens (    5.37 ms per token,   186.25 tokens per second)
+0.28.564.894 I slot print_timing: id  0 | task 303 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.28.564.947 I slot print_timing: id  0 | task 303 |       total time =      85.91 ms /    17 tokens
+0.28.564.951 I slot print_timing: id  0 | task 303 |    graphs reused =          1
+0.28.565.061 I slot      release: id  0 | task 303 | stop processing: n_tokens = 140, truncated = 0
+0.28.565.076 I srv  update_slots: all slots are idle
+0.28.566.700 I slot launch_slot_: id  0 | task 306 | processing task, is_child = 0
+0.28.566.885 W slot update_slots: id  0 | task 306 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.28.697.483 I slot create_check: id  0 | task 306 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.28.738.092 I slot print_timing: id  0 | task 306 | prompt eval time =     171.14 ms /   128 tokens (    1.34 ms per token,   747.91 tokens per second)
+0.28.738.101 I slot print_timing: id  0 | task 306 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.28.738.103 I slot print_timing: id  0 | task 306 |       total time =     171.14 ms /   129 tokens
+0.28.738.104 I slot print_timing: id  0 | task 306 |    graphs reused =          1
+0.28.738.280 I slot      release: id  0 | task 306 | stop processing: n_tokens = 128, truncated = 0
+0.28.738.363 I srv  update_slots: all slots are idle
+0.28.739.785 I slot launch_slot_: id  0 | task 309 | processing task, is_child = 0
+0.28.739.802 I slot update_slots: id  0 | task 309 | Checking checkpoint with [123, 123] against 127...
+0.28.760.480 W slot update_slots: id  0 | task 309 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.28.828.243 I slot print_timing: id  0 | task 309 | prompt eval time =      88.43 ms /    16 tokens (    5.53 ms per token,   180.93 tokens per second)
+0.28.828.256 I slot print_timing: id  0 | task 309 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.28.828.257 I slot print_timing: id  0 | task 309 |       total time =      88.43 ms /    17 tokens
+0.28.828.258 I slot print_timing: id  0 | task 309 |    graphs reused =          1
+0.28.828.357 I slot      release: id  0 | task 309 | stop processing: n_tokens = 140, truncated = 0
+0.28.828.410 I srv  update_slots: all slots are idle
+0.28.830.358 I slot launch_slot_: id  0 | task 312 | processing task, is_child = 0
+0.28.830.378 W slot update_slots: id  0 | task 312 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.29.170.504 I slot create_check: id  0 | task 312 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.29.506.624 I slot create_check: id  0 | task 312 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.29.544.371 I slot print_timing: id  0 | task 312 | prompt eval time =     713.98 ms /  1024 tokens (    0.70 ms per token,  1434.21 tokens per second)
+0.29.544.384 I slot print_timing: id  0 | task 312 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.29.544.386 I slot print_timing: id  0 | task 312 |       total time =     713.98 ms /  1025 tokens
+0.29.544.387 I slot print_timing: id  0 | task 312 |    graphs reused =          1
+0.29.544.435 I slot      release: id  0 | task 312 | stop processing: n_tokens = 1024, truncated = 0
+0.29.544.446 I srv  update_slots: all slots are idle
+0.29.545.947 I slot launch_slot_: id  0 | task 316 | processing task, is_child = 0
+0.29.545.963 I slot update_slots: id  0 | task 316 | Checking checkpoint with [1019, 1019] against 1023...
+0.29.559.028 W slot update_slots: id  0 | task 316 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.29.626.764 I slot print_timing: id  0 | task 316 | prompt eval time =      80.79 ms /    16 tokens (    5.05 ms per token,   198.05 tokens per second)
+0.29.626.776 I slot print_timing: id  0 | task 316 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.29.626.778 I slot print_timing: id  0 | task 316 |       total time =      80.79 ms /    17 tokens
+0.29.626.779 I slot print_timing: id  0 | task 316 |    graphs reused =          1
+0.29.626.827 I slot      release: id  0 | task 316 | stop processing: n_tokens = 1036, truncated = 0
+0.29.626.839 I srv  update_slots: all slots are idle
+0.29.628.250 I slot launch_slot_: id  0 | task 319 | processing task, is_child = 0
+0.29.628.266 W slot update_slots: id  0 | task 319 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.29.630.863 W slot update_slots: id  0 | task 319 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.29.743.310 I slot create_check: id  0 | task 319 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.29.778.907 I slot print_timing: id  0 | task 319 | prompt eval time =     150.63 ms /   128 tokens (    1.18 ms per token,   849.77 tokens per second)
+0.29.778.919 I slot print_timing: id  0 | task 319 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.29.778.920 I slot print_timing: id  0 | task 319 |       total time =     150.63 ms /   129 tokens
+0.29.778.921 I slot print_timing: id  0 | task 319 |    graphs reused =          1
+0.29.778.951 I slot      release: id  0 | task 319 | stop processing: n_tokens = 128, truncated = 0
+0.29.778.966 I srv  update_slots: all slots are idle
+0.29.781.764 I slot launch_slot_: id  0 | task 322 | processing task, is_child = 0
+0.29.781.782 I slot update_slots: id  0 | task 322 | Checking checkpoint with [123, 123] against 127...
+0.29.793.567 W slot update_slots: id  0 | task 322 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.29.860.880 I slot print_timing: id  0 | task 322 | prompt eval time =      79.09 ms /    16 tokens (    4.94 ms per token,   202.30 tokens per second)
+0.29.860.893 I slot print_timing: id  0 | task 322 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.29.860.895 I slot print_timing: id  0 | task 322 |       total time =      79.09 ms /    17 tokens
+0.29.860.896 I slot print_timing: id  0 | task 322 |    graphs reused =          1
+0.29.860.924 I slot      release: id  0 | task 322 | stop processing: n_tokens = 140, truncated = 0
+0.29.860.939 I srv  update_slots: all slots are idle
+0.29.863.912 I slot launch_slot_: id  0 | task 325 | processing task, is_child = 0
+0.29.863.932 W slot update_slots: id  0 | task 325 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.30.195.559 I slot create_check: id  0 | task 325 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.30.532.048 I slot create_check: id  0 | task 325 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.30.569.657 I slot print_timing: id  0 | task 325 | prompt eval time =     705.71 ms /  1024 tokens (    0.69 ms per token,  1451.01 tokens per second)
+0.30.569.672 I slot print_timing: id  0 | task 325 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.30.569.674 I slot print_timing: id  0 | task 325 |       total time =     705.71 ms /  1025 tokens
+0.30.569.675 I slot print_timing: id  0 | task 325 |    graphs reused =          1
+0.30.569.812 I slot      release: id  0 | task 325 | stop processing: n_tokens = 1024, truncated = 0
+0.30.569.831 I srv  update_slots: all slots are idle
+0.30.571.583 I slot launch_slot_: id  0 | task 329 | processing task, is_child = 0
+0.30.571.601 I slot update_slots: id  0 | task 329 | Checking checkpoint with [1019, 1019] against 1023...
+0.30.585.741 W slot update_slots: id  0 | task 329 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.30.650.279 I slot print_timing: id  0 | task 329 | prompt eval time =      78.65 ms /     6 tokens (   13.11 ms per token,    76.29 tokens per second)
+0.30.650.287 I slot print_timing: id  0 | task 329 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.30.650.288 I slot print_timing: id  0 | task 329 |       total time =      78.65 ms /     7 tokens
+0.30.650.290 I slot print_timing: id  0 | task 329 |    graphs reused =          1
+0.30.650.338 I slot      release: id  0 | task 329 | stop processing: n_tokens = 1026, truncated = 0
+0.30.650.350 I srv  update_slots: all slots are idle
+0.30.652.223 I slot launch_slot_: id  0 | task 332 | processing task, is_child = 0
+0.30.652.241 W slot update_slots: id  0 | task 332 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.30.655.208 W slot update_slots: id  0 | task 332 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.31.005.266 I slot create_check: id  0 | task 332 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.31.344.349 I slot create_check: id  0 | task 332 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.31.372.346 I slot print_timing: id  0 | task 332 | prompt eval time =     720.09 ms /  1024 tokens (    0.70 ms per token,  1422.04 tokens per second)
+0.31.372.358 I slot print_timing: id  0 | task 332 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.31.372.360 I slot print_timing: id  0 | task 332 |       total time =     720.09 ms /  1025 tokens
+0.31.372.361 I slot print_timing: id  0 | task 332 |    graphs reused =          1
+0.31.372.407 I slot      release: id  0 | task 332 | stop processing: n_tokens = 1024, truncated = 0
+0.31.372.420 I srv  update_slots: all slots are idle
+0.31.375.009 I slot launch_slot_: id  0 | task 336 | processing task, is_child = 0
+0.31.375.027 I slot update_slots: id  0 | task 336 | Checking checkpoint with [1019, 1019] against 1023...
+0.31.391.150 W slot update_slots: id  0 | task 336 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.31.449.559 I slot print_timing: id  0 | task 336 | prompt eval time =      74.52 ms /    16 tokens (    4.66 ms per token,   214.71 tokens per second)
+0.31.449.569 I slot print_timing: id  0 | task 336 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.31.449.571 I slot print_timing: id  0 | task 336 |       total time =      74.52 ms /    17 tokens
+0.31.449.571 I slot print_timing: id  0 | task 336 |    graphs reused =          1
+0.31.449.623 I slot      release: id  0 | task 336 | stop processing: n_tokens = 1036, truncated = 0
+0.31.449.635 I srv  update_slots: all slots are idle
+0.31.451.564 I slot launch_slot_: id  0 | task 339 | processing task, is_child = 0
+0.31.451.587 W slot update_slots: id  0 | task 339 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.31.460.505 W slot update_slots: id  0 | task 339 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.31.806.373 I slot create_check: id  0 | task 339 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.32.153.111 I slot create_check: id  0 | task 339 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.32.191.545 I slot print_timing: id  0 | task 339 | prompt eval time =     739.94 ms /  1024 tokens (    0.72 ms per token,  1383.89 tokens per second)
+0.32.191.633 I slot print_timing: id  0 | task 339 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.32.191.659 I slot print_timing: id  0 | task 339 |       total time =     739.94 ms /  1025 tokens
+0.32.191.681 I slot print_timing: id  0 | task 339 |    graphs reused =          1
+0.32.191.810 I slot      release: id  0 | task 339 | stop processing: n_tokens = 1024, truncated = 0
+0.32.191.833 I srv  update_slots: all slots are idle
+0.32.196.254 I slot launch_slot_: id  0 | task 343 | processing task, is_child = 0
+0.32.196.275 I slot update_slots: id  0 | task 343 | Checking checkpoint with [1019, 1019] against 1023...
+0.32.213.581 W slot update_slots: id  0 | task 343 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.32.279.067 I slot print_timing: id  0 | task 343 | prompt eval time =      82.78 ms /    16 tokens (    5.17 ms per token,   193.28 tokens per second)
+0.32.279.077 I slot print_timing: id  0 | task 343 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.32.279.078 I slot print_timing: id  0 | task 343 |       total time =      82.78 ms /    17 tokens
+0.32.279.079 I slot print_timing: id  0 | task 343 |    graphs reused =          1
+0.32.279.128 I slot      release: id  0 | task 343 | stop processing: n_tokens = 1036, truncated = 0
+0.32.279.141 I srv  update_slots: all slots are idle
+0.32.281.161 I slot launch_slot_: id  0 | task 346 | processing task, is_child = 0
+0.32.281.238 W slot update_slots: id  0 | task 346 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.32.283.919 W slot update_slots: id  0 | task 346 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.32.623.032 I slot create_check: id  0 | task 346 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.32.953.482 I slot create_check: id  0 | task 346 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.32.990.314 I slot print_timing: id  0 | task 346 | prompt eval time =     709.07 ms /  1024 tokens (    0.69 ms per token,  1444.16 tokens per second)
+0.32.990.323 I slot print_timing: id  0 | task 346 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.32.990.324 I slot print_timing: id  0 | task 346 |       total time =     709.07 ms /  1025 tokens
+0.32.990.325 I slot print_timing: id  0 | task 346 |    graphs reused =          1
+0.32.990.371 I slot      release: id  0 | task 346 | stop processing: n_tokens = 1024, truncated = 0
+0.32.990.384 I srv  update_slots: all slots are idle
+0.32.992.347 I slot launch_slot_: id  0 | task 350 | processing task, is_child = 0
+0.32.992.363 I slot update_slots: id  0 | task 350 | Checking checkpoint with [1019, 1019] against 1023...
+0.33.011.411 W slot update_slots: id  0 | task 350 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.33.071.748 I slot print_timing: id  0 | task 350 | prompt eval time =      79.37 ms /     6 tokens (   13.23 ms per token,    75.59 tokens per second)
+0.33.071.961 I slot print_timing: id  0 | task 350 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.33.071.970 I slot print_timing: id  0 | task 350 |       total time =      79.37 ms /     7 tokens
+0.33.071.973 I slot print_timing: id  0 | task 350 |    graphs reused =          1
+0.33.072.054 I slot      release: id  0 | task 350 | stop processing: n_tokens = 1026, truncated = 0
+0.33.072.071 I srv  update_slots: all slots are idle
+0.33.074.087 I slot launch_slot_: id  0 | task 353 | processing task, is_child = 0
+0.33.074.108 W slot update_slots: id  0 | task 353 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.33.086.163 W slot update_slots: id  0 | task 353 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.33.417.720 I slot create_check: id  0 | task 353 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.33.750.639 I slot create_check: id  0 | task 353 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.33.784.329 I slot print_timing: id  0 | task 353 | prompt eval time =     710.21 ms /  1024 tokens (    0.69 ms per token,  1441.82 tokens per second)
+0.33.784.342 I slot print_timing: id  0 | task 353 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.33.784.344 I slot print_timing: id  0 | task 353 |       total time =     710.22 ms /  1025 tokens
+0.33.784.345 I slot print_timing: id  0 | task 353 |    graphs reused =          1
+0.33.784.390 I slot      release: id  0 | task 353 | stop processing: n_tokens = 1024, truncated = 0
+0.33.784.402 I srv  update_slots: all slots are idle
+0.33.786.298 I slot launch_slot_: id  0 | task 357 | processing task, is_child = 0
+0.33.786.323 I slot update_slots: id  0 | task 357 | Checking checkpoint with [1019, 1019] against 1023...
+0.33.801.017 W slot update_slots: id  0 | task 357 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.33.870.157 I slot print_timing: id  0 | task 357 | prompt eval time =      83.83 ms /    16 tokens (    5.24 ms per token,   190.87 tokens per second)
+0.33.870.173 I slot print_timing: id  0 | task 357 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.33.870.174 I slot print_timing: id  0 | task 357 |       total time =      83.83 ms /    17 tokens
+0.33.870.175 I slot print_timing: id  0 | task 357 |    graphs reused =          1
+0.33.870.222 I slot      release: id  0 | task 357 | stop processing: n_tokens = 1036, truncated = 0
+0.33.870.232 I srv  update_slots: all slots are idle
+0.33.872.024 I slot launch_slot_: id  0 | task 360 | processing task, is_child = 0
+0.33.872.044 W slot update_slots: id  0 | task 360 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.33.875.692 W slot update_slots: id  0 | task 360 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.33.997.181 I slot create_check: id  0 | task 360 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.34.029.498 I slot print_timing: id  0 | task 360 | prompt eval time =     157.44 ms /   128 tokens (    1.23 ms per token,   813.01 tokens per second)
+0.34.029.513 I slot print_timing: id  0 | task 360 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.34.029.514 I slot print_timing: id  0 | task 360 |       total time =     157.44 ms /   129 tokens
+0.34.029.516 I slot print_timing: id  0 | task 360 |    graphs reused =          1
+0.34.029.558 I slot      release: id  0 | task 360 | stop processing: n_tokens = 128, truncated = 0
+0.34.029.573 I srv  update_slots: all slots are idle
+0.34.030.918 I slot launch_slot_: id  0 | task 363 | processing task, is_child = 0
+0.34.030.933 I slot update_slots: id  0 | task 363 | Checking checkpoint with [123, 123] against 127...
+0.34.047.161 W slot update_slots: id  0 | task 363 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.34.101.523 I slot print_timing: id  0 | task 363 | prompt eval time =      70.58 ms /     6 tokens (   11.76 ms per token,    85.01 tokens per second)
+0.34.101.538 I slot print_timing: id  0 | task 363 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.34.101.540 I slot print_timing: id  0 | task 363 |       total time =      70.58 ms /     7 tokens
+0.34.101.541 I slot print_timing: id  0 | task 363 |    graphs reused =          1
+0.34.101.580 I slot      release: id  0 | task 363 | stop processing: n_tokens = 130, truncated = 0
+0.34.101.595 I srv  update_slots: all slots are idle
+0.34.103.421 I slot launch_slot_: id  0 | task 366 | processing task, is_child = 0
+0.34.103.443 W slot update_slots: id  0 | task 366 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.34.225.787 I slot create_check: id  0 | task 366 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.34.266.213 I slot print_timing: id  0 | task 366 | prompt eval time =     162.76 ms /   128 tokens (    1.27 ms per token,   786.45 tokens per second)
+0.34.266.222 I slot print_timing: id  0 | task 366 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.34.266.224 I slot print_timing: id  0 | task 366 |       total time =     162.76 ms /   129 tokens
+0.34.266.225 I slot print_timing: id  0 | task 366 |    graphs reused =          1
+0.34.266.253 I slot      release: id  0 | task 366 | stop processing: n_tokens = 128, truncated = 0
+0.34.266.266 I srv  update_slots: all slots are idle
+0.34.267.689 I slot launch_slot_: id  0 | task 369 | processing task, is_child = 0
+0.34.267.714 I slot update_slots: id  0 | task 369 | Checking checkpoint with [123, 123] against 127...
+0.34.290.040 W slot update_slots: id  0 | task 369 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.34.356.333 I slot print_timing: id  0 | task 369 | prompt eval time =      88.60 ms /     6 tokens (   14.77 ms per token,    67.72 tokens per second)
+0.34.356.344 I slot print_timing: id  0 | task 369 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.34.356.345 I slot print_timing: id  0 | task 369 |       total time =      88.61 ms /     7 tokens
+0.34.356.347 I slot print_timing: id  0 | task 369 |    graphs reused =          1
+0.34.357.093 I slot      release: id  0 | task 369 | stop processing: n_tokens = 130, truncated = 0
+0.34.357.112 I srv  update_slots: all slots are idle
+0.34.358.714 I slot launch_slot_: id  0 | task 372 | processing task, is_child = 0
+0.34.358.737 W slot update_slots: id  0 | task 372 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.34.505.413 I slot create_check: id  0 | task 372 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.34.545.649 I slot print_timing: id  0 | task 372 | prompt eval time =     186.90 ms /   128 tokens (    1.46 ms per token,   684.86 tokens per second)
+0.34.545.660 I slot print_timing: id  0 | task 372 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.34.545.661 I slot print_timing: id  0 | task 372 |       total time =     186.90 ms /   129 tokens
+0.34.545.662 I slot print_timing: id  0 | task 372 |    graphs reused =          1
+0.34.545.699 I slot      release: id  0 | task 372 | stop processing: n_tokens = 128, truncated = 0
+0.34.545.715 I srv  update_slots: all slots are idle
+0.34.547.956 I slot launch_slot_: id  0 | task 375 | processing task, is_child = 0
+0.34.547.977 I slot update_slots: id  0 | task 375 | Checking checkpoint with [123, 123] against 127...
+0.34.581.038 W slot update_slots: id  0 | task 375 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.34.640.757 I slot print_timing: id  0 | task 375 | prompt eval time =      92.77 ms /    16 tokens (    5.80 ms per token,   172.47 tokens per second)
+0.34.640.782 I slot print_timing: id  0 | task 375 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.34.640.790 I slot print_timing: id  0 | task 375 |       total time =      92.77 ms /    17 tokens
+0.34.640.792 I slot print_timing: id  0 | task 375 |    graphs reused =          1
+0.34.640.904 I slot      release: id  0 | task 375 | stop processing: n_tokens = 140, truncated = 0
+0.34.640.920 I srv  update_slots: all slots are idle
+0.34.642.182 I slot launch_slot_: id  0 | task 378 | processing task, is_child = 0
+0.34.642.276 W slot update_slots: id  0 | task 378 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.34.753.308 I slot create_check: id  0 | task 378 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.34.785.301 I slot print_timing: id  0 | task 378 | prompt eval time =     143.01 ms /   128 tokens (    1.12 ms per token,   895.04 tokens per second)
+0.34.785.310 I slot print_timing: id  0 | task 378 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.34.785.312 I slot print_timing: id  0 | task 378 |       total time =     143.01 ms /   129 tokens
+0.34.785.313 I slot print_timing: id  0 | task 378 |    graphs reused =          1
+0.34.785.349 I slot      release: id  0 | task 378 | stop processing: n_tokens = 128, truncated = 0
+0.34.785.366 I srv  update_slots: all slots are idle
+0.34.787.204 I slot launch_slot_: id  0 | task 381 | processing task, is_child = 0
+0.34.787.219 I slot update_slots: id  0 | task 381 | Checking checkpoint with [123, 123] against 127...
+0.34.805.625 W slot update_slots: id  0 | task 381 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.34.870.340 I slot print_timing: id  0 | task 381 | prompt eval time =      83.11 ms /    16 tokens (    5.19 ms per token,   192.52 tokens per second)
+0.34.870.348 I slot print_timing: id  0 | task 381 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.34.870.349 I slot print_timing: id  0 | task 381 |       total time =      83.11 ms /    17 tokens
+0.34.870.351 I slot print_timing: id  0 | task 381 |    graphs reused =          1
+0.34.870.377 I slot      release: id  0 | task 381 | stop processing: n_tokens = 140, truncated = 0
+0.34.870.389 I srv  update_slots: all slots are idle
+0.34.872.054 I slot launch_slot_: id  0 | task 384 | processing task, is_child = 0
+0.34.872.071 W slot update_slots: id  0 | task 384 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.34.994.445 I slot create_check: id  0 | task 384 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.35.026.025 I slot print_timing: id  0 | task 384 | prompt eval time =     153.94 ms /   128 tokens (    1.20 ms per token,   831.48 tokens per second)
+0.35.026.033 I slot print_timing: id  0 | task 384 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.35.026.035 I slot print_timing: id  0 | task 384 |       total time =     153.94 ms /   129 tokens
+0.35.026.036 I slot print_timing: id  0 | task 384 |    graphs reused =          1
+0.35.026.152 I slot      release: id  0 | task 384 | stop processing: n_tokens = 128, truncated = 0
+0.35.027.484 I slot launch_slot_: id  0 | task 387 | processing task, is_child = 0
+0.35.027.504 I slot update_slots: id  0 | task 387 | Checking checkpoint with [123, 123] against 127...
+0.35.045.242 W slot update_slots: id  0 | task 387 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.35.109.489 I slot print_timing: id  0 | task 387 | prompt eval time =      81.97 ms /    16 tokens (    5.12 ms per token,   195.18 tokens per second)
+0.35.109.503 I slot print_timing: id  0 | task 387 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.35.109.505 I slot print_timing: id  0 | task 387 |       total time =      81.98 ms /    17 tokens
+0.35.109.506 I slot print_timing: id  0 | task 387 |    graphs reused =          1
+0.35.109.531 I slot      release: id  0 | task 387 | stop processing: n_tokens = 140, truncated = 0
+0.35.109.544 I srv  update_slots: all slots are idle
+0.35.111.770 I slot launch_slot_: id  0 | task 390 | processing task, is_child = 0
+0.35.111.829 W slot update_slots: id  0 | task 390 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.35.457.767 I slot create_check: id  0 | task 390 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.35.793.454 I slot create_check: id  0 | task 390 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.35.825.494 I slot print_timing: id  0 | task 390 | prompt eval time =     713.65 ms /  1024 tokens (    0.70 ms per token,  1434.87 tokens per second)
+0.35.825.504 I slot print_timing: id  0 | task 390 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.35.825.506 I slot print_timing: id  0 | task 390 |       total time =     713.65 ms /  1025 tokens
+0.35.825.507 I slot print_timing: id  0 | task 390 |    graphs reused =          1
+0.35.825.555 I slot      release: id  0 | task 390 | stop processing: n_tokens = 1024, truncated = 0
+0.35.825.567 I srv  update_slots: all slots are idle
+0.35.827.262 I slot launch_slot_: id  0 | task 394 | processing task, is_child = 0
+0.35.827.277 I slot update_slots: id  0 | task 394 | Checking checkpoint with [1019, 1019] against 1023...
+0.35.838.531 W slot update_slots: id  0 | task 394 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.35.901.601 I slot print_timing: id  0 | task 394 | prompt eval time =      74.31 ms /    16 tokens (    4.64 ms per token,   215.31 tokens per second)
+0.35.901.615 I slot print_timing: id  0 | task 394 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.35.901.617 I slot print_timing: id  0 | task 394 |       total time =      74.31 ms /    17 tokens
+0.35.901.618 I slot print_timing: id  0 | task 394 |    graphs reused =          1
+0.35.902.007 I slot      release: id  0 | task 394 | stop processing: n_tokens = 1036, truncated = 0
+0.35.902.037 I srv  update_slots: all slots are idle
+0.35.904.120 I slot launch_slot_: id  0 | task 397 | processing task, is_child = 0
+0.35.904.138 W slot update_slots: id  0 | task 397 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.35.906.389 W slot update_slots: id  0 | task 397 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.36.255.563 I slot create_check: id  0 | task 397 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.36.601.085 I slot create_check: id  0 | task 397 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.36.634.064 I slot print_timing: id  0 | task 397 | prompt eval time =     729.91 ms /  1024 tokens (    0.71 ms per token,  1402.90 tokens per second)
+0.36.634.073 I slot print_timing: id  0 | task 397 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.36.634.074 I slot print_timing: id  0 | task 397 |       total time =     729.91 ms /  1025 tokens
+0.36.634.075 I slot print_timing: id  0 | task 397 |    graphs reused =          1
+0.36.634.119 I slot      release: id  0 | task 397 | stop processing: n_tokens = 1024, truncated = 0
+0.36.634.131 I srv  update_slots: all slots are idle
+0.36.635.920 I slot launch_slot_: id  0 | task 401 | processing task, is_child = 0
+0.36.635.935 I slot update_slots: id  0 | task 401 | Checking checkpoint with [1019, 1019] against 1023...
+0.36.649.294 W slot update_slots: id  0 | task 401 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.36.704.729 I slot print_timing: id  0 | task 401 | prompt eval time =      68.78 ms /     6 tokens (   11.46 ms per token,    87.23 tokens per second)
+0.36.704.739 I slot print_timing: id  0 | task 401 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.36.704.740 I slot print_timing: id  0 | task 401 |       total time =      68.78 ms /     7 tokens
+0.36.704.741 I slot print_timing: id  0 | task 401 |    graphs reused =          1
+0.36.704.788 I slot      release: id  0 | task 401 | stop processing: n_tokens = 1026, truncated = 0
+0.36.704.802 I srv  update_slots: all slots are idle
+0.36.707.249 I slot launch_slot_: id  0 | task 404 | processing task, is_child = 0
+0.36.707.269 W slot update_slots: id  0 | task 404 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.36.709.699 W slot update_slots: id  0 | task 404 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.36.827.251 I slot create_check: id  0 | task 404 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.36.862.430 I slot print_timing: id  0 | task 404 | prompt eval time =     155.15 ms /   128 tokens (    1.21 ms per token,   825.01 tokens per second)
+0.36.862.438 I slot print_timing: id  0 | task 404 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.36.862.439 I slot print_timing: id  0 | task 404 |       total time =     155.15 ms /   129 tokens
+0.36.862.440 I slot print_timing: id  0 | task 404 |    graphs reused =          1
+0.36.862.471 I slot      release: id  0 | task 404 | stop processing: n_tokens = 128, truncated = 0
+0.36.862.486 I srv  update_slots: all slots are idle
+0.36.863.794 I slot launch_slot_: id  0 | task 407 | processing task, is_child = 0
+0.36.863.809 I slot update_slots: id  0 | task 407 | Checking checkpoint with [123, 123] against 127...
+0.36.877.908 W slot update_slots: id  0 | task 407 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.36.932.756 I slot print_timing: id  0 | task 407 | prompt eval time =      68.92 ms /     6 tokens (   11.49 ms per token,    87.05 tokens per second)
+0.36.932.765 I slot print_timing: id  0 | task 407 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.36.932.767 I slot print_timing: id  0 | task 407 |       total time =      68.93 ms /     7 tokens
+0.36.932.768 I slot print_timing: id  0 | task 407 |    graphs reused =          1
+0.36.932.869 I slot      release: id  0 | task 407 | stop processing: n_tokens = 130, truncated = 0
+0.36.935.048 I slot launch_slot_: id  0 | task 410 | processing task, is_child = 0
+0.36.935.076 W slot update_slots: id  0 | task 410 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.37.279.018 I slot create_check: id  0 | task 410 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.37.612.498 I slot create_check: id  0 | task 410 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.37.645.104 I slot print_timing: id  0 | task 410 | prompt eval time =     710.02 ms /  1024 tokens (    0.69 ms per token,  1442.22 tokens per second)
+0.37.645.115 I slot print_timing: id  0 | task 410 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.37.645.116 I slot print_timing: id  0 | task 410 |       total time =     710.02 ms /  1025 tokens
+0.37.645.117 I slot print_timing: id  0 | task 410 |    graphs reused =          1
+0.37.645.253 I slot      release: id  0 | task 410 | stop processing: n_tokens = 1024, truncated = 0
+0.37.645.268 I srv  update_slots: all slots are idle
+0.37.647.094 I slot launch_slot_: id  0 | task 414 | processing task, is_child = 0
+0.37.647.113 I slot update_slots: id  0 | task 414 | Checking checkpoint with [1019, 1019] against 1023...
+0.37.660.830 W slot update_slots: id  0 | task 414 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.37.716.724 I slot print_timing: id  0 | task 414 | prompt eval time =      69.60 ms /     6 tokens (   11.60 ms per token,    86.21 tokens per second)
+0.37.716.734 I slot print_timing: id  0 | task 414 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.37.716.735 I slot print_timing: id  0 | task 414 |       total time =      69.60 ms /     7 tokens
+0.37.716.736 I slot print_timing: id  0 | task 414 |    graphs reused =          1
+0.37.716.782 I slot      release: id  0 | task 414 | stop processing: n_tokens = 1026, truncated = 0
+0.37.716.794 I srv  update_slots: all slots are idle
+0.37.718.272 I slot launch_slot_: id  0 | task 417 | processing task, is_child = 0
+0.37.718.292 W slot update_slots: id  0 | task 417 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.37.720.750 W slot update_slots: id  0 | task 417 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.37.841.322 I slot create_check: id  0 | task 417 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.37.876.955 I slot print_timing: id  0 | task 417 | prompt eval time =     158.65 ms /   128 tokens (    1.24 ms per token,   806.81 tokens per second)
+0.37.877.210 I slot print_timing: id  0 | task 417 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.37.877.217 I slot print_timing: id  0 | task 417 |       total time =     158.65 ms /   129 tokens
+0.37.877.218 I slot print_timing: id  0 | task 417 |    graphs reused =          1
+0.37.878.501 I slot      release: id  0 | task 417 | stop processing: n_tokens = 128, truncated = 0
+0.37.878.881 I slot launch_slot_: id  0 | task 420 | processing task, is_child = 0
+0.37.878.946 I slot update_slots: id  0 | task 420 | Checking checkpoint with [123, 123] against 127...
+0.37.898.382 W slot update_slots: id  0 | task 420 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.37.963.176 I slot print_timing: id  0 | task 420 | prompt eval time =      83.69 ms /    16 tokens (    5.23 ms per token,   191.18 tokens per second)
+0.37.963.185 I slot print_timing: id  0 | task 420 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.37.963.186 I slot print_timing: id  0 | task 420 |       total time =      83.69 ms /    17 tokens
+0.37.963.187 I slot print_timing: id  0 | task 420 |    graphs reused =          1
+0.37.963.215 I slot      release: id  0 | task 420 | stop processing: n_tokens = 140, truncated = 0
+0.37.963.227 I srv  update_slots: all slots are idle
+0.37.964.785 I slot launch_slot_: id  0 | task 423 | processing task, is_child = 0
+0.37.964.800 W slot update_slots: id  0 | task 423 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.38.306.337 I slot create_check: id  0 | task 423 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.38.674.896 I slot create_check: id  0 | task 423 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.38.715.045 I slot print_timing: id  0 | task 423 | prompt eval time =     750.24 ms /  1024 tokens (    0.73 ms per token,  1364.91 tokens per second)
+0.38.715.055 I slot print_timing: id  0 | task 423 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.38.715.056 I slot print_timing: id  0 | task 423 |       total time =     750.24 ms /  1025 tokens
+0.38.715.057 I slot print_timing: id  0 | task 423 |    graphs reused =          1
+0.38.715.099 I slot      release: id  0 | task 423 | stop processing: n_tokens = 1024, truncated = 0
+0.38.715.113 I srv  update_slots: all slots are idle
+0.38.717.555 I slot launch_slot_: id  0 | task 427 | processing task, is_child = 0
+0.38.717.578 I slot update_slots: id  0 | task 427 | Checking checkpoint with [1019, 1019] against 1023...
+0.38.750.981 W slot update_slots: id  0 | task 427 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.38.812.089 I slot print_timing: id  0 | task 427 | prompt eval time =      94.50 ms /     6 tokens (   15.75 ms per token,    63.49 tokens per second)
+0.38.812.100 I slot print_timing: id  0 | task 427 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.38.812.101 I slot print_timing: id  0 | task 427 |       total time =      94.50 ms /     7 tokens
+0.38.812.102 I slot print_timing: id  0 | task 427 |    graphs reused =          1
+0.38.812.403 I slot      release: id  0 | task 427 | stop processing: n_tokens = 1026, truncated = 0
+0.38.812.424 I srv  update_slots: all slots are idle
+0.38.814.035 I slot launch_slot_: id  0 | task 430 | processing task, is_child = 0
+0.38.814.052 W slot update_slots: id  0 | task 430 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.38.818.578 W slot update_slots: id  0 | task 430 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.38.954.172 I slot create_check: id  0 | task 430 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.38.991.603 I slot print_timing: id  0 | task 430 | prompt eval time =     177.54 ms /   128 tokens (    1.39 ms per token,   720.97 tokens per second)
+0.38.991.613 I slot print_timing: id  0 | task 430 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.38.991.615 I slot print_timing: id  0 | task 430 |       total time =     177.54 ms /   129 tokens
+0.38.991.616 I slot print_timing: id  0 | task 430 |    graphs reused =          1
+0.38.991.647 I slot      release: id  0 | task 430 | stop processing: n_tokens = 128, truncated = 0
+0.38.991.662 I srv  update_slots: all slots are idle
+0.38.993.203 I slot launch_slot_: id  0 | task 433 | processing task, is_child = 0
+0.38.993.225 I slot update_slots: id  0 | task 433 | Checking checkpoint with [123, 123] against 127...
+0.39.011.256 W slot update_slots: id  0 | task 433 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.39.060.236 I slot print_timing: id  0 | task 433 | prompt eval time =      67.00 ms /     6 tokens (   11.17 ms per token,    89.56 tokens per second)
+0.39.060.248 I slot print_timing: id  0 | task 433 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.39.060.250 I slot print_timing: id  0 | task 433 |       total time =      67.00 ms /     7 tokens
+0.39.060.251 I slot print_timing: id  0 | task 433 |    graphs reused =          1
+0.39.060.283 I slot      release: id  0 | task 433 | stop processing: n_tokens = 130, truncated = 0
+0.39.060.295 I srv  update_slots: all slots are idle
+0.39.061.736 I slot launch_slot_: id  0 | task 436 | processing task, is_child = 0
+0.39.061.753 W slot update_slots: id  0 | task 436 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.39.183.683 I slot create_check: id  0 | task 436 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.39.222.018 I slot print_timing: id  0 | task 436 | prompt eval time =     160.25 ms /   128 tokens (    1.25 ms per token,   798.73 tokens per second)
+0.39.222.051 I slot print_timing: id  0 | task 436 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.39.222.053 I slot print_timing: id  0 | task 436 |       total time =     160.25 ms /   129 tokens
+0.39.222.054 I slot print_timing: id  0 | task 436 |    graphs reused =          1
+0.39.222.086 I slot      release: id  0 | task 436 | stop processing: n_tokens = 128, truncated = 0
+0.39.222.098 I srv  update_slots: all slots are idle
+0.39.223.923 I slot launch_slot_: id  0 | task 439 | processing task, is_child = 0
+0.39.223.942 I slot update_slots: id  0 | task 439 | Checking checkpoint with [123, 123] against 127...
+0.39.238.303 W slot update_slots: id  0 | task 439 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.39.288.468 I slot print_timing: id  0 | task 439 | prompt eval time =      64.51 ms /     6 tokens (   10.75 ms per token,    93.01 tokens per second)
+0.39.288.478 I slot print_timing: id  0 | task 439 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.39.288.480 I slot print_timing: id  0 | task 439 |       total time =      64.51 ms /     7 tokens
+0.39.288.481 I slot print_timing: id  0 | task 439 |    graphs reused =          1
+0.39.288.511 I slot      release: id  0 | task 439 | stop processing: n_tokens = 130, truncated = 0
+0.39.288.526 I srv  update_slots: all slots are idle
+0.39.290.198 I slot launch_slot_: id  0 | task 442 | processing task, is_child = 0
+0.39.290.219 W slot update_slots: id  0 | task 442 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.39.398.557 I slot create_check: id  0 | task 442 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.39.432.017 I slot print_timing: id  0 | task 442 | prompt eval time =     141.79 ms /   128 tokens (    1.11 ms per token,   902.75 tokens per second)
+0.39.432.026 I slot print_timing: id  0 | task 442 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.39.432.028 I slot print_timing: id  0 | task 442 |       total time =     141.79 ms /   129 tokens
+0.39.432.029 I slot print_timing: id  0 | task 442 |    graphs reused =          1
+0.39.432.059 I slot      release: id  0 | task 442 | stop processing: n_tokens = 128, truncated = 0
+0.39.432.072 I srv  update_slots: all slots are idle
+0.39.433.373 I slot launch_slot_: id  0 | task 445 | processing task, is_child = 0
+0.39.433.393 I slot update_slots: id  0 | task 445 | Checking checkpoint with [123, 123] against 127...
+0.39.445.896 W slot update_slots: id  0 | task 445 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.39.499.018 I slot print_timing: id  0 | task 445 | prompt eval time =      65.61 ms /     6 tokens (   10.94 ms per token,    91.45 tokens per second)
+0.39.499.029 I slot print_timing: id  0 | task 445 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.39.499.031 I slot print_timing: id  0 | task 445 |       total time =      65.61 ms /     7 tokens
+0.39.499.032 I slot print_timing: id  0 | task 445 |    graphs reused =          1
+0.39.499.065 I slot      release: id  0 | task 445 | stop processing: n_tokens = 130, truncated = 0
+0.39.499.081 I srv  update_slots: all slots are idle
+0.39.500.780 I slot launch_slot_: id  0 | task 448 | processing task, is_child = 0
+0.39.500.799 W slot update_slots: id  0 | task 448 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.39.840.276 I slot create_check: id  0 | task 448 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.40.183.655 I slot create_check: id  0 | task 448 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.40.218.153 I slot print_timing: id  0 | task 448 | prompt eval time =     717.34 ms /  1024 tokens (    0.70 ms per token,  1427.49 tokens per second)
+0.40.218.163 I slot print_timing: id  0 | task 448 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.40.218.164 I slot print_timing: id  0 | task 448 |       total time =     717.34 ms /  1025 tokens
+0.40.218.165 I slot print_timing: id  0 | task 448 |    graphs reused =          1
+0.40.218.210 I slot      release: id  0 | task 448 | stop processing: n_tokens = 1024, truncated = 0
+0.40.218.223 I srv  update_slots: all slots are idle
+0.40.219.833 I slot launch_slot_: id  0 | task 452 | processing task, is_child = 0
+0.40.219.847 I slot update_slots: id  0 | task 452 | Checking checkpoint with [1019, 1019] against 1023...
+0.40.236.210 W slot update_slots: id  0 | task 452 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.40.290.690 I slot print_timing: id  0 | task 452 | prompt eval time =      70.83 ms /     6 tokens (   11.81 ms per token,    84.71 tokens per second)
+0.40.290.703 I slot print_timing: id  0 | task 452 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.40.290.704 I slot print_timing: id  0 | task 452 |       total time =      70.83 ms /     7 tokens
+0.40.290.705 I slot print_timing: id  0 | task 452 |    graphs reused =          1
+0.40.290.776 I slot      release: id  0 | task 452 | stop processing: n_tokens = 1026, truncated = 0
+0.40.290.787 I srv  update_slots: all slots are idle
+0.40.293.210 I slot launch_slot_: id  0 | task 455 | processing task, is_child = 0
+0.40.293.226 W slot update_slots: id  0 | task 455 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.40.295.832 W slot update_slots: id  0 | task 455 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.40.640.270 I slot create_check: id  0 | task 455 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.41.010.690 I slot create_check: id  0 | task 455 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.41.069.538 I slot print_timing: id  0 | task 455 | prompt eval time =     776.30 ms /  1024 tokens (    0.76 ms per token,  1319.08 tokens per second)
+0.41.069.551 I slot print_timing: id  0 | task 455 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.41.069.552 I slot print_timing: id  0 | task 455 |       total time =     776.30 ms /  1025 tokens
+0.41.069.553 I slot print_timing: id  0 | task 455 |    graphs reused =          1
+0.41.069.598 I slot      release: id  0 | task 455 | stop processing: n_tokens = 1024, truncated = 0
+0.41.069.611 I srv  update_slots: all slots are idle
+0.41.073.886 I slot launch_slot_: id  0 | task 459 | processing task, is_child = 0
+0.41.073.909 I slot update_slots: id  0 | task 459 | Checking checkpoint with [1019, 1019] against 1023...
+0.41.105.409 W slot update_slots: id  0 | task 459 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.41.176.340 I slot print_timing: id  0 | task 459 | prompt eval time =     102.42 ms /    16 tokens (    6.40 ms per token,   156.22 tokens per second)
+0.41.176.352 I slot print_timing: id  0 | task 459 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.41.176.353 I slot print_timing: id  0 | task 459 |       total time =     102.42 ms /    17 tokens
+0.41.176.355 I slot print_timing: id  0 | task 459 |    graphs reused =          1
+0.41.176.403 I slot      release: id  0 | task 459 | stop processing: n_tokens = 1036, truncated = 0
+0.41.176.415 I srv  update_slots: all slots are idle
+0.41.178.019 I slot launch_slot_: id  0 | task 462 | processing task, is_child = 0
+0.41.178.039 W slot update_slots: id  0 | task 462 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.41.180.336 W slot update_slots: id  0 | task 462 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.41.297.486 I slot create_check: id  0 | task 462 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.41.334.793 I slot print_timing: id  0 | task 462 | prompt eval time =     156.74 ms /   128 tokens (    1.22 ms per token,   816.62 tokens per second)
+0.41.334.860 I slot print_timing: id  0 | task 462 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.41.334.862 I slot print_timing: id  0 | task 462 |       total time =     156.75 ms /   129 tokens
+0.41.334.863 I slot print_timing: id  0 | task 462 |    graphs reused =          1
+0.41.334.912 I slot      release: id  0 | task 462 | stop processing: n_tokens = 128, truncated = 0
+0.41.334.932 I srv  update_slots: all slots are idle
+0.41.336.211 I slot launch_slot_: id  0 | task 465 | processing task, is_child = 0
+0.41.336.227 I slot update_slots: id  0 | task 465 | Checking checkpoint with [123, 123] against 127...
+0.41.350.925 W slot update_slots: id  0 | task 465 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.41.409.686 I slot print_timing: id  0 | task 465 | prompt eval time =      73.45 ms /     6 tokens (   12.24 ms per token,    81.69 tokens per second)
+0.41.409.700 I slot print_timing: id  0 | task 465 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.41.409.702 I slot print_timing: id  0 | task 465 |       total time =      73.45 ms /     7 tokens
+0.41.409.703 I slot print_timing: id  0 | task 465 |    graphs reused =          1
+0.41.409.733 I slot      release: id  0 | task 465 | stop processing: n_tokens = 130, truncated = 0
+0.41.409.746 I srv  update_slots: all slots are idle
+0.41.411.543 I slot launch_slot_: id  0 | task 468 | processing task, is_child = 0
+0.41.411.561 W slot update_slots: id  0 | task 468 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.41.523.440 I slot create_check: id  0 | task 468 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.41.553.408 I slot print_timing: id  0 | task 468 | prompt eval time =     141.84 ms /   128 tokens (    1.11 ms per token,   902.46 tokens per second)
+0.41.553.418 I slot print_timing: id  0 | task 468 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.41.553.419 I slot print_timing: id  0 | task 468 |       total time =     141.84 ms /   129 tokens
+0.41.553.420 I slot print_timing: id  0 | task 468 |    graphs reused =          1
+0.41.553.450 I slot      release: id  0 | task 468 | stop processing: n_tokens = 128, truncated = 0
+0.41.553.462 I srv  update_slots: all slots are idle
+0.41.554.839 I slot launch_slot_: id  0 | task 471 | processing task, is_child = 0
+0.41.554.857 I slot update_slots: id  0 | task 471 | Checking checkpoint with [123, 123] against 127...
+0.41.569.672 W slot update_slots: id  0 | task 471 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.41.622.568 I slot print_timing: id  0 | task 471 | prompt eval time =      67.70 ms /     6 tokens (   11.28 ms per token,    88.63 tokens per second)
+0.41.622.583 I slot print_timing: id  0 | task 471 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.41.622.584 I slot print_timing: id  0 | task 471 |       total time =      67.70 ms /     7 tokens
+0.41.622.586 I slot print_timing: id  0 | task 471 |    graphs reused =          1
+0.41.622.616 I slot      release: id  0 | task 471 | stop processing: n_tokens = 130, truncated = 0
+0.41.622.629 I srv  update_slots: all slots are idle
+0.41.624.110 I slot launch_slot_: id  0 | task 474 | processing task, is_child = 0
+0.41.624.127 W slot update_slots: id  0 | task 474 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.41.957.471 I slot create_check: id  0 | task 474 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.42.292.960 I slot create_check: id  0 | task 474 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.42.330.526 I slot print_timing: id  0 | task 474 | prompt eval time =     706.38 ms /  1024 tokens (    0.69 ms per token,  1449.64 tokens per second)
+0.42.330.537 I slot print_timing: id  0 | task 474 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.42.330.538 I slot print_timing: id  0 | task 474 |       total time =     706.38 ms /  1025 tokens
+0.42.330.539 I slot print_timing: id  0 | task 474 |    graphs reused =          1
+0.42.330.585 I slot      release: id  0 | task 474 | stop processing: n_tokens = 1024, truncated = 0
+0.42.330.599 I srv  update_slots: all slots are idle
+0.42.333.214 I slot launch_slot_: id  0 | task 478 | processing task, is_child = 0
+0.42.333.238 I slot update_slots: id  0 | task 478 | Checking checkpoint with [1019, 1019] against 1023...
+0.42.355.718 W slot update_slots: id  0 | task 478 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.42.423.809 I slot print_timing: id  0 | task 478 | prompt eval time =      90.56 ms /    16 tokens (    5.66 ms per token,   176.68 tokens per second)
+0.42.423.822 I slot print_timing: id  0 | task 478 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.42.423.823 I slot print_timing: id  0 | task 478 |       total time =      90.56 ms /    17 tokens
+0.42.423.824 I slot print_timing: id  0 | task 478 |    graphs reused =          1
+0.42.423.872 I slot      release: id  0 | task 478 | stop processing: n_tokens = 1036, truncated = 0
+0.42.423.885 I srv  update_slots: all slots are idle
+0.42.426.146 I slot launch_slot_: id  0 | task 481 | processing task, is_child = 0
+0.42.426.169 W slot update_slots: id  0 | task 481 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.42.428.833 W slot update_slots: id  0 | task 481 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.42.774.725 I slot create_check: id  0 | task 481 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.43.119.971 I slot create_check: id  0 | task 481 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.43.159.946 I slot print_timing: id  0 | task 481 | prompt eval time =     733.77 ms /  1024 tokens (    0.72 ms per token,  1395.54 tokens per second)
+0.43.159.958 I slot print_timing: id  0 | task 481 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.43.159.960 I slot print_timing: id  0 | task 481 |       total time =     733.77 ms /  1025 tokens
+0.43.159.961 I slot print_timing: id  0 | task 481 |    graphs reused =          1
+0.43.160.049 I slot      release: id  0 | task 481 | stop processing: n_tokens = 1024, truncated = 0
+0.43.160.112 I srv  update_slots: all slots are idle
+0.43.163.071 I slot launch_slot_: id  0 | task 485 | processing task, is_child = 0
+0.43.163.092 I slot update_slots: id  0 | task 485 | Checking checkpoint with [1019, 1019] against 1023...
+0.43.188.604 W slot update_slots: id  0 | task 485 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.43.255.025 I slot print_timing: id  0 | task 485 | prompt eval time =      91.92 ms /     6 tokens (   15.32 ms per token,    65.27 tokens per second)
+0.43.255.034 I slot print_timing: id  0 | task 485 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.43.255.036 I slot print_timing: id  0 | task 485 |       total time =      91.92 ms /     7 tokens
+0.43.255.038 I slot print_timing: id  0 | task 485 |    graphs reused =          1
+0.43.255.085 I slot      release: id  0 | task 485 | stop processing: n_tokens = 1026, truncated = 0
+0.43.255.099 I srv  update_slots: all slots are idle
+0.43.257.165 I slot launch_slot_: id  0 | task 488 | processing task, is_child = 0
+0.43.257.182 W slot update_slots: id  0 | task 488 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.43.260.552 W slot update_slots: id  0 | task 488 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.43.595.393 I slot create_check: id  0 | task 488 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.43.941.835 I slot create_check: id  0 | task 488 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.43.980.402 I slot print_timing: id  0 | task 488 | prompt eval time =     721.70 ms /  1024 tokens (    0.70 ms per token,  1418.87 tokens per second)
+0.43.980.508 I slot print_timing: id  0 | task 488 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.43.980.556 I slot print_timing: id  0 | task 488 |       total time =     721.70 ms /  1025 tokens
+0.43.980.579 I slot print_timing: id  0 | task 488 |    graphs reused =          1
+0.43.981.887 I slot      release: id  0 | task 488 | stop processing: n_tokens = 1024, truncated = 0
+0.43.982.086 I srv  update_slots: all slots are idle
+0.43.982.548 I slot launch_slot_: id  0 | task 492 | processing task, is_child = 0
+0.43.982.758 I slot update_slots: id  0 | task 492 | Checking checkpoint with [1019, 1019] against 1023...
+0.44.003.301 W slot update_slots: id  0 | task 492 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.44.092.308 I slot print_timing: id  0 | task 492 | prompt eval time =     109.54 ms /    16 tokens (    6.85 ms per token,   146.06 tokens per second)
+0.44.092.323 I slot print_timing: id  0 | task 492 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.44.092.325 I slot print_timing: id  0 | task 492 |       total time =     109.54 ms /    17 tokens
+0.44.092.326 I slot print_timing: id  0 | task 492 |    graphs reused =          1
+0.44.092.378 I slot      release: id  0 | task 492 | stop processing: n_tokens = 1036, truncated = 0
+0.44.092.389 I srv  update_slots: all slots are idle
+0.44.095.235 I slot launch_slot_: id  0 | task 495 | processing task, is_child = 0
+0.44.095.255 W slot update_slots: id  0 | task 495 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.44.102.610 W slot update_slots: id  0 | task 495 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.44.239.104 I slot create_check: id  0 | task 495 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.44.282.511 I slot print_timing: id  0 | task 495 | prompt eval time =     187.24 ms /   128 tokens (    1.46 ms per token,   683.61 tokens per second)
+0.44.282.528 I slot print_timing: id  0 | task 495 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.44.282.530 I slot print_timing: id  0 | task 495 |       total time =     187.24 ms /   129 tokens
+0.44.282.531 I slot print_timing: id  0 | task 495 |    graphs reused =          1
+0.44.282.571 I slot      release: id  0 | task 495 | stop processing: n_tokens = 128, truncated = 0
+0.44.282.586 I srv  update_slots: all slots are idle
+0.44.284.340 I slot launch_slot_: id  0 | task 498 | processing task, is_child = 0
+0.44.284.360 I slot update_slots: id  0 | task 498 | Checking checkpoint with [123, 123] against 127...
+0.44.316.121 W slot update_slots: id  0 | task 498 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.44.392.619 I slot print_timing: id  0 | task 498 | prompt eval time =     108.24 ms /    16 tokens (    6.77 ms per token,   147.81 tokens per second)
+0.44.392.627 I slot print_timing: id  0 | task 498 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.44.392.629 I slot print_timing: id  0 | task 498 |       total time =     108.25 ms /    17 tokens
+0.44.392.630 I slot print_timing: id  0 | task 498 |    graphs reused =          1
+0.44.392.660 I slot      release: id  0 | task 498 | stop processing: n_tokens = 140, truncated = 0
+0.44.392.676 I srv  update_slots: all slots are idle
+0.44.395.241 I slot launch_slot_: id  0 | task 501 | processing task, is_child = 0
+0.44.395.635 W slot update_slots: id  0 | task 501 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.44.539.590 I slot create_check: id  0 | task 501 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.44.585.790 I slot print_timing: id  0 | task 501 | prompt eval time =     190.52 ms /   128 tokens (    1.49 ms per token,   671.86 tokens per second)
+0.44.585.804 I slot print_timing: id  0 | task 501 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.44.585.805 I slot print_timing: id  0 | task 501 |       total time =     190.52 ms /   129 tokens
+0.44.585.806 I slot print_timing: id  0 | task 501 |    graphs reused =          1
+0.44.585.833 I slot      release: id  0 | task 501 | stop processing: n_tokens = 128, truncated = 0
+0.44.585.845 I srv  update_slots: all slots are idle
+0.44.587.625 I slot launch_slot_: id  0 | task 504 | processing task, is_child = 0
+0.44.587.641 I slot update_slots: id  0 | task 504 | Checking checkpoint with [123, 123] against 127...
+0.44.627.827 W slot update_slots: id  0 | task 504 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.44.715.871 I slot print_timing: id  0 | task 504 | prompt eval time =     128.21 ms /    16 tokens (    8.01 ms per token,   124.79 tokens per second)
+0.44.715.957 I slot print_timing: id  0 | task 504 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.44.715.990 I slot print_timing: id  0 | task 504 |       total time =     128.22 ms /    17 tokens
+0.44.716.221 I slot print_timing: id  0 | task 504 |    graphs reused =          1
+0.44.716.255 I slot      release: id  0 | task 504 | stop processing: n_tokens = 140, truncated = 0
+0.44.716.270 I srv  update_slots: all slots are idle
+0.44.718.324 I slot launch_slot_: id  0 | task 507 | processing task, is_child = 0
+0.44.718.356 W slot update_slots: id  0 | task 507 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.44.855.317 I slot create_check: id  0 | task 507 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.44.897.027 I slot print_timing: id  0 | task 507 | prompt eval time =     178.66 ms /   128 tokens (    1.40 ms per token,   716.46 tokens per second)
+0.44.897.085 I slot print_timing: id  0 | task 507 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.44.897.120 I slot print_timing: id  0 | task 507 |       total time =     178.66 ms /   129 tokens
+0.44.897.133 I slot print_timing: id  0 | task 507 |    graphs reused =          1
+0.44.897.199 I slot      release: id  0 | task 507 | stop processing: n_tokens = 128, truncated = 0
+0.44.897.214 I srv  update_slots: all slots are idle
+0.44.899.426 I slot launch_slot_: id  0 | task 510 | processing task, is_child = 0
+0.44.899.443 I slot update_slots: id  0 | task 510 | Checking checkpoint with [123, 123] against 127...
+0.44.926.765 W slot update_slots: id  0 | task 510 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.44.992.427 I slot print_timing: id  0 | task 510 | prompt eval time =      92.97 ms /     6 tokens (   15.49 ms per token,    64.54 tokens per second)
+0.44.992.529 I slot print_timing: id  0 | task 510 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.44.992.534 I slot print_timing: id  0 | task 510 |       total time =      92.97 ms /     7 tokens
+0.44.992.535 I slot print_timing: id  0 | task 510 |    graphs reused =          1
+0.44.992.566 I slot      release: id  0 | task 510 | stop processing: n_tokens = 130, truncated = 0
+0.44.992.582 I srv  update_slots: all slots are idle
+0.44.995.440 I slot launch_slot_: id  0 | task 513 | processing task, is_child = 0
+0.44.995.461 W slot update_slots: id  0 | task 513 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.45.363.576 I slot create_check: id  0 | task 513 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.45.706.650 I slot create_check: id  0 | task 513 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.45.742.996 I slot print_timing: id  0 | task 513 | prompt eval time =     747.52 ms /  1024 tokens (    0.73 ms per token,  1369.86 tokens per second)
+0.45.743.006 I slot print_timing: id  0 | task 513 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.45.743.007 I slot print_timing: id  0 | task 513 |       total time =     747.52 ms /  1025 tokens
+0.45.743.008 I slot print_timing: id  0 | task 513 |    graphs reused =          1
+0.45.743.061 I slot      release: id  0 | task 513 | stop processing: n_tokens = 1024, truncated = 0
+0.45.743.075 I srv  update_slots: all slots are idle
+0.45.745.363 I slot launch_slot_: id  0 | task 517 | processing task, is_child = 0
+0.45.745.379 I slot update_slots: id  0 | task 517 | Checking checkpoint with [1019, 1019] against 1023...
+0.45.763.427 W slot update_slots: id  0 | task 517 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.45.817.840 I slot print_timing: id  0 | task 517 | prompt eval time =      72.45 ms /    16 tokens (    4.53 ms per token,   220.84 tokens per second)
+0.45.817.853 I slot print_timing: id  0 | task 517 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.45.817.854 I slot print_timing: id  0 | task 517 |       total time =      72.45 ms /    17 tokens
+0.45.817.855 I slot print_timing: id  0 | task 517 |    graphs reused =          1
+0.45.817.908 I slot      release: id  0 | task 517 | stop processing: n_tokens = 1036, truncated = 0
+0.45.817.919 I srv  update_slots: all slots are idle
+0.45.820.029 I slot launch_slot_: id  0 | task 520 | processing task, is_child = 0
+0.45.820.048 W slot update_slots: id  0 | task 520 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.45.822.688 W slot update_slots: id  0 | task 520 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.45.911.313 I slot create_check: id  0 | task 520 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.45.935.462 I slot print_timing: id  0 | task 520 | prompt eval time =     115.40 ms /   128 tokens (    0.90 ms per token,  1109.17 tokens per second)
+0.45.935.472 I slot print_timing: id  0 | task 520 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.45.935.473 I slot print_timing: id  0 | task 520 |       total time =     115.40 ms /   129 tokens
+0.45.935.474 I slot print_timing: id  0 | task 520 |    graphs reused =          1
+0.45.935.501 I slot      release: id  0 | task 520 | stop processing: n_tokens = 128, truncated = 0
+0.45.935.534 I srv  update_slots: all slots are idle
+0.45.937.090 I slot launch_slot_: id  0 | task 523 | processing task, is_child = 0
+0.45.937.111 I slot update_slots: id  0 | task 523 | Checking checkpoint with [123, 123] against 127...
+0.45.956.914 W slot update_slots: id  0 | task 523 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.46.003.137 I slot print_timing: id  0 | task 523 | prompt eval time =      66.02 ms /     6 tokens (   11.00 ms per token,    90.89 tokens per second)
+0.46.003.151 I slot print_timing: id  0 | task 523 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.46.003.153 I slot print_timing: id  0 | task 523 |       total time =      66.02 ms /     7 tokens
+0.46.003.154 I slot print_timing: id  0 | task 523 |    graphs reused =          1
+0.46.003.185 I slot      release: id  0 | task 523 | stop processing: n_tokens = 130, truncated = 0
+0.46.003.197 I srv  update_slots: all slots are idle
+0.46.004.924 I slot launch_slot_: id  0 | task 526 | processing task, is_child = 0
+0.46.004.948 W slot update_slots: id  0 | task 526 | erased invalidated context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.46.286.128 I slot create_check: id  0 | task 526 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.46.528.640 I slot create_check: id  0 | task 526 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.46.556.968 I slot print_timing: id  0 | task 526 | prompt eval time =     552.01 ms /  1024 tokens (    0.54 ms per token,  1855.04 tokens per second)
+0.46.556.977 I slot print_timing: id  0 | task 526 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.46.556.979 I slot print_timing: id  0 | task 526 |       total time =     552.01 ms /  1025 tokens
+0.46.556.980 I slot print_timing: id  0 | task 526 |    graphs reused =          1
+0.46.557.025 I slot      release: id  0 | task 526 | stop processing: n_tokens = 1024, truncated = 0
+0.46.557.051 I srv  update_slots: all slots are idle
+0.46.559.117 I slot launch_slot_: id  0 | task 530 | processing task, is_child = 0
+0.46.559.142 I slot update_slots: id  0 | task 530 | Checking checkpoint with [1019, 1019] against 1023...
+0.46.578.056 W slot update_slots: id  0 | task 530 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.46.623.631 I slot print_timing: id  0 | task 530 | prompt eval time =      64.47 ms /    16 tokens (    4.03 ms per token,   248.17 tokens per second)
+0.46.623.665 I slot print_timing: id  0 | task 530 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.46.623.666 I slot print_timing: id  0 | task 530 |       total time =      64.47 ms /    17 tokens
+0.46.623.668 I slot print_timing: id  0 | task 530 |    graphs reused =          1
+0.46.623.790 I slot      release: id  0 | task 530 | stop processing: n_tokens = 1036, truncated = 0
+0.46.623.809 I srv  update_slots: all slots are idle
+0.46.626.193 I slot launch_slot_: id  0 | task 533 | processing task, is_child = 0
+0.46.626.215 W slot update_slots: id  0 | task 533 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.46.632.693 W slot update_slots: id  0 | task 533 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.46.918.606 I slot create_check: id  0 | task 533 | created context checkpoint 1 of 32 (pos_min = 507, pos_max = 507, n_tokens = 508, size = 50.251 MiB)
+0.47.210.675 I slot create_check: id  0 | task 533 | created context checkpoint 2 of 32 (pos_min = 1019, pos_max = 1019, n_tokens = 1020, size = 50.251 MiB)
+0.47.244.640 I slot print_timing: id  0 | task 533 | prompt eval time =     618.41 ms /  1024 tokens (    0.60 ms per token,  1655.85 tokens per second)
+0.47.244.650 I slot print_timing: id  0 | task 533 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.47.244.651 I slot print_timing: id  0 | task 533 |       total time =     618.41 ms /  1025 tokens
+0.47.244.652 I slot print_timing: id  0 | task 533 |    graphs reused =          1
+0.47.244.703 I slot      release: id  0 | task 533 | stop processing: n_tokens = 1024, truncated = 0
+0.47.244.717 I srv  update_slots: all slots are idle
+0.47.247.137 I slot launch_slot_: id  0 | task 537 | processing task, is_child = 0
+0.47.247.152 I slot update_slots: id  0 | task 537 | Checking checkpoint with [1019, 1019] against 1023...
+0.47.273.080 W slot update_slots: id  0 | task 537 | restored context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_past = 1020, size = 50.251 MiB)
+0.47.339.226 I slot print_timing: id  0 | task 537 | prompt eval time =      92.06 ms /     6 tokens (   15.34 ms per token,    65.18 tokens per second)
+0.47.339.234 I slot print_timing: id  0 | task 537 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.47.339.236 I slot print_timing: id  0 | task 537 |       total time =      92.06 ms /     7 tokens
+0.47.339.237 I slot print_timing: id  0 | task 537 |    graphs reused =          1
+0.47.339.284 I slot      release: id  0 | task 537 | stop processing: n_tokens = 1026, truncated = 0
+0.47.339.297 I srv  update_slots: all slots are idle
+0.47.340.764 I slot launch_slot_: id  0 | task 540 | processing task, is_child = 0
+0.47.340.784 W slot update_slots: id  0 | task 540 | erased invalidated context checkpoint (pos_min = 507, pos_max = 507, n_tokens = 508, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.47.347.756 W slot update_slots: id  0 | task 540 | erased invalidated context checkpoint (pos_min = 1019, pos_max = 1019, n_tokens = 1020, n_swa = 0, pos_next = 0, size = 50.251 MiB)
+0.47.447.838 I slot create_check: id  0 | task 540 | created context checkpoint 1 of 32 (pos_min = 123, pos_max = 123, n_tokens = 124, size = 50.251 MiB)
+0.47.472.817 I slot print_timing: id  0 | task 540 | prompt eval time =     132.02 ms /   128 tokens (    1.03 ms per token,   969.54 tokens per second)
+0.47.472.835 I slot print_timing: id  0 | task 540 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.47.472.837 I slot print_timing: id  0 | task 540 |       total time =     132.02 ms /   129 tokens
+0.47.472.838 I slot print_timing: id  0 | task 540 |    graphs reused =          1
+0.47.472.875 I slot      release: id  0 | task 540 | stop processing: n_tokens = 128, truncated = 0
+0.47.472.888 I srv  update_slots: all slots are idle
+0.47.474.690 I slot launch_slot_: id  0 | task 543 | processing task, is_child = 0
+0.47.474.707 I slot update_slots: id  0 | task 543 | Checking checkpoint with [123, 123] against 127...
+0.47.493.850 W slot update_slots: id  0 | task 543 | restored context checkpoint (pos_min = 123, pos_max = 123, n_tokens = 124, n_past = 124, size = 50.251 MiB)
+0.47.540.176 I slot print_timing: id  0 | task 543 | prompt eval time =      65.46 ms /    16 tokens (    4.09 ms per token,   244.44 tokens per second)
+0.47.540.191 I slot print_timing: id  0 | task 543 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.47.540.192 I slot print_timing: id  0 | task 543 |       total time =      65.46 ms /    17 tokens
+0.47.540.193 I slot print_timing: id  0 | task 543 |    graphs reused =          1
+0.47.540.232 I slot      release: id  0 | task 543 | stop processing: n_tokens = 140, truncated = 0
+0.47.540.244 I srv  update_slots: all slots are idle

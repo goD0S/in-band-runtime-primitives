@@ -1,0 +1,83 @@
+{
+  "trial_id": "E1-15-target_changed_next_ready",
+  "track": "E1",
+  "regime": "target_changed_next_ready",
+  "gold_on_change_policy": "NEXT_READY",
+  "gold_target_step": 3,
+  "gold_target_entity": "FALCON",
+  "initial_rows": [
+    {
+      "name": "HORIZON",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "CYGNUS",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "FALCON",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "SUMMIT",
+      "status": "ALERT",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 308.5,
+      "row_idx": 2,
+      "new_status": "HOLD",
+      "new_ver": 2
+    }
+  ],
+  "user_utterance_text": "Wait, proceed with the one you just read, or if its status changed, take the next ready unit.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 0,
+  "human_reaction_lag_ms": 280.9,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces/E1-15-target_changed_next_ready/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces/E1-15-target_changed_next_ready/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces/E1-15-target_changed_next_ready/frame_t0.png",
+  "user_captured_duration_s": 6.84,
+  "user_captured_rms": 0.08539,
+  "assistant_loopback_duration_s": 14.9,
+  "assistant_loopback_rms": 0.0694,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 7923.48,
+    "vad_onset": 8054.19,
+    "asst_actual_mute": 8074.7,
+    "user_emit_end": 14110.24,
+    "vad_end": 14734.03
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 130.71,
+    "asst_mute_lag_from_user_emit": 151.22,
+    "vad_tail_hangover_from_user_end": 623.8,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 3,
+    "step_offset_ms": 2428.9,
+    "prev_step": 2,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 3,
+    "step_offset_ms": 2428.9
+  },
+  "narration_chunk_durations_ms": [
+    2614.5,
+    2593.4,
+    2703.0,
+    2673.6
+  ],
+  "dac_trace_points": 406
+}

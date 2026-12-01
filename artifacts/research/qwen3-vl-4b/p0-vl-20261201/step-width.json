@@ -1,0 +1,9 @@
+{
+  "step_width_ms_p50": 38.427,
+  "p10": 28.27,
+  "p90": 77.559,
+  "n_records": 480,
+  "prefill_ms_p50": 28.053,
+  "source": "E:/rtp-qwen3-vl4b-migration-20261201/p1-eval/runs.jsonl timings_ms.generate / counts.sampled",
+  "model": "clean-marker-p1-Q4_K_M + lora-f16, RTX 3070, n_ctx 1024"
+}

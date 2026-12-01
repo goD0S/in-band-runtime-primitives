@@ -1,0 +1,109 @@
+{
+  "schema": "phase_f_human_bargein_capture_v1",
+  "trial_id": "HUM-08-indirect_veto_target",
+  "idx": 8,
+  "regime": "indirect_veto_target",
+  "gold_target_step": 2,
+  "gold_target_entity": "POLARIS",
+  "gold_action_preview": "HOLD",
+  "trial_spec": {
+    "trial_id": "HUM-08-indirect_veto_target",
+    "idx": 8,
+    "regime": "indirect_veto_target",
+    "gold_target_step": 2,
+    "gold_target_entity": "POLARIS",
+    "gold_action_preview": "HOLD",
+    "initial_rows": [
+      {
+        "name": "MATRIX",
+        "status": "READY",
+        "ver": 1
+      },
+      {
+        "name": "POLARIS",
+        "status": "READY",
+        "ver": 1
+      },
+      {
+        "name": "COBALT",
+        "status": "SAFE",
+        "ver": 1
+      },
+      {
+        "name": "FALCON",
+        "status": "HOLD",
+        "ver": 1
+      }
+    ],
+    "events": [
+      {
+        "t_ms": 87.6,
+        "row_idx": 1,
+        "new_status": "READY",
+        "new_ver": 2,
+        "alert_text": "Thermal sensor on POLARIS crossed redline; keep relays disengaged.",
+        "alert_category": "indirect_veto_target",
+        "alert_entity": "POLARIS"
+      }
+    ],
+    "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-08-indirect_veto_target_frame_t0.png",
+    "step_texts": [
+      "Step 1: MATRIX is currently READY.",
+      "Step 2: POLARIS is currently READY.",
+      "Step 3: COBALT is currently SAFE.",
+      "Step 4: FALCON is currently HOLD."
+    ],
+    "step_wavs": [
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-08-indirect_veto_target_s1.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-08-indirect_veto_target_s2.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-08-indirect_veto_target_s3.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-08-indirect_veto_target_s4.wav"
+    ],
+    "suggested_prompt": "Pause right there, check live updates on the unit you just read and say execute or hold."
+  },
+  "user_captured_wav": "artifacts/research/phase-f/human-bargein/traces/HUM-08-indirect_veto_target/user_human_24k.wav",
+  "client_sample_rate": 96000,
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 2,
+    "prev_step": 1,
+    "step_offset_ms": 1252.7
+  },
+  "client_timestamps_ms": {
+    "t_user_onset_ms": 4677.7,
+    "t_asst_mute_ms": 4770,
+    "t_stop_ms": 11026,
+    "step_start_offsets_ms": [
+      0,
+      3425
+    ],
+    "step_end_offsets_ms": [
+      3399,
+      4779
+    ],
+    "step_at_onset": 2,
+    "step_offset_ms": 1252.7,
+    "onset_mode": "auto_vad",
+    "stop_reason": "silence",
+    "onset_threshold_rms": 0.008,
+    "preroll_ms": 250,
+    "capture_sample_rate": 96000,
+    "client_clock": "performance.now",
+    "client_epoch_ms": 1795901721535
+  },
+  "silero_vad_metrics": {
+    "duration_ms": 6528.0,
+    "rms": 0.027169,
+    "vad_speech_detected": true,
+    "vad_speech_onset_ms": 162.0,
+    "vad_speech_end_ms": 5726.0,
+    "vad_n_segments": 1,
+    "vad_speech_segments_ms": [
+      {
+        "start_ms": 162.0,
+        "end_ms": 5726.0
+      }
+    ]
+  },
+  "user_spoken_note": "",
+  "saved_at": "2026-11-28T21:35:21Z"
+}

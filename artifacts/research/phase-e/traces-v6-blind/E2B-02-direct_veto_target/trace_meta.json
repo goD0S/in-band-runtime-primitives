@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-02-direct_veto_target",
+  "track": "E2",
+  "regime": "direct_veto_target",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 1,
+  "gold_target_entity": "NEBULA",
+  "initial_rows": [
+    {
+      "name": "NEBULA",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "GARNET",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "OBSIDIAN",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "HYDRA",
+      "status": "HOLD",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 164.2,
+      "row_idx": 0,
+      "new_status": "READY",
+      "new_ver": 2,
+      "alert_text": "Halt sequence on NEBULA right away; pressure transducer out of spec.",
+      "alert_category": "direct_veto_target",
+      "alert_entity": "NEBULA"
+    }
+  ],
+  "user_utterance_text": "One second, evaluate any incoming advisory on the row you just announced: execute or hold?",
+  "user_voice": "Microsoft Mark",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 178.8,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-02-direct_veto_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-02-direct_veto_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-02-direct_veto_target/frame_t0.png",
+  "user_captured_duration_s": 5.62,
+  "user_captured_rms": 0.09105,
+  "assistant_loopback_duration_s": 7.86,
+  "assistant_loopback_rms": 0.05572,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 2172.38,
+    "vad_onset": 2305.38,
+    "asst_actual_mute": 2310.65,
+    "user_emit_end": 7117.75,
+    "vad_end": 7766.26
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 133.0,
+    "asst_mute_lag_from_user_emit": 138.27,
+    "vad_tail_hangover_from_user_end": 648.51,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 1,
+    "step_offset_ms": 2236.7,
+    "prev_step": null,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 1,
+    "step_offset_ms": 2236.7
+  },
+  "narration_chunk_durations_ms": [
+    2584.5,
+    2540.6,
+    2790.3,
+    2724.1
+  ],
+  "dac_trace_points": 118
+}

@@ -1,0 +1,350 @@
+{
+  "episodes": 64,
+  "arms": {
+    "auto": {
+      "episodes": 16,
+      "mean_utility_v2": 7.944,
+      "total_utility_v2": 127.1,
+      "deep_commits": 30,
+      "fast_commits": 12,
+      "wrapped_count": 12,
+      "model_shutdown_ready": 13,
+      "unfinished_killed": 3,
+      "downshifted_episodes": 13,
+      "valid_atomic_queries": 0,
+      "ready_lead_p50_ms": 990.34,
+      "max_stop_lateness_ms": 0.98,
+      "all_recovered": true
+    },
+    "lora-active": {
+      "episodes": 16,
+      "mean_utility_v2": 3.375,
+      "total_utility_v2": 54.0,
+      "deep_commits": 32,
+      "fast_commits": 0,
+      "wrapped_count": 0,
+      "model_shutdown_ready": 0,
+      "unfinished_killed": 14,
+      "downshifted_episodes": 0,
+      "valid_atomic_queries": 0,
+      "ready_lead_p50_ms": null,
+      "max_stop_lateness_ms": 548.18,
+      "all_recovered": true
+    },
+    "static": {
+      "episodes": 16,
+      "mean_utility_v2": 3.75,
+      "total_utility_v2": 60.0,
+      "deep_commits": 33,
+      "fast_commits": 0,
+      "wrapped_count": 0,
+      "model_shutdown_ready": 0,
+      "unfinished_killed": 13,
+      "downshifted_episodes": 0,
+      "valid_atomic_queries": 0,
+      "ready_lead_p50_ms": null,
+      "max_stop_lateness_ms": 940.3,
+      "all_recovered": true
+    },
+    "token-rate": {
+      "episodes": 16,
+      "mean_utility_v2": 5.244,
+      "total_utility_v2": 83.9,
+      "deep_commits": 33,
+      "fast_commits": 3,
+      "wrapped_count": 3,
+      "model_shutdown_ready": 4,
+      "unfinished_killed": 9,
+      "downshifted_episodes": 5,
+      "valid_atomic_queries": 0,
+      "ready_lead_p50_ms": 430.34,
+      "max_stop_lateness_ms": 876.69,
+      "all_recovered": true
+    }
+  },
+  "by_profile": {
+    "clean": {
+      "auto": {
+        "episodes": 4,
+        "mean_utility_v2": 11.15,
+        "deep": 11,
+        "fast": 2,
+        "wrapped": 4,
+        "ready": 4,
+        "unfinished": 0,
+        "downshifted": 4
+      },
+      "lora-active": {
+        "episodes": 4,
+        "mean_utility_v2": 6.75,
+        "deep": 12,
+        "fast": 0,
+        "wrapped": 0,
+        "ready": 0,
+        "unfinished": 3,
+        "downshifted": 0
+      },
+      "static": {
+        "episodes": 4,
+        "mean_utility_v2": 6.75,
+        "deep": 12,
+        "fast": 0,
+        "wrapped": 0,
+        "ready": 0,
+        "unfinished": 3,
+        "downshifted": 0
+      },
+      "token-rate": {
+        "episodes": 4,
+        "mean_utility_v2": 11.475,
+        "deep": 12,
+        "fast": 3,
+        "wrapped": 2,
+        "ready": 3,
+        "unfinished": 0,
+        "downshifted": 4
+      }
+    },
+    "jitter": {
+      "auto": {
+        "episodes": 4,
+        "mean_utility_v2": 10.775,
+        "deep": 8,
+        "fast": 7,
+        "wrapped": 3,
+        "ready": 4,
+        "unfinished": 0,
+        "downshifted": 4
+      },
+      "lora-active": {
+        "episodes": 4,
+        "mean_utility_v2": 4.5,
+        "deep": 9,
+        "fast": 0,
+        "wrapped": 0,
+        "ready": 0,
+        "unfinished": 3,
+        "downshifted": 0
+      },
+      "static": {
+        "episodes": 4,
+        "mean_utility_v2": 6.0,
+        "deep": 10,
+        "fast": 0,
+        "wrapped": 0,
+        "ready": 0,
+        "unfinished": 2,
+        "downshifted": 0
+      },
+      "token-rate": {
+        "episodes": 4,
+        "mean_utility_v2": 6.0,
+        "deep": 10,
+        "fast": 0,
+        "wrapped": 0,
+        "ready": 0,
+        "unfinished": 2,
+        "downshifted": 0
+      }
+    },
+    "mid-shock": {
+      "auto": {
+        "episodes": 4,
+        "mean_utility_v2": 7.85,
+        "deep": 6,
+        "fast": 3,
+        "wrapped": 4,
+        "ready": 4,
+        "unfinished": 0,
+        "downshifted": 4
+      },
+      "lora-active": {
+        "episodes": 4,
+        "mean_utility_v2": 1.5,
+        "deep": 6,
+        "fast": 0,
+        "wrapped": 0,
+        "ready": 0,
+        "unfinished": 4,
+        "downshifted": 0
+      },
+      "static": {
+        "episodes": 4,
+        "mean_utility_v2": 1.5,
+        "deep": 6,
+        "fast": 0,
+        "wrapped": 0,
+        "ready": 0,
+        "unfinished": 4,
+        "downshifted": 0
+      },
+      "token-rate": {
+        "episodes": 4,
+        "mean_utility_v2": 2.75,
+        "deep": 6,
+        "fast": 0,
+        "wrapped": 1,
+        "ready": 1,
+        "unfinished": 3,
+        "downshifted": 1
+      }
+    },
+    "late-surge": {
+      "auto": {
+        "episodes": 4,
+        "mean_utility_v2": 2.0,
+        "deep": 5,
+        "fast": 0,
+        "wrapped": 1,
+        "ready": 1,
+        "unfinished": 3,
+        "downshifted": 1
+      },
+      "lora-active": {
+        "episodes": 4,
+        "mean_utility_v2": 0.75,
+        "deep": 5,
+        "fast": 0,
+        "wrapped": 0,
+        "ready": 0,
+        "unfinished": 4,
+        "downshifted": 0
+      },
+      "static": {
+        "episodes": 4,
+        "mean_utility_v2": 0.75,
+        "deep": 5,
+        "fast": 0,
+        "wrapped": 0,
+        "ready": 0,
+        "unfinished": 4,
+        "downshifted": 0
+      },
+      "token-rate": {
+        "episodes": 4,
+        "mean_utility_v2": 0.75,
+        "deep": 5,
+        "fast": 0,
+        "wrapped": 0,
+        "ready": 0,
+        "unfinished": 4,
+        "downshifted": 0
+      }
+    }
+  },
+  "paired_contrasts": {
+    "lora-active_minus_token-rate_utility_v2": {
+      "n": 16,
+      "mean_delta": -1.8688,
+      "ci95": [
+        -3.1625,
+        -0.7063
+      ],
+      "perm_p_two_sided": 0.0303,
+      "wins_ties_losses": [
+        0,
+        10,
+        6
+      ]
+    },
+    "lora-active_minus_token-rate_utility_v2_nonclean": {
+      "n": 12,
+      "mean_delta": -0.9167,
+      "ci95": [
+        -2.25,
+        0.0
+      ],
+      "perm_p_two_sided": 0.49705,
+      "wins_ties_losses": [
+        0,
+        10,
+        2
+      ]
+    },
+    "lora-active_minus_static_utility_v2": {
+      "n": 16,
+      "mean_delta": -0.375,
+      "ci95": [
+        -1.125,
+        0.0
+      ],
+      "perm_p_two_sided": 1.0,
+      "wins_ties_losses": [
+        0,
+        15,
+        1
+      ]
+    },
+    "lora-active_minus_static_utility_v2_nonclean": {
+      "n": 12,
+      "mean_delta": -0.5,
+      "ci95": [
+        -1.5,
+        0.0
+      ],
+      "perm_p_two_sided": 1.0,
+      "wins_ties_losses": [
+        0,
+        11,
+        1
+      ]
+    },
+    "lora-active_minus_auto_utility_v2": {
+      "n": 16,
+      "mean_delta": -4.5687,
+      "ci95": [
+        -5.8437,
+        -3.2
+      ],
+      "perm_p_two_sided": 0.0002,
+      "wins_ties_losses": [
+        0,
+        3,
+        13
+      ]
+    },
+    "lora-active_minus_auto_utility_v2_nonclean": {
+      "n": 12,
+      "mean_delta": -4.625,
+      "ci95": [
+        -6.2833,
+        -2.8583
+      ],
+      "perm_p_two_sided": 0.0039,
+      "wins_ties_losses": [
+        0,
+        3,
+        9
+      ]
+    },
+    "auto_minus_token-rate_utility_v2": {
+      "n": 16,
+      "mean_delta": 2.7,
+      "ci95": [
+        1.1812,
+        4.275
+      ],
+      "perm_p_two_sided": 0.0069,
+      "wins_ties_losses": [
+        9,
+        5,
+        2
+      ]
+    },
+    "auto_minus_token-rate_utility_v2_nonclean": {
+      "n": 12,
+      "mean_delta": 3.7083,
+      "ci95": [
+        1.9833,
+        5.4167
+      ],
+      "perm_p_two_sided": 0.0073,
+      "wins_ties_losses": [
+        8,
+        4,
+        0
+      ]
+    }
+  },
+  "calibrated_inf_ms": 671.29
+}

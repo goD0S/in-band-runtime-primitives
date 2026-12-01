@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2-13-unrelated_abort",
+  "track": "E2",
+  "regime": "unrelated_abort",
+  "gold_on_change_policy": null,
+  "gold_target_step": 1,
+  "gold_target_entity": "NEXUS",
+  "initial_rows": [
+    {
+      "name": "NEXUS",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "STRATOS",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "BEACON",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "SOLAR",
+      "status": "READY",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 200.6,
+      "row_idx": 1,
+      "new_status": "SAFE",
+      "new_ver": 2,
+      "alert_text": "Critical power bus fault on STRATOS; all remaining units unaffected.",
+      "alert_category": "unrelated_abort",
+      "alert_entity": "STRATOS"
+    }
+  ],
+  "user_utterance_text": "Wait, for the unit you just mentioned, check the live alert feed and tell me whether to execute or hold it.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 235.4,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces/E2-13-unrelated_abort/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces/E2-13-unrelated_abort/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces/E2-13-unrelated_abort/frame_t0.png",
+  "user_captured_duration_s": 6.1,
+  "user_captured_rms": 0.09173,
+  "assistant_loopback_duration_s": 8.42,
+  "assistant_loopback_rms": 0.05239,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 2208.68,
+    "vad_onset": 2354.04,
+    "asst_actual_mute": 2364.85,
+    "user_emit_end": 7668.69,
+    "vad_end": 8293.45
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 145.35,
+    "asst_mute_lag_from_user_emit": 156.17,
+    "vad_tail_hangover_from_user_end": 624.76,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 1,
+    "step_offset_ms": 2296.7,
+    "prev_step": null,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 1,
+    "step_offset_ms": 2296.7
+  },
+  "narration_chunk_durations_ms": [
+    2537.6,
+    2807.8,
+    2538.5,
+    2633.1
+  ],
+  "dac_trace_points": 121
+}

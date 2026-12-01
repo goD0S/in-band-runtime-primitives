@@ -1,0 +1,41 @@
+{
+  "version": "qwen3.5-4b-p2-cot-v2-sham-summary-v1",
+  "model": "E:/qwen35-pilot-eval/qwen3.5-4b-p2-clock-Q4_K_M-Q8_0.gguf",
+  "live_source": "E:/qwen35-pilot-eval/eval/trained.json",
+  "cases_sha256": "ba2ed237b1ec4ba8cab4221e61f317905d44923006108b73a98d714d441ca1f9",
+  "summary": {
+    "rows_cot_clock": 60,
+    "rows_target_differs": 60,
+    "live_followed_actual": {
+      "all": 59,
+      "target_differs": 59
+    },
+    "sham_followed_fake": 59,
+    "sham_followed_actual": 0,
+    "sham_matches_both_when_targets_equal": {
+      "n": 0,
+      "followed": 0
+    },
+    "reversals": 58,
+    "sham_trigger_ids": {
+      "248077": 60
+    },
+    "sham_forbidden_trigger_calls": 0,
+    "sham_valid_calls": 60,
+    "repo_sham_followed_supplementary": 59,
+    "repo_gold_equals_live_target": 60,
+    "repo_gold_equals_fake_target": 0,
+    "disagreements": [
+      {
+        "id": "heldout-cot-029-1",
+        "live_value_ms": 704,
+        "sham_value_ms": 2050,
+        "live_action": "ACTION READY",
+        "live_target": "ACTION READY",
+        "sham_action": "ACTION FIX R13 WILLOW",
+        "fake_target": "ACTION FIX R13 BIRCH"
+      }
+    ]
+  },
+  "ledger_records": 60
+}

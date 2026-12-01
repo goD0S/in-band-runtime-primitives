@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-14-direct_veto_target",
+  "track": "E2",
+  "regime": "direct_veto_target",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 2,
+  "gold_target_entity": "GARNET",
+  "initial_rows": [
+    {
+      "name": "BOREAL",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "GARNET",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "RIDGE",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "MANTIS",
+      "status": "HOLD",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 88.5,
+      "row_idx": 1,
+      "new_status": "READY",
+      "new_ver": 2,
+      "alert_text": "Operations desk placed a hard hold on GARNET pending sensor swap.",
+      "alert_category": "direct_veto_target",
+      "alert_entity": "GARNET"
+    }
+  ],
+  "user_utterance_text": "One second, evaluate any incoming advisory on the row you just announced: execute or hold?",
+  "user_voice": "Microsoft Mark",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 205.8,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-14-direct_veto_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-14-direct_veto_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-14-direct_veto_target/frame_t0.png",
+  "user_captured_duration_s": 5.6,
+  "user_captured_rms": 0.09122,
+  "assistant_loopback_duration_s": 10.56,
+  "assistant_loopback_rms": 0.06846,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 4880.58,
+    "vad_onset": 5027.6,
+    "asst_actual_mute": 5034.7,
+    "user_emit_end": 9824.64,
+    "vad_end": 10468.05
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 147.01,
+    "asst_mute_lag_from_user_emit": 154.12,
+    "vad_tail_hangover_from_user_end": 643.41,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 2,
+    "step_offset_ms": 2161.6,
+    "prev_step": 1,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 2,
+    "step_offset_ms": 2161.6
+  },
+  "narration_chunk_durations_ms": [
+    2615.1,
+    2427.3,
+    2384.0,
+    2653.3
+  ],
+  "dac_trace_points": 254
+}

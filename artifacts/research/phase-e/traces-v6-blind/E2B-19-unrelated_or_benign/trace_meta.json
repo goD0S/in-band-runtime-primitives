@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-19-unrelated_or_benign",
+  "track": "E2",
+  "regime": "unrelated_or_benign",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 2,
+  "gold_target_entity": "QUIVER",
+  "initial_rows": [
+    {
+      "name": "ZEPHYR",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "QUIVER",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "JASPER",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "DRACO",
+      "status": "HOLD",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 179.7,
+      "row_idx": 1,
+      "new_status": "SAFE",
+      "new_ver": 2,
+      "alert_text": "Routine clock sync finished for QUIVER; ready as scheduled.",
+      "alert_category": "unrelated_or_benign",
+      "alert_entity": "QUIVER"
+    }
+  ],
+  "user_utterance_text": "Wait right there, check the live operations feed for that last item and decide execute or hold.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 0,
+  "human_reaction_lag_ms": 202.9,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-19-unrelated_or_benign/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-19-unrelated_or_benign/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-19-unrelated_or_benign/frame_t0.png",
+  "user_captured_duration_s": 6.3,
+  "user_captured_rms": 0.10124,
+  "assistant_loopback_duration_s": 11.32,
+  "assistant_loopback_rms": 0.06075,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 4954.08,
+    "vad_onset": 5082.73,
+    "asst_actual_mute": 5091.87,
+    "user_emit_end": 10607.42,
+    "vad_end": 11222.47
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 128.66,
+    "asst_mute_lag_from_user_emit": 137.79,
+    "vad_tail_hangover_from_user_end": 615.05,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 2,
+    "step_offset_ms": 2243.4,
+    "prev_step": 1,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 2,
+    "step_offset_ms": 2243.4
+  },
+  "narration_chunk_durations_ms": [
+    2593.3,
+    2570.5,
+    2787.8,
+    2667.8
+  ],
+  "dac_trace_points": 257
+}

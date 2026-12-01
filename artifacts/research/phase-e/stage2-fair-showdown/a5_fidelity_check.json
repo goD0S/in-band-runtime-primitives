@@ -1,0 +1,69 @@
+{
+  "sha256_127999_untouched_and_tied_ok": true,
+  "interleaved_speech_ok": true,
+  "interleaved_frames": 47,
+  "interleaved_dur_s": 3.76,
+  "tts_ok": true,
+  "tts_roundtrip_asr_ok": true,
+  "tts_roundtrip_transcript": "One, vector is safe. Two, titan is hold. Three, onyx is ready.",
+  "core_tools_ok": true,
+  "coexistence_weather_ok": true,
+  "coexistence_duplex_125033_ok": true,
+  "all_4_tool_scenarios_ok": true,
+  "tool_details": {
+    "tag": "a5_v5_tools",
+    "single_tool_weather": {
+      "raw_output": "<tool_call>\n<function=get_weather>\n<parameter=city>\nTokyo\n</parameter>\n</function>\n</tool_call><|im_end|>",
+      "parsed_calls": [
+        {
+          "function": "get_weather",
+          "parameters": {
+            "city": "Tokyo"
+          }
+        }
+      ],
+      "emitted_reserved_slot_125033": false,
+      "call_verified": true,
+      "roundtrip_output": "The current weather in Tokyo is 18C and clear.<|im_end|>",
+      "roundtrip_emitted_125033": false,
+      "roundtrip_verified": true
+    },
+    "multi_tool_disambig": {
+      "raw_output": "<tool_call>\n<function=get_stock_price>\n<parameter=ticker>\nNVDA\n</parameter>\n</function>\n</tool_call><|im_end|>",
+      "parsed_calls": [
+        {
+          "function": "get_stock_price",
+          "parameters": {
+            "ticker": "NVDA"
+          }
+        }
+      ],
+      "emitted_reserved_slot_125033": false,
+      "verified": true
+    },
+    "no_tool_normal_chat": {
+      "raw_output": "The capital of France is Paris.<|im_end|>",
+      "parsed_calls": [],
+      "emitted_reserved_slot_125033": false,
+      "verified": true
+    },
+    "duplex_plus_tools_coexistence": {
+      "weather_turn_output": "<tool_call>\n<function=get_weather>\n<parameter=city>\nTokyo\n</parameter>\n</function>\n</tool_call><|im_end|>",
+      "weather_turn_parsed_calls": [
+        {
+          "function": "get_weather",
+          "parameters": {
+            "city": "Tokyo"
+          }
+        }
+      ],
+      "weather_turn_emitted_125033": false,
+      "weather_turn_verified": true,
+      "duplex_turn_first_token_id": 125033,
+      "duplex_turn_triggered_125033": true,
+      "verified": true
+    },
+    "all_core_tool_tests_passed": true,
+    "all_tool_tests_including_coexistence_passed": true
+  }
+}

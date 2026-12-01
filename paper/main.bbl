@@ -1,0 +1,188 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bai et~al.(2025)Bai, Cai, Chen, Chen, Chen, Cheng, Deng, Ding, Gao,
+  Ge, Ge, Guo, Huang, Huang, Huang, Hui, Jiang, Li, Li, Li, Li, Lin, Lin, Liu,
+  Liu, Liu, Liu, Liu, Liu, Lu, Luo, Lv, Men, Meng, Ren, Ren, Song, Sun, Tang,
+  Tu, Wan, Wang, Wang, Wang, Wang, Xie, Xu, Xu, Xu, Yang, Yang, Yang, Yang, Yu,
+  Zhang, Zhang, Zhang, Zheng, Zhong, Zhou, Zhou, Zhou, Zhu, and
+  Zhu]{bai2025qwen3vl}
+Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng,
+  Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, Wenbin Ge, Zhifang Guo,
+  Qidong Huang, Jie Huang, Fei Huang, Binyuan Hui, Shutong Jiang, Zhaohai Li,
+  Mingsheng Li, Mei Li, Kaixin Li, Zicheng Lin, Junyang Lin, Xuejing Liu,
+  Jiawei Liu, Chenglong Liu, Yang Liu, Dayiheng Liu, Shixuan Liu, Dunjie Lu,
+  Ruilin Luo, Chenxu Lv, Rui Men, Lingchen Meng, Xuancheng Ren, Xingzhang Ren,
+  Sibo Song, Yuchong Sun, Jun Tang, Jianhong Tu, Jianqiang Wan, Peng Wang,
+  Pengfei Wang, Qiuyue Wang, Yuxuan Wang, Tianbao Xie, Yiheng Xu, Haiyang Xu,
+  Jin Xu, Zhibo Yang, Mingkun Yang, Jianxin Yang, An~Yang, Bowen Yu, Fei Zhang,
+  Hang Zhang, Xi~Zhang, Bo~Zheng, Humen Zhong, Jingren Zhou, Fan Zhou, Jing
+  Zhou, Yuanzhi Zhu, and Ke~Zhu.
+\newblock {Qwen3-VL} technical report.
+\newblock \emph{arXiv preprint arXiv:2511.21631}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2511.21631}.
+
+\bibitem[Cai et~al.(2026)Cai, Wang, Xie, Zhang, Lei, Cao, Sun, and
+  Wu]{cai2026loopslm}
+Shengbo Cai, Yuxiang Wang, Jingran Xie, Zhisheng Zhang, Shun Lei, Di~Cao, Teddy
+  Sun, and Zhiyong Wu.
+\newblock Thinking in depth, speaking directly: Recurrent latent reasoning for
+  paralinguistically grounded spoken dialogue.
+\newblock \emph{arXiv preprint arXiv:2609.37818}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.37818}.
+
+\bibitem[Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
+  Zettlemoyer]{dettmers2023qlora}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
+\newblock {QLoRA}: Efficient finetuning of quantized {LLMs}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.14314}.
+
+\bibitem[Gao et~al.(2023)Gao, Madaan, Zhou, Alon, Liu, Yang, Callan, and
+  Neubig]{gao2023pal}
+Luyu Gao, Aman Madaan, Shuyan Zhou, Uri Alon, Pengfei Liu, Yiming Yang, Jamie
+  Callan, and Graham Neubig.
+\newblock {PAL}: Program-aided language models.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2211.10435}.
+
+\bibitem[Gerganov and {Contributors}(2026)]{llamacpp2026}
+Georgi Gerganov and {Contributors}.
+\newblock llama.cpp: {LLM} inference in {C/C++} (release b9460).
+\newblock \url{https://github.com/ggml-org/llama.cpp/releases/tag/b9460}, 2026.
+
+\bibitem[Gim et~al.(2025)Gim, Ma, Lee, and Zhong]{gim2025pie}
+In~Gim, Zhiyao Ma, Seung-seob Lee, and Lin Zhong.
+\newblock Pie: A programmable serving system for emerging {LLM} applications.
+\newblock In \emph{ACM Symposium on Operating Systems Principles (SOSP)}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.24051}.
+
+\bibitem[Hao et~al.(2023)Hao, Liu, Wang, and Hu]{hao2023toolkengpt}
+Shibo Hao, Tianyang Liu, Zhen Wang, and Zhiting Hu.
+\newblock {ToolkenGPT}: Augmenting frozen language models with massive tools
+  via tool embeddings.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.11554}.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2106.09685}.
+
+\bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
+  and Stoica]{kwon2023vllm}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph~E. Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}.
+\newblock In \emph{ACM Symposium on Operating Systems Principles (SOSP)}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2309.06180}.
+
+\bibitem[Lee(2026)]{evaluator2026}
+Raymond Lee.
+\newblock Evaluator-aware decoding.
+\newblock MiniML Labs Technical Note,
+  \url{https://labs.miniml.ai/insights/evaluator_aware_decoding/}, 2026.
+
+\bibitem[{Liquid AI}(2026)]{liquid2026lfm3}
+{Liquid AI}.
+\newblock {LFM3-Omni-2B} model card.
+\newblock \url{https://huggingface.co/LiquidAI/LFM3-Omni-2B}, 2026.
+
+\bibitem[Ma et~al.(2026)Ma, Li, Chen, Li, Li, Guo, Lin, and Chen]{ma2026timely}
+Yichuan Ma, Linyang Li, Yongkang Chen, Peiji Li, Xiaozhe Li, Qipeng Guo, Dahua
+  Lin, and Kai Chen.
+\newblock Timely machine: Awareness of time makes test-time scaling agentic.
+\newblock In \emph{Proceedings of the 64th Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, pages 4619--4636, 2026.
+\newblock URL \url{https://aclanthology.org/2026.acl-long.211/}.
+
+\bibitem[McNemar(1947)]{mcnemar1947}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock \emph{Psychometrika}, 12\penalty0 (2):\penalty0 153--157, 1947.
+
+\bibitem[{Microsoft Research}(2024)]{aici2024}
+{Microsoft Research}.
+\newblock {AICI}: Artificial intelligence controller interface protocol.
+\newblock
+  \url{https://github.com/microsoft/aici/blob/main/docs/aicirt-proto.md}, 2024.
+
+\bibitem[Parisi et~al.(2022)Parisi, Zhao, and Fiedel]{parisi2022talm}
+Aaron Parisi, Yao Zhao, and Noah Fiedel.
+\newblock {TALM}: Tool augmented language models.
+\newblock \emph{arXiv preprint arXiv:2205.12255}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2205.12255}.
+
+\bibitem[Schick et~al.(2023)Schick, Dwivedi-Yu, Dess{\`i}, Raileanu, Lomeli,
+  Hambro, Zettlemoyer, Cancedda, and Scialom]{schick2023toolformer}
+Timo Schick, Jane Dwivedi-Yu, Roberto Dess{\`i}, Roberta Raileanu, Maria
+  Lomeli, Eric Hambro, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom.
+\newblock Toolformer: Language models can teach themselves to use tools.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2302.04761}.
+
+\bibitem[{Silero Team}(2024)]{silero2024vad}
+{Silero Team}.
+\newblock Silero {VAD}: Pre-trained enterprise-grade voice activity detector.
+\newblock \url{https://github.com/snakers4/silero-vad}, 2024.
+
+\bibitem[Wang et~al.(2026)Wang, Madan, Sobal, Trager, Kleinman, Mansimov, Xia,
+  and Soatto]{wang2026clock}
+Aaron Wang, Neelabh Madan, Vlad Sobal, Matthew Trager, Michael Kleinman, Elman
+  Mansimov, Wei Xia, and Stefano Soatto.
+\newblock On the clock: Towards punctual and productive time-budgeted {AI}
+  agents.
+\newblock \emph{arXiv preprint arXiv:2610.10833}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.10833}.
+
+\bibitem[Wang et~al.(2025)Wang, Han, Ji, Wang, Baldwin, and
+  Li]{wang2025toolgen}
+Renxi Wang, Xudong Han, Lei Ji, Shu Wang, Timothy Baldwin, and Haonan Li.
+\newblock {ToolGen}: Unified tool retrieval and calling via generation.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2410.03439}.
+
+\bibitem[Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang,
+  Lv, Zheng, Liu, Zhou, Huang, Hu, Ge, Wei, Lin, Tang, Yang, Tu, Zhang, Yang,
+  Yang, Zhou, Zhou, Lin, Dang, Bao, Yang, Yu, Deng, Li, Xue, Li, Zhang, Wang,
+  Zhu, Men, Gao, Liu, Luo, Li, Tang, Yin, Ren, Wang, Zhang, Ren, Fan, Su,
+  Zhang, Zhang, Wan, Liu, Wang, Cui, Zhang, Zhou, and Qiu]{yang2025qwen3}
+An~Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen
+  Yu, Chang Gao, Chengen Huang, Chenxu Lv, Chujie Zheng, Dayiheng Liu, Fan
+  Zhou, Fei Huang, Feng Hu, Hao Ge, Haoran Wei, Huan Lin, Jialong Tang, Jian
+  Yang, Jianhong Tu, Jianwei Zhang, Jianxin Yang, Jiaxi Yang, Jing Zhou,
+  Jingren Zhou, Junyang Lin, Kai Dang, Keqin Bao, Kexin Yang, Le~Yu, Lianghao
+  Deng, Mei Li, Mingfeng Xue, Mingze Li, Pei Zhang, Peng Wang, Qin Zhu, Rui
+  Men, Ruize Gao, Shixuan Liu, Shuang Luo, Tianhao Li, Tianyi Tang, Wenbiao
+  Yin, Xingzhang Ren, Xinyu Wang, Xinyu Zhang, Xuancheng Ren, Yang Fan, Yang
+  Su, Yichang Zhang, Yinger Zhang, Yu~Wan, Yuqiong Liu, Zekun Wang, Zeyu Cui,
+  Zhenru Zhang, Zhipeng Zhou, and Zihan Qiu.
+\newblock Qwen3 technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.09388}.
+
+\bibitem[Zheng et~al.(2024)Zheng, Yin, Xie, Sun, Huang, Yu, Cao, Kozyrakis,
+  Stoica, Gonzalez, Barrett, and Sheng]{zheng2024sglang}
+Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody~Hao
+  Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph~E. Gonzalez, Clark
+  Barrett, and Ying Sheng.
+\newblock {SGLang}: Efficient execution of structured language model programs.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2312.07104}.
+
+\end{thebibliography}

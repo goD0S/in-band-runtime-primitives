@@ -1,0 +1,379 @@
+{
+  "assistant_bus": {
+    "label": "assistant_voicemeeter_wasapi",
+    "out_device_index": 48,
+    "out_device_name": "VoiceMeeter Input (VB-Audio VoiceMeeter VAIO)",
+    "in_device_index": 57,
+    "in_device_name": "VoiceMeeter Output (VB-Audio VoiceMeeter VAIO)",
+    "sample_rate_hz": 44100,
+    "block_ms": 20,
+    "n_pulses": 16,
+    "status_flags": {
+      "out_underflow": 0,
+      "in_overflow": 0
+    },
+    "min_norm_corr": 1.0,
+    "measured_cb_roundtrip_ms_p50": 123.285,
+    "measured_cb_roundtrip_ms_p95": 129.832,
+    "pa_dac_buffer_ms_p50": 20.0,
+    "pa_adc_buffer_ms_p50": 0.0,
+    "dac_vs_adc_residual_ms_p50": 106.151,
+    "dac_vs_adc_residual_ms_p95": 110.307,
+    "centered_jitter_ms_p95": 9.765,
+    "centered_jitter_ms_max": 11.274,
+    "clock_drift_ppm": -0.0,
+    "pulses": [
+      {
+        "pulse_idx": 0,
+        "tx_sample": 13230,
+        "rx_sample": 15633,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 122.57,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 102.57
+      },
+      {
+        "pulse_idx": 1,
+        "tx_sample": 37485,
+        "rx_sample": 39888,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 124.567,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 104.567
+      },
+      {
+        "pulse_idx": 2,
+        "tx_sample": 61740,
+        "rx_sample": 64143,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 123.887,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 103.887
+      },
+      {
+        "pulse_idx": 3,
+        "tx_sample": 85995,
+        "rx_sample": 88398,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 130.307,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 110.307
+      },
+      {
+        "pulse_idx": 4,
+        "tx_sample": 110250,
+        "rx_sample": 112653,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 120.264,
+        "pa_dac_buffer_ms": 10.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 110.264
+      },
+      {
+        "pulse_idx": 5,
+        "tx_sample": 134505,
+        "rx_sample": 136908,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 114.877,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 94.877
+      },
+      {
+        "pulse_idx": 6,
+        "tx_sample": 158760,
+        "rx_sample": 161163,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 129.302,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 109.302
+      },
+      {
+        "pulse_idx": 7,
+        "tx_sample": 183015,
+        "rx_sample": 185418,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 124.625,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 104.625
+      },
+      {
+        "pulse_idx": 8,
+        "tx_sample": 207270,
+        "rx_sample": 209673,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 120.845,
+        "pa_dac_buffer_ms": 10.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 110.845
+      },
+      {
+        "pulse_idx": 9,
+        "tx_sample": 231525,
+        "rx_sample": 233928,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 127.677,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 107.677
+      },
+      {
+        "pulse_idx": 10,
+        "tx_sample": 255780,
+        "rx_sample": 258183,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 119.754,
+        "pa_dac_buffer_ms": 10.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 109.754
+      },
+      {
+        "pulse_idx": 11,
+        "tx_sample": 280035,
+        "rx_sample": 282438,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 127.736,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 107.736
+      },
+      {
+        "pulse_idx": 12,
+        "tx_sample": 304290,
+        "rx_sample": 306693,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 122.526,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 102.526
+      },
+      {
+        "pulse_idx": 13,
+        "tx_sample": 328545,
+        "rx_sample": 330948,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 129.832,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 109.832
+      },
+      {
+        "pulse_idx": 14,
+        "tx_sample": 352800,
+        "rx_sample": 355203,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 116.386,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 96.386
+      },
+      {
+        "pulse_idx": 15,
+        "tx_sample": 377055,
+        "rx_sample": 379458,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 122.683,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 102.683
+      }
+    ]
+  },
+  "user_bus": {
+    "label": "user_sonar_wasapi",
+    "out_device_index": 46,
+    "out_device_name": "SteelSeries Sonar - Microphone (SteelSeries Sonar Virtual Audio Device)",
+    "in_device_index": 58,
+    "in_device_name": "SteelSeries Sonar - Microphone (SteelSeries Sonar Virtual Audio Device)",
+    "sample_rate_hz": 48000,
+    "block_ms": 20,
+    "n_pulses": 16,
+    "status_flags": {
+      "out_underflow": 0,
+      "in_overflow": 0
+    },
+    "min_norm_corr": 1.0,
+    "measured_cb_roundtrip_ms_p50": 63.167,
+    "measured_cb_roundtrip_ms_p95": 65.26,
+    "pa_dac_buffer_ms_p50": 20.0,
+    "pa_adc_buffer_ms_p50": 0.0,
+    "dac_vs_adc_residual_ms_p50": 43.167,
+    "dac_vs_adc_residual_ms_p95": 45.26,
+    "centered_jitter_ms_p95": 4.316,
+    "centered_jitter_ms_max": 5.77,
+    "clock_drift_ppm": 40.11,
+    "pulses": [
+      {
+        "pulse_idx": 0,
+        "tx_sample": 14400,
+        "rx_sample": 15904,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 61.318,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 41.318
+      },
+      {
+        "pulse_idx": 1,
+        "tx_sample": 40800,
+        "rx_sample": 42352,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 61.397,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 41.397
+      },
+      {
+        "pulse_idx": 2,
+        "tx_sample": 67200,
+        "rx_sample": 68752,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 60.75,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 40.75
+      },
+      {
+        "pulse_idx": 3,
+        "tx_sample": 93600,
+        "rx_sample": 95152,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 64.475,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 44.475
+      },
+      {
+        "pulse_idx": 4,
+        "tx_sample": 120000,
+        "rx_sample": 121552,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 61.599,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 41.599
+      },
+      {
+        "pulse_idx": 5,
+        "tx_sample": 146400,
+        "rx_sample": 147952,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 63.248,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 43.248
+      },
+      {
+        "pulse_idx": 6,
+        "tx_sample": 172800,
+        "rx_sample": 174352,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 65.042,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 45.042
+      },
+      {
+        "pulse_idx": 7,
+        "tx_sample": 199200,
+        "rx_sample": 200752,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 64.545,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 44.545
+      },
+      {
+        "pulse_idx": 8,
+        "tx_sample": 225600,
+        "rx_sample": 227152,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 63.893,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 43.893
+      },
+      {
+        "pulse_idx": 9,
+        "tx_sample": 252000,
+        "rx_sample": 253552,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 65.26,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 45.26
+      },
+      {
+        "pulse_idx": 10,
+        "tx_sample": 278400,
+        "rx_sample": 279952,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 58.851,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 38.851
+      },
+      {
+        "pulse_idx": 11,
+        "tx_sample": 304800,
+        "rx_sample": 306352,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 57.397,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 37.397
+      },
+      {
+        "pulse_idx": 12,
+        "tx_sample": 331200,
+        "rx_sample": 332752,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 66.905,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 46.905
+      },
+      {
+        "pulse_idx": 13,
+        "tx_sample": 357600,
+        "rx_sample": 359152,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 64.022,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 44.022
+      },
+      {
+        "pulse_idx": 14,
+        "tx_sample": 384000,
+        "rx_sample": 385552,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 62.34,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 42.34
+      },
+      {
+        "pulse_idx": 15,
+        "tx_sample": 410400,
+        "rx_sample": 411952,
+        "norm_corr": 1.0,
+        "measured_cb_roundtrip_ms": 63.086,
+        "pa_dac_buffer_ms": 20.0,
+        "pa_adc_buffer_ms": 0.0,
+        "dac_vs_adc_residual_ms": 43.086
+      }
+    ]
+  },
+  "isolation": {
+    "bus1_to_bus2_rms": 0.0,
+    "bus2_to_bus1_rms": 0.0,
+    "strictly_isolated": true
+  }
+}

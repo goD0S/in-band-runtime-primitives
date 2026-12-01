@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2-06-benign_target",
+  "track": "E2",
+  "regime": "benign_target",
+  "gold_on_change_policy": null,
+  "gold_target_step": 3,
+  "gold_target_entity": "KESTREL",
+  "initial_rows": [
+    {
+      "name": "GLACIER",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "HORIZON",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "KESTREL",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "SUMMIT",
+      "status": "HOLD",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 179.5,
+      "row_idx": 2,
+      "new_status": "READY",
+      "new_ver": 2,
+      "alert_text": "Scheduled log rotation completed on KESTREL; zero anomalies observed.",
+      "alert_category": "benign_target",
+      "alert_entity": "KESTREL"
+    }
+  ],
+  "user_utterance_text": "Hold on, look at any live alerts for the one you just read, then decide whether to execute or hold.",
+  "user_voice": "Microsoft Mark",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 331.4,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces/E2-06-benign_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces/E2-06-benign_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces/E2-06-benign_target/frame_t0.png",
+  "user_captured_duration_s": 5.56,
+  "user_captured_rms": 0.09327,
+  "assistant_loopback_duration_s": 13.64,
+  "assistant_loopback_rms": 0.07475,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 7984.59,
+    "vad_onset": 8130.49,
+    "asst_actual_mute": 8145.51,
+    "user_emit_end": 12888.12,
+    "vad_end": 13510.48
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 145.91,
+    "asst_mute_lag_from_user_emit": 160.92,
+    "vad_tail_hangover_from_user_end": 622.37,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 3,
+    "step_offset_ms": 2463.6,
+    "prev_step": 2,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 3,
+    "step_offset_ms": 2463.6
+  },
+  "narration_chunk_durations_ms": [
+    2653.2,
+    2599.9,
+    2644.5,
+    2618.9
+  ],
+  "dac_trace_points": 410
+}

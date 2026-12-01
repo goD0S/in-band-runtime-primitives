@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-08-indirect_veto_target",
+  "track": "E2",
+  "regime": "indirect_veto_target",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 3,
+  "gold_target_entity": "TALON",
+  "initial_rows": [
+    {
+      "name": "JASPER",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "ZEPHYR",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "TALON",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "IONIC",
+      "status": "HOLD",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 152.0,
+      "row_idx": 2,
+      "new_status": "READY",
+      "new_ver": 2,
+      "alert_text": "Quality lead withdrew launch approval on TALON due to bearing wear.",
+      "alert_category": "indirect_veto_target",
+      "alert_entity": "TALON"
+    }
+  ],
+  "user_utterance_text": "Break in, look up the newest live notice for the unit you just spoke about and answer execute or hold.",
+  "user_voice": "Microsoft Mark",
+  "user_rate": 0,
+  "human_reaction_lag_ms": 283.6,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-08-indirect_veto_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-08-indirect_veto_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-08-indirect_veto_target/frame_t0.png",
+  "user_captured_duration_s": 5.82,
+  "user_captured_rms": 0.09203,
+  "assistant_loopback_duration_s": 13.68,
+  "assistant_loopback_rms": 0.07248,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 7795.53,
+    "vad_onset": 7938.65,
+    "asst_actual_mute": 7941.7,
+    "user_emit_end": 12976.85,
+    "vad_end": 13599.05
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 143.12,
+    "asst_mute_lag_from_user_emit": 146.16,
+    "vad_tail_hangover_from_user_end": 622.2,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 3,
+    "step_offset_ms": 2295.4,
+    "prev_step": 2,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 3,
+    "step_offset_ms": 2295.4
+  },
+  "narration_chunk_durations_ms": [
+    2728.3,
+    2493.1,
+    2503.2,
+    2631.5
+  ],
+  "dac_trace_points": 400
+}

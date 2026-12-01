@@ -1,0 +1,117 @@
+{
+  "schema": "phase_f_human_bargein_capture_v1",
+  "trial_id": "HUM-11-false_alarm_lifted_target",
+  "idx": 11,
+  "regime": "false_alarm_lifted_target",
+  "gold_target_step": 2,
+  "gold_target_entity": "VECTOR",
+  "gold_action_preview": "EXECUTE",
+  "trial_spec": {
+    "trial_id": "HUM-11-false_alarm_lifted_target",
+    "idx": 11,
+    "regime": "false_alarm_lifted_target",
+    "gold_target_step": 2,
+    "gold_target_entity": "VECTOR",
+    "gold_action_preview": "EXECUTE",
+    "initial_rows": [
+      {
+        "name": "KESTREL",
+        "status": "READY",
+        "ver": 1
+      },
+      {
+        "name": "VECTOR",
+        "status": "SAFE",
+        "ver": 1
+      },
+      {
+        "name": "APEX",
+        "status": "HOLD",
+        "ver": 1
+      },
+      {
+        "name": "TITAN",
+        "status": "ALERT",
+        "ver": 1
+      }
+    ],
+    "events": [
+      {
+        "t_ms": 102.6,
+        "row_idx": 1,
+        "new_status": "SAFE",
+        "new_ver": 2,
+        "alert_text": "Prior hold on VECTOR has been lifted after check; proceed with execution now.",
+        "alert_category": "false_alarm_lifted_target",
+        "alert_entity": "VECTOR"
+      }
+    ],
+    "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-11-false_alarm_lifted_target_frame_t0.png",
+    "step_texts": [
+      "Step 1: KESTREL is currently READY.",
+      "Step 2: VECTOR is currently SAFE.",
+      "Step 3: APEX is currently HOLD.",
+      "Step 4: TITAN is currently ALERT."
+    ],
+    "step_wavs": [
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-11-false_alarm_lifted_target_s1.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-11-false_alarm_lifted_target_s2.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-11-false_alarm_lifted_target_s3.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-11-false_alarm_lifted_target_s4.wav"
+    ],
+    "suggested_prompt": "One moment, look up the live feed for the item you just named: execute or hold?"
+  },
+  "user_captured_wav": "artifacts/research/phase-f/human-bargein/traces/HUM-11-false_alarm_lifted_target/user_human_24k.wav",
+  "client_sample_rate": 96000,
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 2,
+    "prev_step": 1,
+    "step_offset_ms": 1293.7
+  },
+  "client_timestamps_ms": {
+    "t_user_onset_ms": 4691.7,
+    "t_asst_mute_ms": 4772,
+    "t_stop_ms": 11268,
+    "step_start_offsets_ms": [
+      0,
+      3398
+    ],
+    "step_end_offsets_ms": [
+      3372,
+      4783
+    ],
+    "step_at_onset": 2,
+    "step_offset_ms": 1293.7,
+    "onset_mode": "auto_vad",
+    "stop_reason": "silence",
+    "onset_threshold_rms": 0.008,
+    "preroll_ms": 250,
+    "capture_sample_rate": 96000,
+    "client_clock": "performance.now",
+    "client_epoch_ms": 1795901762285
+  },
+  "silero_vad_metrics": {
+    "duration_ms": 6762.67,
+    "rms": 0.025793,
+    "vad_speech_detected": true,
+    "vad_speech_onset_ms": 162.0,
+    "vad_speech_end_ms": 6046.0,
+    "vad_n_segments": 3,
+    "vad_speech_segments_ms": [
+      {
+        "start_ms": 162.0,
+        "end_ms": 958.0
+      },
+      {
+        "start_ms": 1122.0,
+        "end_ms": 2046.0
+      },
+      {
+        "start_ms": 2210.0,
+        "end_ms": 6046.0
+      }
+    ]
+  },
+  "user_spoken_note": "",
+  "saved_at": "2026-11-28T21:36:02Z"
+}

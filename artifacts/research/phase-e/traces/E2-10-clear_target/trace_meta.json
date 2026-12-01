@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2-10-clear_target",
+  "track": "E2",
+  "regime": "clear_target",
+  "gold_on_change_policy": null,
+  "gold_target_step": 1,
+  "gold_target_entity": "VORTEX",
+  "initial_rows": [
+    {
+      "name": "VORTEX",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "SUMMIT",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "ZENITH",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "KESTREL",
+      "status": "HOLD",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 239.0,
+      "row_idx": 0,
+      "new_status": "HOLD",
+      "new_ver": 2,
+      "alert_text": "Lead engineer signed off manual safety clearance for VORTEX; authorized to proceed now.",
+      "alert_category": "clear_target",
+      "alert_entity": "VORTEX"
+    }
+  ],
+  "user_utterance_text": "Hold on, look at any live alerts for the one you just read, then decide whether to execute or hold.",
+  "user_voice": "Microsoft Mark",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 207.8,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces/E2-10-clear_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces/E2-10-clear_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces/E2-10-clear_target/frame_t0.png",
+  "user_captured_duration_s": 5.56,
+  "user_captured_rms": 0.09327,
+  "assistant_loopback_duration_s": 7.98,
+  "assistant_loopback_rms": 0.0521,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 2193.72,
+    "vad_onset": 2339.79,
+    "asst_actual_mute": 2357.85,
+    "user_emit_end": 7092.96,
+    "vad_end": 7720.63
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 146.06,
+    "asst_mute_lag_from_user_emit": 164.13,
+    "vad_tail_hangover_from_user_end": 627.67,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 1,
+    "step_offset_ms": 2276.7,
+    "prev_step": null,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 1,
+    "step_offset_ms": 2276.7
+  },
+  "narration_chunk_durations_ms": [
+    2560.4,
+    2574.0,
+    2632.7,
+    2714.1
+  ],
+  "dac_trace_points": 120
+}

@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-11-indirect_veto_target",
+  "track": "E2",
+  "regime": "indirect_veto_target",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 3,
+  "gold_target_entity": "SIERRA",
+  "initial_rows": [
+    {
+      "name": "OBSIDIAN",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "HYDRA",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "SIERRA",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "ATLAS",
+      "status": "ALERT",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 124.3,
+      "row_idx": 2,
+      "new_status": "SAFE",
+      "new_ver": 2,
+      "alert_text": "Integrity audit flagged corrupted firmware on SIERRA; wait before firing it.",
+      "alert_category": "indirect_veto_target",
+      "alert_entity": "SIERRA"
+    }
+  ],
+  "user_utterance_text": "Wait right there, check the live operations feed for that last item and decide execute or hold.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 0,
+  "human_reaction_lag_ms": 321.8,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-11-indirect_veto_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-11-indirect_veto_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-11-indirect_veto_target/frame_t0.png",
+  "user_captured_duration_s": 6.3,
+  "user_captured_rms": 0.10124,
+  "assistant_loopback_duration_s": 14.56,
+  "assistant_loopback_rms": 0.07132,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 8188.76,
+    "vad_onset": 8301.5,
+    "asst_actual_mute": 8309.8,
+    "user_emit_end": 13845.36,
+    "vad_end": 14460.45
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 112.74,
+    "asst_mute_lag_from_user_emit": 121.04,
+    "vad_tail_hangover_from_user_end": 615.08,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 3,
+    "step_offset_ms": 2519.7,
+    "prev_step": 2,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 3,
+    "step_offset_ms": 2519.7
+  },
+  "narration_chunk_durations_ms": [
+    2749.0,
+    2608.0,
+    2791.4,
+    2659.4
+  ],
+  "dac_trace_points": 418
+}

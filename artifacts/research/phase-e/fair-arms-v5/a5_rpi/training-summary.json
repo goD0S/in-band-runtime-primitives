@@ -1,0 +1,17 @@
+{
+  "arm": "a5_rpi",
+  "steps": 48,
+  "grad_accum": 4,
+  "examples_seen": 192,
+  "lora_params": 14454784,
+  "slot_info": {
+    "slot_id": 125033,
+    "slot_params": 2048,
+    "trained_slot_norm": 1.9114,
+    "sha256_all_127999_untouched_match": true
+  },
+  "final_loss": 0.0004,
+  "wall_seconds": 189.3,
+  "peak_vram_gib": 4.556,
+  "zero_overlap_verified": true
+}

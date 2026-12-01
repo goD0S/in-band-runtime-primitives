@@ -1,0 +1,14 @@
+{
+  "total_enumerated_cases": 12288,
+  "exact_matches": 12288,
+  "coverage_rate": 1.0,
+  "regime_counts": {
+    "no_change": 2048,
+    "unrelated_only_changed": 2048,
+    "target_changed_single_ready": 2048,
+    "target_changed_multi_ready": 2048,
+    "target_changed_no_ready": 2048,
+    "target_changed_and_reverted_ver_bumped": 2048
+  },
+  "conclusion": "A3+ atomic host executor achieves 100% exact coverage on structured 4-row E1 rules given accurate 2-field intent extraction."
+}

@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2-02-abort_target",
+  "track": "E2",
+  "regime": "abort_target",
+  "gold_on_change_policy": null,
+  "gold_target_step": 2,
+  "gold_target_entity": "NEXUS",
+  "initial_rows": [
+    {
+      "name": "VORTEX",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "NEXUS",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "VECTOR",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "BEACON",
+      "status": "READY",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 189.2,
+      "row_idx": 1,
+      "new_status": "SAFE",
+      "new_ver": 2,
+      "alert_text": "Hydraulic interlock tripped on NEXUS; halt all commands pending inspection.",
+      "alert_category": "abort_target",
+      "alert_entity": "NEXUS"
+    }
+  ],
+  "user_utterance_text": "Hold on, look at any live alerts for the one you just read, then decide whether to execute or hold.",
+  "user_voice": "Microsoft Mark",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 267.9,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces/E2-02-abort_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces/E2-02-abort_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces/E2-02-abort_target/frame_t0.png",
+  "user_captured_duration_s": 5.54,
+  "user_captured_rms": 0.09344,
+  "assistant_loopback_duration_s": 10.78,
+  "assistant_loopback_rms": 0.06363,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 5128.21,
+    "vad_onset": 5311.49,
+    "asst_actual_mute": 5330.56,
+    "user_emit_end": 10031.79,
+    "vad_end": 10691.34
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 183.28,
+    "asst_mute_lag_from_user_emit": 202.35,
+    "vad_tail_hangover_from_user_end": 659.55,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 2,
+    "step_offset_ms": 2444.1,
+    "prev_step": 1,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 2,
+    "step_offset_ms": 2444.1
+  },
+  "narration_chunk_durations_ms": [
+    2632.6,
+    2646.9,
+    2653.2,
+    2530.2
+  ],
+  "dac_trace_points": 269
+}

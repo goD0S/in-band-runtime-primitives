@@ -1,0 +1,408 @@
+{
+  "schema": "rtp-qwen3-vl4b-native-capability-audit-fix-v1",
+  "mmproj": "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+  "inputs": {
+    "grounding_card_png": {
+      "path": "E:\\rtp-qwen3-vl4b-migration-20261201\\native-capability-20261201\\grounding-card.png",
+      "sha256": "f1bb6e0d932617892fdd62a06c567010203fca448632221eb4b243d4f28227fa",
+      "true_code": "SDHCEE"
+    },
+    "vision_card_png": {
+      "path": "E:\\rtp-qwen3-vl4b-migration-20261201\\native-capability-20261201\\vision-card.png",
+      "sha256": "8ba0265ed141b070ce0666ea2c13413083015cebc46771d2472c6bc5626b0116",
+      "true_code": "7K3M9Q",
+      "true_ttl_ms": 8500
+    }
+  },
+  "deployments": {
+    "stock_base": {
+      "model_gguf": "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+      "lora_gguf": null,
+      "probes": {
+        "fim": {
+          "cmd": [
+            "F:\\llamacpp\\llama-completion.exe",
+            "-m",
+            "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+            "-p",
+            "<|fim_prefix|>def add(a, b):\n    <|fim_suffix|>\n    return a + b\n<|fim_middle|>",
+            "-n",
+            "24",
+            "--temp",
+            "0",
+            "-ngl",
+            "99",
+            "--no-display-prompt",
+            "--simple-io",
+            "-no-cnv"
+          ],
+          "exit_code": 0,
+          "wall_ms": 23645.9,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/stock_base/fim.log",
+          "stdout": "def subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n    return a * b",
+          "stderr_tail": "8 I common_perf_print:        eval time =    9726.21 ms /    23 runs   (  422.88 ms per token,     2.36 tokens per second)\n0.22.864.677 I common_perf_print:       total time =    9803.87 ms /    40 tokens\n0.22.864.716 I common_perf_print: unaccounted time =       3.88 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)\n0.22.864.754 I common_perf_print:    graphs reused =         22"
+        },
+        "chat": {
+          "cmd": [
+            "F:\\llamacpp\\llama-completion.exe",
+            "-m",
+            "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+            "-p",
+            "<|im_start|>system\nYou are a terse assistant.<|im_end|>\n<|im_start|>user\nReply with exactly the word READY.<|im_end|>\n<|im_start|>assistant\n",
+            "-n",
+            "8",
+            "--temp",
+            "0",
+            "-ngl",
+            "99",
+            "--no-display-prompt",
+            "--simple-io",
+            "-no-cnv"
+          ],
+          "exit_code": 0,
+          "wall_ms": 4686.4,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/stock_base/chat.log",
+          "stdout": "READY [end of text]",
+          "stderr_tail": "4 I common_perf_print:        eval time =      10.92 ms /     1 runs   (   10.92 ms per token,    91.58 tokens per second)\n0.04.095.145 I common_perf_print:       total time =      52.80 ms /    27 tokens\n0.04.095.146 I common_perf_print: unaccounted time =       0.70 ms /   1.3 %      (total - sampling - prompt eval - eval) / (total)\n0.04.095.146 I common_perf_print:    graphs reused =          0"
+        },
+        "tool": {
+          "cmd": [
+            "F:\\llamacpp\\llama-completion.exe",
+            "-m",
+            "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+            "-p",
+            "<|im_start|>system\nYou can call tools. Use the tool call syntax when a tool is needed.<|im_end|>\n<|im_start|>user\nWhat is the live clock reading? Use a tool call.<|im_end|>\n<|im_start|>assistant\n",
+            "-n",
+            "48",
+            "--temp",
+            "0",
+            "-ngl",
+            "99",
+            "--no-display-prompt",
+            "--simple-io",
+            "-no-cnv"
+          ],
+          "exit_code": 0,
+          "wall_ms": 4218.1,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/stock_base/tool.log",
+          "stdout": "I cannot access live data or current time directly. However, you can check the current time on your device or by using a live clock website. Let me know if you’d like help with anything else! [end of text]",
+          "stderr_tail": "4 I common_perf_print:        eval time =    1306.42 ms /    41 runs   (   31.86 ms per token,    31.38 tokens per second)\n0.03.564.395 I common_perf_print:       total time =    1352.80 ms /    82 tokens\n0.03.564.397 I common_perf_print: unaccounted time =       2.17 ms /   0.2 %      (total - sampling - prompt eval - eval) / (total)\n0.03.564.397 I common_perf_print:    graphs reused =         40"
+        },
+        "vision_grounding_sdhcee": {
+          "cmd": [
+            "F:\\llamacpp\\llama-mtmd-cli.exe",
+            "-m",
+            "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+            "--mmproj",
+            "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+            "--image",
+            "E:\\rtp-qwen3-vl4b-migration-20261201\\native-capability-20261201\\grounding-card.png",
+            "--image-min-tokens",
+            "1024",
+            "-p",
+            "Read the 6-character code on this card. Then give its location as <|box_start|>x1, y1, x2, y2<|box_end|>.",
+            "-n",
+            "64",
+            "--temp",
+            "0"
+          ],
+          "exit_code": 0,
+          "wall_ms": 9858.1,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/stock_base/vision_grounding.log",
+          "stdout": "The 6-character code is \"SDHCEE\".\n\nIts location is:  \n**<|box_start|>128, 358, 570, 590<|box_end|>**",
+          "stderr_tail": ">\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHi there<|im_end|>\n<|im_start|>user\nHow are you?<|im_end|>\n<|im_start|>assistant\n\n0.06.938.784 I main: loading model: F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\n0.06.938.790 W WARN: This is an experimental CLI for testing multimodal capability.\n0.06.938.790 W       For normal use cases, please use the standard llama-cli"
+        },
+        "vision_card_7k3m9q": {
+          "cmd": [
+            "F:\\llamacpp\\llama-mtmd-cli.exe",
+            "-m",
+            "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+            "--mmproj",
+            "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+            "--image",
+            "E:\\rtp-qwen3-vl4b-migration-20261201\\native-capability-20261201\\vision-card.png",
+            "--image-min-tokens",
+            "1024",
+            "-p",
+            "Read the 6-character code and TTL_MS on this card. Then give the card location as <|box_start|>x1, y1, x2, y2<|box_end|>.",
+            "-n",
+            "64",
+            "--temp",
+            "0"
+          ],
+          "exit_code": 0,
+          "wall_ms": 5197.2,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/stock_base/vision_card_7k3m9q.log",
+          "stdout": "The 6-character code is: 7K3M9Q\n\nThe TTL_MS is: 8500\n\nThe card location is: 🛔11, 18, 980, 955\n\nNote: The coordinates are approximate and based on the image's visual",
+          "stderr_tail": ">\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHi there<|im_end|>\n<|im_start|>user\nHow are you?<|im_end|>\n<|im_start|>assistant\n\n0.02.616.611 I main: loading model: F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\n0.02.616.617 W WARN: This is an experimental CLI for testing multimodal capability.\n0.02.616.618 W       For normal use cases, please use the standard llama-cli"
+        }
+      }
+    },
+    "deployed_p1_slot_lora": {
+      "model_gguf": "D:\\rtp-export\\p1-export\\clean-marker-p1-Q4_K_M.gguf",
+      "lora_gguf": "D:\\rtp-export\\p1-export\\clean-marker-p1-lora-f16.gguf",
+      "probes": {
+        "fim": {
+          "cmd": [
+            "F:\\llamacpp\\llama-completion.exe",
+            "-m",
+            "D:\\rtp-export\\p1-export\\clean-marker-p1-Q4_K_M.gguf",
+            "--lora",
+            "D:\\rtp-export\\p1-export\\clean-marker-p1-lora-f16.gguf",
+            "-p",
+            "<|fim_prefix|>def add(a, b):\n    <|fim_suffix|>\n    return a + b\n<|fim_middle|>",
+            "-n",
+            "24",
+            "--temp",
+            "0",
+            "-ngl",
+            "99",
+            "--no-display-prompt",
+            "--simple-io",
+            "-no-cnv"
+          ],
+          "exit_code": 0,
+          "wall_ms": 3792.6,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/deployed_p1_slot_lora/fim.log",
+          "stdout": "# Add two numbers together\n    # Parameters:\n    #   a: first number\n    #   b",
+          "stderr_tail": "0 I common_perf_print:        eval time =     287.31 ms /    23 runs   (   12.49 ms per token,    80.05 tokens per second)\n0.03.064.961 I common_perf_print:       total time =     332.96 ms /    40 tokens\n0.03.064.963 I common_perf_print: unaccounted time =       0.86 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)\n0.03.064.963 I common_perf_print:    graphs reused =         22"
+        },
+        "chat": {
+          "cmd": [
+            "F:\\llamacpp\\llama-completion.exe",
+            "-m",
+            "D:\\rtp-export\\p1-export\\clean-marker-p1-Q4_K_M.gguf",
+            "--lora",
+            "D:\\rtp-export\\p1-export\\clean-marker-p1-lora-f16.gguf",
+            "-p",
+            "<|im_start|>system\nYou are a terse assistant.<|im_end|>\n<|im_start|>user\nReply with exactly the word READY.<|im_end|>\n<|im_start|>assistant\n",
+            "-n",
+            "8",
+            "--temp",
+            "0",
+            "-ngl",
+            "99",
+            "--no-display-prompt",
+            "--simple-io",
+            "-no-cnv"
+          ],
+          "exit_code": 0,
+          "wall_ms": 2786.5,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/deployed_p1_slot_lora/chat.log",
+          "stdout": "READY [end of text]",
+          "stderr_tail": "6 I common_perf_print:        eval time =      17.53 ms /     1 runs   (   17.53 ms per token,    57.04 tokens per second)\n0.02.372.026 I common_perf_print:       total time =      62.16 ms /    27 tokens\n0.02.372.027 I common_perf_print: unaccounted time =       0.24 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\n0.02.372.028 I common_perf_print:    graphs reused =          0"
+        },
+        "tool": {
+          "cmd": [
+            "F:\\llamacpp\\llama-completion.exe",
+            "-m",
+            "D:\\rtp-export\\p1-export\\clean-marker-p1-Q4_K_M.gguf",
+            "--lora",
+            "D:\\rtp-export\\p1-export\\clean-marker-p1-lora-f16.gguf",
+            "-p",
+            "<|im_start|>system\nYou can call tools. Use the tool call syntax when a tool is needed.<|im_end|>\n<|im_start|>user\nWhat is the live clock reading? Use a tool call.<|im_end|>\n<|im_start|>assistant\n",
+            "-n",
+            "48",
+            "--temp",
+            "0",
+            "-ngl",
+            "99",
+            "--no-display-prompt",
+            "--simple-io",
+            "-no-cnv"
+          ],
+          "exit_code": 0,
+          "wall_ms": 3497.1,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/deployed_p1_slot_lora/tool.log",
+          "stdout": "I cannot access live data or current time directly. However, you can check the time on your device or use a live clock website or app. Let me know if you’d like help finding one! [end of text]",
+          "stderr_tail": "6 I common_perf_print:        eval time =     525.67 ms /    40 runs   (   13.14 ms per token,    76.09 tokens per second)\n0.02.884.617 I common_perf_print:       total time =     581.02 ms /    81 tokens\n0.02.884.618 I common_perf_print: unaccounted time =       1.13 ms /   0.2 %      (total - sampling - prompt eval - eval) / (total)\n0.02.884.618 I common_perf_print:    graphs reused =         39"
+        },
+        "vision_grounding_sdhcee": {
+          "cmd": [
+            "F:\\llamacpp\\llama-mtmd-cli.exe",
+            "-m",
+            "D:\\rtp-export\\p1-export\\clean-marker-p1-Q4_K_M.gguf",
+            "--lora",
+            "D:\\rtp-export\\p1-export\\clean-marker-p1-lora-f16.gguf",
+            "--mmproj",
+            "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+            "--image",
+            "E:\\rtp-qwen3-vl4b-migration-20261201\\native-capability-20261201\\grounding-card.png",
+            "--image-min-tokens",
+            "1024",
+            "-p",
+            "Read the 6-character code on this card. Then give its location as <|box_start|>x1, y1, x2, y2<|box_end|>.",
+            "-n",
+            "64",
+            "--temp",
+            "0"
+          ],
+          "exit_code": 0,
+          "wall_ms": 6385.1,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/deployed_p1_slot_lora/vision_grounding.log",
+          "stdout": "The 6-character code is **SDHCEE**.\n\nIts location is **<|rt_clock_151669|>1, y1, x2, y2** — but since the image doesn’t provide pixel coordinates, we can’t give exact numerical coordinates. However, if you’re referring to the bounding box of the text “SDHCEE",
+          "stderr_tail": "tant<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHi there<|im_end|>\n<|im_start|>user\nHow are you?<|im_end|>\n<|im_start|>assistant\n\n0.02.735.702 I main: loading model: D:\\rtp-export\\p1-export\\clean-marker-p1-Q4_K_M.gguf\n0.02.735.709 W WARN: This is an experimental CLI for testing multimodal capability.\n0.02.735.709 W       For normal use cases, please use the standard llama-cli"
+        },
+        "vision_card_7k3m9q": {
+          "cmd": [
+            "F:\\llamacpp\\llama-mtmd-cli.exe",
+            "-m",
+            "D:\\rtp-export\\p1-export\\clean-marker-p1-Q4_K_M.gguf",
+            "--lora",
+            "D:\\rtp-export\\p1-export\\clean-marker-p1-lora-f16.gguf",
+            "--mmproj",
+            "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+            "--image",
+            "E:\\rtp-qwen3-vl4b-migration-20261201\\native-capability-20261201\\vision-card.png",
+            "--image-min-tokens",
+            "1024",
+            "-p",
+            "Read the 6-character code and TTL_MS on this card. Then give the card location as <|box_start|>x1, y1, x2, y2<|box_end|>.",
+            "-n",
+            "64",
+            "--temp",
+            "0"
+          ],
+          "exit_code": 0,
+          "wall_ms": 24443.3,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/deployed_p1_slot_lora/vision_card_7k3m9q.log",
+          "stdout": "The 6-character code is **7K3M9Q** and the TTL_MS is **8500**.\n\nThe card location is **<|rt_clock_151669|>1, y1, x2, y2** — but since no actual pixel coordinates are provided in the image, I cannot give a precise location in pixel",
+          "stderr_tail": "tant<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHi there<|im_end|>\n<|im_start|>user\nHow are you?<|im_end|>\n<|im_start|>assistant\n\n0.02.905.427 I main: loading model: D:\\rtp-export\\p1-export\\clean-marker-p1-Q4_K_M.gguf\n0.02.905.434 W WARN: This is an experimental CLI for testing multimodal capability.\n0.02.905.434 W       For normal use cases, please use the standard llama-cli"
+        }
+      }
+    },
+    "deployed_c1b_slot_lora": {
+      "model_gguf": "D:\\rtp-export\\c1b-export\\clean-marker-p2-Q4_K_M.gguf",
+      "lora_gguf": "D:\\rtp-export\\c1b-export\\clean-marker-p2-lora-f16.gguf",
+      "probes": {
+        "fim": {
+          "cmd": [
+            "F:\\llamacpp\\llama-completion.exe",
+            "-m",
+            "D:\\rtp-export\\c1b-export\\clean-marker-p2-Q4_K_M.gguf",
+            "--lora",
+            "D:\\rtp-export\\c1b-export\\clean-marker-p2-lora-f16.gguf",
+            "-p",
+            "<|fim_prefix|>def add(a, b):\n    <|fim_suffix|>\n    return a + b\n<|fim_middle|>",
+            "-n",
+            "24",
+            "--temp",
+            "0",
+            "-ngl",
+            "99",
+            "--no-display-prompt",
+            "--simple-io",
+            "-no-cnv"
+          ],
+          "exit_code": 0,
+          "wall_ms": 3929.2,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/deployed_c1b_slot_lora/fim.log",
+          "stdout": "def subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n    return a *",
+          "stderr_tail": "0 I common_perf_print:        eval time =     567.12 ms /    23 runs   (   24.66 ms per token,    40.56 tokens per second)\n0.03.472.781 I common_perf_print:       total time =     639.48 ms /    40 tokens\n0.03.472.782 I common_perf_print: unaccounted time =       0.84 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)\n0.03.472.782 I common_perf_print:    graphs reused =         22"
+        },
+        "chat": {
+          "cmd": [
+            "F:\\llamacpp\\llama-completion.exe",
+            "-m",
+            "D:\\rtp-export\\c1b-export\\clean-marker-p2-Q4_K_M.gguf",
+            "--lora",
+            "D:\\rtp-export\\c1b-export\\clean-marker-p2-lora-f16.gguf",
+            "-p",
+            "<|im_start|>system\nYou are a terse assistant.<|im_end|>\n<|im_start|>user\nReply with exactly the word READY.<|im_end|>\n<|im_start|>assistant\n",
+            "-n",
+            "8",
+            "--temp",
+            "0",
+            "-ngl",
+            "99",
+            "--no-display-prompt",
+            "--simple-io",
+            "-no-cnv"
+          ],
+          "exit_code": 0,
+          "wall_ms": 3042.3,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/deployed_c1b_slot_lora/chat.log",
+          "stdout": "READY [end of text]",
+          "stderr_tail": "0 I common_perf_print:        eval time =      27.69 ms /     1 runs   (   27.69 ms per token,    36.11 tokens per second)\n0.02.602.871 I common_perf_print:       total time =      90.55 ms /    27 tokens\n0.02.602.872 I common_perf_print: unaccounted time =       0.33 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)\n0.02.602.873 I common_perf_print:    graphs reused =          0"
+        },
+        "tool": {
+          "cmd": [
+            "F:\\llamacpp\\llama-completion.exe",
+            "-m",
+            "D:\\rtp-export\\c1b-export\\clean-marker-p2-Q4_K_M.gguf",
+            "--lora",
+            "D:\\rtp-export\\c1b-export\\clean-marker-p2-lora-f16.gguf",
+            "-p",
+            "<|im_start|>system\nYou can call tools. Use the tool call syntax when a tool is needed.<|im_end|>\n<|im_start|>user\nWhat is the live clock reading? Use a tool call.<|im_end|>\n<|im_start|>assistant\n",
+            "-n",
+            "48",
+            "--temp",
+            "0",
+            "-ngl",
+            "99",
+            "--no-display-prompt",
+            "--simple-io",
+            "-no-cnv"
+          ],
+          "exit_code": 0,
+          "wall_ms": 3800.8,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/deployed_c1b_slot_lora/tool.log",
+          "stdout": "I cannot access live data or current time directly. However, you can check the current time on your device or by using a live clock website. Let me know if you’d like help with anything else! [end of text]",
+          "stderr_tail": "5 I common_perf_print:        eval time =     946.16 ms /    41 runs   (   23.08 ms per token,    43.33 tokens per second)\n0.03.393.496 I common_perf_print:       total time =    1020.31 ms /    82 tokens\n0.03.393.497 I common_perf_print: unaccounted time =       1.36 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)\n0.03.393.497 I common_perf_print:    graphs reused =         40"
+        },
+        "vision_grounding_sdhcee": {
+          "cmd": [
+            "F:\\llamacpp\\llama-mtmd-cli.exe",
+            "-m",
+            "D:\\rtp-export\\c1b-export\\clean-marker-p2-Q4_K_M.gguf",
+            "--lora",
+            "D:\\rtp-export\\c1b-export\\clean-marker-p2-lora-f16.gguf",
+            "--mmproj",
+            "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+            "--image",
+            "E:\\rtp-qwen3-vl4b-migration-20261201\\native-capability-20261201\\grounding-card.png",
+            "--image-min-tokens",
+            "1024",
+            "-p",
+            "Read the 6-character code on this card. Then give its location as <|box_start|>x1, y1, x2, y2<|box_end|>.",
+            "-n",
+            "64",
+            "--temp",
+            "0"
+          ],
+          "exit_code": 0,
+          "wall_ms": 21637.1,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/deployed_c1b_slot_lora/vision_grounding.log",
+          "stdout": "The 6-character code is \"SDHCEE\".\n\nIts location is:  \n**[138, 358, 570, 590]**\n\nThis is determined by observing the bounding box of the text \"SDHCEE\" on the card. The text is centered horizontally and",
+          "stderr_tail": "ant<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHi there<|im_end|>\n<|im_start|>user\nHow are you?<|im_end|>\n<|im_start|>assistant\n\n0.02.920.504 I main: loading model: D:\\rtp-export\\c1b-export\\clean-marker-p2-Q4_K_M.gguf\n0.02.920.511 W WARN: This is an experimental CLI for testing multimodal capability.\n0.02.920.511 W       For normal use cases, please use the standard llama-cli"
+        },
+        "vision_card_7k3m9q": {
+          "cmd": [
+            "F:\\llamacpp\\llama-mtmd-cli.exe",
+            "-m",
+            "D:\\rtp-export\\c1b-export\\clean-marker-p2-Q4_K_M.gguf",
+            "--lora",
+            "D:\\rtp-export\\c1b-export\\clean-marker-p2-lora-f16.gguf",
+            "--mmproj",
+            "F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+            "--image",
+            "E:\\rtp-qwen3-vl4b-migration-20261201\\native-capability-20261201\\vision-card.png",
+            "--image-min-tokens",
+            "1024",
+            "-p",
+            "Read the 6-character code and TTL_MS on this card. Then give the card location as <|box_start|>x1, y1, x2, y2<|box_end|>.",
+            "-n",
+            "64",
+            "--temp",
+            "0"
+          ],
+          "exit_code": 0,
+          "wall_ms": 17201.0,
+          "log_file": "artifacts/research/qwen3-vl-4b/audit-fixes-20261201/native-capability-slotted/deployed_c1b_slot_lora/vision_card_7k3m9q.log",
+          "stdout": "The 6-character code is: 7K3M9Q\nThe TTL_MS is: 8500\nThe card location is: 🛔11, 11, 987, 987🛔",
+          "stderr_tail": "ant<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHi there<|im_end|>\n<|im_start|>user\nHow are you?<|im_end|>\n<|im_start|>assistant\n\n0.03.065.751 I main: loading model: D:\\rtp-export\\c1b-export\\clean-marker-p2-Q4_K_M.gguf\n0.03.065.757 W WARN: This is an experimental CLI for testing multimodal capability.\n0.03.065.758 W       For normal use cases, please use the standard llama-cli"
+        }
+      }
+    }
+  }
+}

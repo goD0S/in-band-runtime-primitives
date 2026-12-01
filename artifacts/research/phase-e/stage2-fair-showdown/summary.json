@@ -1,0 +1,240 @@
+{
+  "mode": "fair_equal_budget_dedicated_adapters",
+  "fair_arms_dir": "artifacts/research/phase-e/fair-arms-v5",
+  "deadline_ms": 3500.0,
+  "total_records": 108,
+  "by_track_and_arm": {
+    "E1": {
+      "a3plus_host_atomic": {
+        "n": 20,
+        "correct_within_deadline": 20,
+        "correct_any_time": 20,
+        "deadline_curve_correct": {
+          "D700ms": 2,
+          "D900ms": 11,
+          "D1200ms": 20,
+          "D1500ms": 20,
+          "D3500ms": 20
+        },
+        "deadline_misses": 0,
+        "invalid_parse": 0,
+        "triggered_or_called": 20,
+        "post_read_world_changed": 0,
+        "commit_ms_p50": 869.75,
+        "commit_ms_p95": 1061.3,
+        "trigger_ms_p50": null,
+        "inject_or_tool_ms_p50": 0.0,
+        "last_read_to_commit_p50": 0.0
+      },
+      "a4_tool_call_kv": {
+        "n": 20,
+        "correct_within_deadline": 16,
+        "correct_any_time": 16,
+        "deadline_curve_correct": {
+          "D700ms": 0,
+          "D900ms": 0,
+          "D1200ms": 0,
+          "D1500ms": 4,
+          "D3500ms": 16
+        },
+        "deadline_misses": 0,
+        "invalid_parse": 0,
+        "triggered_or_called": 20,
+        "post_read_world_changed": 0,
+        "commit_ms_p50": 1552.55,
+        "commit_ms_p95": 1633.77,
+        "trigger_ms_p50": 1130.84,
+        "inject_or_tool_ms_p50": 72.75,
+        "last_read_to_commit_p50": 422.97
+      },
+      "a5_inband_rpi": {
+        "n": 20,
+        "correct_within_deadline": 11,
+        "correct_any_time": 11,
+        "deadline_curve_correct": {
+          "D700ms": 1,
+          "D900ms": 8,
+          "D1200ms": 10,
+          "D1500ms": 11,
+          "D3500ms": 11
+        },
+        "deadline_misses": 0,
+        "invalid_parse": 0,
+        "triggered_or_called": 20,
+        "post_read_world_changed": 4,
+        "commit_ms_p50": 810.44,
+        "commit_ms_p95": 1160.15,
+        "trigger_ms_p50": 357.59,
+        "inject_or_tool_ms_p50": 73.6,
+        "last_read_to_commit_p50": 454.84
+      }
+    },
+    "E2": {
+      "a1_prefill_frozen": {
+        "n": 16,
+        "correct_within_deadline": 9,
+        "correct_any_time": 9,
+        "deadline_curve_correct": {
+          "D700ms": 7,
+          "D900ms": 9,
+          "D1200ms": 9,
+          "D1500ms": 9,
+          "D3500ms": 9
+        },
+        "deadline_misses": 0,
+        "invalid_parse": 0,
+        "triggered_or_called": 0,
+        "post_read_world_changed": 0,
+        "commit_ms_p50": 660.38,
+        "commit_ms_p95": 716.95,
+        "trigger_ms_p50": null,
+        "inject_or_tool_ms_p50": 0.0,
+        "last_read_to_commit_p50": 660.38
+      },
+      "a4_tool_call_kv": {
+        "n": 16,
+        "correct_within_deadline": 15,
+        "correct_any_time": 15,
+        "deadline_curve_correct": {
+          "D700ms": 0,
+          "D900ms": 0,
+          "D1200ms": 3,
+          "D1500ms": 15,
+          "D3500ms": 15
+        },
+        "deadline_misses": 0,
+        "invalid_parse": 0,
+        "triggered_or_called": 16,
+        "post_read_world_changed": 0,
+        "commit_ms_p50": 1284.79,
+        "commit_ms_p95": 1439.43,
+        "trigger_ms_p50": 954.83,
+        "inject_or_tool_ms_p50": 53.37,
+        "last_read_to_commit_p50": 361.75
+      },
+      "a5_inband_rpi": {
+        "n": 16,
+        "correct_within_deadline": 14,
+        "correct_any_time": 14,
+        "deadline_curve_correct": {
+          "D700ms": 10,
+          "D900ms": 14,
+          "D1200ms": 14,
+          "D1500ms": 14,
+          "D3500ms": 14
+        },
+        "deadline_misses": 0,
+        "invalid_parse": 0,
+        "triggered_or_called": 16,
+        "post_read_world_changed": 4,
+        "commit_ms_p50": 654.63,
+        "commit_ms_p95": 727.29,
+        "trigger_ms_p50": 294.75,
+        "inject_or_tool_ms_p50": 56.47,
+        "last_read_to_commit_p50": 355.08
+      }
+    }
+  },
+  "paired_comparisons": {
+    "E1:a5_inband_rpi_vs_a4_tool_call_kv": {
+      "n_pairs": 20,
+      "paired_commit_diff_a_minus_b_p50_ms": -672.33,
+      "paired_speedup_b_over_a_p50": 1.88,
+      "by_deadline": {
+        "D900ms": {
+          "a_wins": 8,
+          "b_wins": 0,
+          "ties": 12,
+          "mcnemar_p": 0.007812
+        },
+        "D1200ms": {
+          "a_wins": 10,
+          "b_wins": 0,
+          "ties": 10,
+          "mcnemar_p": 0.001953
+        },
+        "D3500ms": {
+          "a_wins": 2,
+          "b_wins": 7,
+          "ties": 11,
+          "mcnemar_p": 0.179688
+        }
+      }
+    },
+    "E1:a5_inband_rpi_vs_a3plus_host_atomic": {
+      "n_pairs": 20,
+      "paired_commit_diff_a_minus_b_p50_ms": -30.71,
+      "paired_speedup_b_over_a_p50": 1.036,
+      "by_deadline": {
+        "D900ms": {
+          "a_wins": 4,
+          "b_wins": 7,
+          "ties": 9,
+          "mcnemar_p": 0.548828
+        },
+        "D1200ms": {
+          "a_wins": 0,
+          "b_wins": 10,
+          "ties": 10,
+          "mcnemar_p": 0.001953
+        },
+        "D3500ms": {
+          "a_wins": 0,
+          "b_wins": 9,
+          "ties": 11,
+          "mcnemar_p": 0.003906
+        }
+      }
+    },
+    "E2:a5_inband_rpi_vs_a4_tool_call_kv": {
+      "n_pairs": 16,
+      "paired_commit_diff_a_minus_b_p50_ms": -624.44,
+      "paired_speedup_b_over_a_p50": 1.929,
+      "by_deadline": {
+        "D900ms": {
+          "a_wins": 14,
+          "b_wins": 0,
+          "ties": 2,
+          "mcnemar_p": 0.000122
+        },
+        "D1200ms": {
+          "a_wins": 12,
+          "b_wins": 1,
+          "ties": 3,
+          "mcnemar_p": 0.003418
+        },
+        "D3500ms": {
+          "a_wins": 1,
+          "b_wins": 2,
+          "ties": 13,
+          "mcnemar_p": 1.0
+        }
+      }
+    },
+    "E2:a5_inband_rpi_vs_a1_prefill_frozen": {
+      "n_pairs": 16,
+      "paired_commit_diff_a_minus_b_p50_ms": 25.31,
+      "paired_speedup_b_over_a_p50": 0.964,
+      "by_deadline": {
+        "D900ms": {
+          "a_wins": 5,
+          "b_wins": 0,
+          "ties": 11,
+          "mcnemar_p": 0.0625
+        },
+        "D1200ms": {
+          "a_wins": 5,
+          "b_wins": 0,
+          "ties": 11,
+          "mcnemar_p": 0.0625
+        },
+        "D3500ms": {
+          "a_wins": 5,
+          "b_wins": 0,
+          "ties": 11,
+          "mcnemar_p": 0.0625
+        }
+      }
+    }
+  }
+}

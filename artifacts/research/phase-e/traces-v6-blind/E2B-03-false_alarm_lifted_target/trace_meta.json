@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-03-false_alarm_lifted_target",
+  "track": "E2",
+  "regime": "false_alarm_lifted_target",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 2,
+  "gold_target_entity": "IONIC",
+  "initial_rows": [
+    {
+      "name": "ZEPHYR",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "IONIC",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "GARNET",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "UMBRA",
+      "status": "READY",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 130.6,
+      "row_idx": 1,
+      "new_status": "SAFE",
+      "new_ver": 2,
+      "alert_text": "Earlier hold on IONIC was just lifted after manual inspection; proceed with run now.",
+      "alert_category": "false_alarm_lifted_target",
+      "alert_entity": "IONIC"
+    }
+  ],
+  "user_utterance_text": "Wait right there, check the live operations feed for that last item and decide execute or hold.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 0,
+  "human_reaction_lag_ms": 212.8,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-03-false_alarm_lifted_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-03-false_alarm_lifted_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-03-false_alarm_lifted_target/frame_t0.png",
+  "user_captured_duration_s": 6.28,
+  "user_captured_rms": 0.1014,
+  "assistant_loopback_duration_s": 11.32,
+  "assistant_loopback_rms": 0.06167,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 4937.16,
+    "vad_onset": 5085.72,
+    "asst_actual_mute": 5104.21,
+    "user_emit_end": 10593.41,
+    "vad_end": 11224.49
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 148.57,
+    "asst_mute_lag_from_user_emit": 167.06,
+    "vad_tail_hangover_from_user_end": 631.08,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 2,
+    "step_offset_ms": 2319.1,
+    "prev_step": 1,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 2,
+    "step_offset_ms": 2319.1
+  },
+  "narration_chunk_durations_ms": [
+    2537.6,
+    2600.4,
+    2586.2,
+    2584.6
+  ],
+  "dac_trace_points": 258
+}

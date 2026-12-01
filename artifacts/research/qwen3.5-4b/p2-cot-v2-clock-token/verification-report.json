@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "read_only": true,
+  "out": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3.5-4b/p2-cot-v2-clock-token",
+  "source": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-4b/p2-cot-v2-data",
+  "checks": {
+    "clock_record_matches_spec": true,
+    "tokenizer_snapshot_intact": true,
+    "tokenizer_roundtrip_and_native_ids": true,
+    "dataset_hashes_match_manifest": true,
+    "manifest_marker_block": true,
+    "source_frozen_and_heldout_byte_identical": true,
+    "row_identity_and_order": true,
+    "rows_reproduce_from_source": true,
+    "masks_preserved_prompt_injected_masked": true,
+    "clock_accounting_1024_prompt_640_sampled": true,
+    "recorded_diff_recomputes": true
+  },
+  "dataset": {
+    "rows": 1024,
+    "by_kind": {
+      "auto_clock": 192,
+      "cot_clock": 640,
+      "direct_evidence": 192
+    },
+    "old_tokens": 362386,
+    "new_tokens": 366142,
+    "token_delta": 3756,
+    "marker_literals_rewritten": 1664,
+    "marker_literals_by_source": {
+      "prompt": 1024,
+      "sampled": 640
+    },
+    "text_segments_rewritten": 1664,
+    "clock_in_prompt_tokens": 1024,
+    "clock_in_sampled_tokens": 640,
+    "clock_in_injected_tokens": 0,
+    "old_supervised_tokens": 41775,
+    "new_supervised_tokens": 43373,
+    "rows_with_sampled_clock": 640,
+    "max_new_tokens": 419
+  },
+  "destination_hashes": {
+    "train-sft.jsonl": "934cd0810fc4b6d64a6fb0e6ecab7f086a8bc31e696320b4a441f90599d31146",
+    "heldout-cases.jsonl": "ba2ed237b1ec4ba8cab4221e61f317905d44923006108b73a98d714d441ca1f9"
+  },
+  "tokenizer": {
+    "dir": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3.5-4b/p2-cot-v2-clock-token/tokenizer",
+    "length": 248078
+  }
+}

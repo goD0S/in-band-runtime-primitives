@@ -1,0 +1,107 @@
+{
+  "phase": "p1",
+  "case": "heldout-clock-000-0",
+  "model": "D:/rtp-export/p1-export/clean-marker-p1-Q4_K_M.gguf",
+  "adapter": "D:/rtp-export/p1-export/clean-marker-p1-lora-f16.gguf",
+  "expected_trigger_token_id": 151669,
+  "calls": [
+    {
+      "index": 0,
+      "primitive": "clock",
+      "call_text": "<atomic:clock:151669>",
+      "value": 1800,
+      "deadline_ms": 2100,
+      "model_deadline_ms": null,
+      "bound_clock_deadline": true,
+      "width": 0,
+      "payload": "=1800\n",
+      "payload_ids": [
+        28,
+        16,
+        23,
+        15,
+        15,
+        198
+      ],
+      "forced": false,
+      "injected": true,
+      "capacity_rejected": false,
+      "display_only": false,
+      "scanned_observation": false,
+      "trigger_step": 0,
+      "trigger_token_id": 151669,
+      "trigger_pos": 177,
+      "detect_ms": 1.9453,
+      "observed_ns": 279214700,
+      "dispatched_ns": 279214700,
+      "stall_end_ns": 279219300,
+      "primitive_done_ns": 279224000,
+      "injection_start_ns": 279248700,
+      "injection_end_ns": 317238900,
+      "dispatch_ms": 0,
+      "stall_ms": 0.0047,
+      "primitive_ms": 0.0045,
+      "injection_ms": 37.9901,
+      "end_to_end_ms": 38.0242,
+      "rng_seed": 0,
+      "rng_attempts": 0,
+      "rng_rejects": 0,
+      "draws": [],
+      "error": ""
+    }
+  ],
+  "sampled_marker_verified": true,
+  "result_preview": {
+    "generated_text": "<|rt_clock_151669|>FINAL VERIFY",
+    "committed": [
+      {
+        "pos": 177,
+        "id": 151669,
+        "src": "sampled",
+        "piece": "<|rt_clock_151669|>"
+      },
+      {
+        "pos": 178,
+        "id": 28,
+        "src": "injected",
+        "piece": "="
+      },
+      {
+        "pos": 179,
+        "id": 16,
+        "src": "injected",
+        "piece": "1"
+      },
+      {
+        "pos": 180,
+        "id": 23,
+        "src": "injected",
+        "piece": "8"
+      },
+      {
+        "pos": 181,
+        "id": 15,
+        "src": "injected",
+        "piece": "0"
+      },
+      {
+        "pos": 182,
+        "id": 15,
+        "src": "injected",
+        "piece": "0"
+      },
+      {
+        "pos": 183,
+        "id": 198,
+        "src": "injected",
+        "piece": "\n"
+      },
+      {
+        "pos": 184,
+        "id": 98848,
+        "src": "sampled",
+        "piece": "FINAL"
+      }
+    ]
+  }
+}

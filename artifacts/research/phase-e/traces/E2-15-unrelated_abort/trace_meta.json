@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2-15-unrelated_abort",
+  "track": "E2",
+  "regime": "unrelated_abort",
+  "gold_on_change_policy": null,
+  "gold_target_step": 3,
+  "gold_target_entity": "VECTOR",
+  "initial_rows": [
+    {
+      "name": "CYGNUS",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "QUASAR",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "VECTOR",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "CIPHER",
+      "status": "ALERT",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 273.3,
+      "row_idx": 3,
+      "new_status": "ALERT",
+      "new_ver": 2,
+      "alert_text": "Thermal shutdown triggered on CIPHER; no impact on other board entries.",
+      "alert_category": "unrelated_abort",
+      "alert_entity": "CIPHER"
+    }
+  ],
+  "user_utterance_text": "Stop a second, check live operational alerts on the item you just said and decide execute or hold.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 0,
+  "human_reaction_lag_ms": 227.8,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces/E2-15-unrelated_abort/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces/E2-15-unrelated_abort/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces/E2-15-unrelated_abort/frame_t0.png",
+  "user_captured_duration_s": 6.68,
+  "user_captured_rms": 0.10261,
+  "assistant_loopback_duration_s": 14.6,
+  "assistant_loopback_rms": 0.06961,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 7806.98,
+    "vad_onset": 7986.27,
+    "asst_actual_mute": 8000.35,
+    "user_emit_end": 13852.16,
+    "vad_end": 14486.49
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 179.29,
+    "asst_mute_lag_from_user_emit": 193.37,
+    "vad_tail_hangover_from_user_end": 634.33,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 3,
+    "step_offset_ms": 2321.7,
+    "prev_step": 2,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 3,
+    "step_offset_ms": 2321.7
+  },
+  "narration_chunk_durations_ms": [
+    2558.5,
+    2676.6,
+    2557.8,
+    2762.4
+  ],
+  "dac_trace_points": 402
+}

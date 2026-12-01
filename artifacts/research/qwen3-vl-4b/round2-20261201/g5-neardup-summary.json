@@ -1,0 +1,177 @@
+{
+  "records": 300,
+  "arms": {
+    "active": {
+      "clock": {
+        "total": 60,
+        "correct": 60,
+        "valid_calls": 60,
+        "any_calls": 60,
+        "total_ms": {
+          "p50": 546.752,
+          "p95": 1642.511
+        },
+        "net_total_ms": {
+          "p50": 163.515,
+          "p95": 171.255
+        },
+        "generate_ms": {
+          "p50": 127.502,
+          "p95": 135.651
+        },
+        "injection_ms": {
+          "p50": 7.266,
+          "p95": 13.441
+        },
+        "trigger_tokens": 60,
+        "payload_tokens": 330,
+        "trigger_tokens_mean": 1,
+        "payload_tokens_mean": 5.5
+      },
+      "rand": {
+        "total": 60,
+        "correct": 60,
+        "valid_calls": 60,
+        "any_calls": 60,
+        "total_ms": {
+          "p50": 167.831,
+          "p95": 185.158
+        },
+        "net_total_ms": {
+          "p50": 167.831,
+          "p95": 185.158
+        },
+        "generate_ms": {
+          "p50": 132.447,
+          "p95": 149.946
+        },
+        "injection_ms": {
+          "p50": 7.142,
+          "p95": 8.102
+        },
+        "trigger_tokens": 60,
+        "payload_tokens": 180,
+        "trigger_tokens_mean": 1,
+        "payload_tokens_mean": 3
+      },
+      "evidence": {
+        "total": 60,
+        "correct": 60,
+        "valid_calls": 0,
+        "any_calls": 0,
+        "total_ms": {
+          "p50": 146.986,
+          "p95": 160.017
+        },
+        "net_total_ms": {
+          "p50": 146.986,
+          "p95": 160.017
+        },
+        "generate_ms": {
+          "p50": 111.957,
+          "p95": 124.549
+        },
+        "injection_ms": {
+          "p50": null,
+          "p95": null
+        },
+        "trigger_tokens": 0,
+        "payload_tokens": 0,
+        "trigger_tokens_mean": 0,
+        "payload_tokens_mean": 0,
+        "quoted_total": 30,
+        "quoted_correct": 30,
+        "quoted_false_calls": 0,
+        "clean_correct": 30
+      },
+      "overall": {
+        "total": 180,
+        "correct": 180
+      }
+    },
+    "scheduled": {
+      "clock": {
+        "total": 60,
+        "correct": 60,
+        "valid_calls": 60,
+        "any_calls": 60,
+        "total_ms": {
+          "p50": 164.444,
+          "p95": 169.217
+        },
+        "net_total_ms": {
+          "p50": 164.444,
+          "p95": 169.217
+        },
+        "generate_ms": {
+          "p50": null,
+          "p95": null
+        },
+        "injection_ms": {
+          "p50": null,
+          "p95": null
+        },
+        "trigger_tokens": 60,
+        "payload_tokens": 330,
+        "trigger_tokens_mean": 1,
+        "payload_tokens_mean": 5.5
+      },
+      "rand": {
+        "total": 60,
+        "correct": 60,
+        "valid_calls": 60,
+        "any_calls": 60,
+        "total_ms": {
+          "p50": 169.164,
+          "p95": 183.052
+        },
+        "net_total_ms": {
+          "p50": 169.164,
+          "p95": 183.052
+        },
+        "generate_ms": {
+          "p50": null,
+          "p95": null
+        },
+        "injection_ms": {
+          "p50": null,
+          "p95": null
+        },
+        "trigger_tokens": 60,
+        "payload_tokens": 180,
+        "trigger_tokens_mean": 1,
+        "payload_tokens_mean": 3
+      },
+      "overall": {
+        "total": 120,
+        "correct": 120
+      }
+    }
+  },
+  "paired": {
+    "active": {
+      "clock": {
+        "pairs": 30,
+        "both_correct": 30,
+        "answers_change": 30
+      },
+      "rand": {
+        "pairs": 30,
+        "both_correct": 30,
+        "answers_change": 30
+      }
+    },
+    "scheduled": {
+      "clock": {
+        "pairs": 30,
+        "both_correct": 30,
+        "answers_change": 30
+      },
+      "rand": {
+        "pairs": 30,
+        "both_correct": 30,
+        "answers_change": 30
+      }
+    }
+  }
+}

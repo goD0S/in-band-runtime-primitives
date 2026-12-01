@@ -1,0 +1,18 @@
+{
+  "time_hong_kong": "2026-12-01T03:25:06.845402+08:00",
+  "steps": 128,
+  "epoch": 1.0,
+  "examples": 1024,
+  "trainable": 33030144,
+  "total": 4470845952,
+  "loss": 0.13918382906224736,
+  "metrics": {
+    "train_runtime": 848.3137,
+    "train_samples_per_second": 1.207,
+    "train_steps_per_second": 0.151,
+    "train_loss": 0.13918382906224736,
+    "epoch": 1.0
+  },
+  "peak_allocated_gib": 4.807663917541504,
+  "adapter_sha256": "938f3521ddddfb998a16c7ee9386ba5cc480b90758136c321f4765610591157b"
+}

@@ -1,0 +1,242 @@
+{
+  "model": "F:/AI/metatuned/qwen3-vl-4b-gguf/Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+  "seed": 901876,
+  "groups": {
+    "512-short": {
+      "payload_tokens": 1,
+      "token_sha256": "d298bf4e1a18469adb1e64f1f0e2393df90f42715126070a9861f161ea71ff02",
+      "cached": {
+        "trials": 20,
+        "host_ms": {
+          "median": 12.0567,
+          "p95": 12.3971
+        },
+        "same_next_as_native": 20,
+        "prefill_ms": {
+          "median": 105.5675,
+          "p95": 106.99
+        },
+        "restore_ms": {
+          "median": 12.00265,
+          "p95": 12.3418
+        },
+        "prepare_ms": {
+          "median": 0.0942,
+          "p95": 0.1609
+        },
+        "forward_ms": {
+          "median": 11.879650000000002,
+          "p95": 12.258
+        },
+        "minus_native_ms": {
+          "median": 0.43129999999999935,
+          "ci95": [
+            0.04875000000000096,
+            0.7654000000000005
+          ],
+          "positive": 15
+        },
+        "prepare_minus_native_ms": {
+          "median": 0.06384999999999999,
+          "ci95": [
+            0.056900000000000006,
+            0.07395
+          ],
+          "positive": 20
+        }
+      },
+      "http": {
+        "trials": 20,
+        "host_ms": {
+          "median": 13.16355,
+          "p95": 13.9067
+        },
+        "same_next_as_native": 20,
+        "cache_n": [
+          512
+        ],
+        "prompt_n": [
+          2
+        ],
+        "tokens_cached_field": [
+          514
+        ],
+        "difference_of_host_medians_ms": 1.7875000000000014
+      },
+      "native": {
+        "trials": 20,
+        "host_ms": {
+          "median": 11.37605,
+          "p95": 12.1603
+        },
+        "same_next_as_native": 20,
+        "prefill_ms": {
+          "median": 104.5725,
+          "p95": 106.614
+        },
+        "restore_ms": {
+          "median": 11.332,
+          "p95": 12.1426
+        },
+        "prepare_ms": {
+          "median": 0.03015,
+          "p95": 0.0518
+        },
+        "forward_ms": {
+          "median": 11.3034,
+          "p95": 12.1137
+        }
+      },
+      "replay": {
+        "trials": 20,
+        "host_ms": {
+          "median": 114.8927,
+          "p95": 116.7953
+        },
+        "same_next_as_native": 20,
+        "prefill_ms": {
+          "median": 104.888,
+          "p95": 106.79
+        },
+        "restore_ms": {
+          "median": 114.83250000000001,
+          "p95": 116.746
+        },
+        "prepare_ms": {
+          "median": 0.031,
+          "p95": 0.0339
+        },
+        "forward_ms": {
+          "median": 114.801,
+          "p95": 116.712
+        },
+        "minus_native_ms": {
+          "median": 103.5239,
+          "ci95": [
+            102.87100000000001,
+            104.69800000000001
+          ],
+          "positive": 20
+        }
+      }
+    },
+    "512-xml": {
+      "payload_tokens": 11,
+      "token_sha256": "87b4d062c5a2e9e558914a22e16e3ed0d873fcc4bffc07e663241e14ae4aafdf",
+      "cached": {
+        "trials": 20,
+        "host_ms": {
+          "median": 15.45625,
+          "p95": 15.6771
+        },
+        "same_next_as_native": 20,
+        "prefill_ms": {
+          "median": 104.476,
+          "p95": 105.694
+        },
+        "restore_ms": {
+          "median": 15.404,
+          "p95": 15.6221
+        },
+        "prepare_ms": {
+          "median": 0.13495000000000001,
+          "p95": 0.2098
+        },
+        "forward_ms": {
+          "median": 15.27685,
+          "p95": 15.4254
+        },
+        "minus_native_ms": {
+          "median": 0.19789999999999974,
+          "ci95": [
+            -0.12595000000000134,
+            0.6378500000000003
+          ],
+          "positive": 12
+        },
+        "prepare_minus_native_ms": {
+          "median": 0.05984999999999999,
+          "ci95": [
+            0.051549999999999985,
+            0.07784999999999999
+          ],
+          "positive": 20
+        }
+      },
+      "http": {
+        "trials": 20,
+        "host_ms": {
+          "median": 16.2729,
+          "p95": 17.1854
+        },
+        "same_next_as_native": 20,
+        "cache_n": [
+          512
+        ],
+        "prompt_n": [
+          12
+        ],
+        "tokens_cached_field": [
+          524
+        ],
+        "difference_of_host_medians_ms": 0.9585000000000008
+      },
+      "native": {
+        "trials": 20,
+        "host_ms": {
+          "median": 15.3144,
+          "p95": 15.6489
+        },
+        "same_next_as_native": 20,
+        "prefill_ms": {
+          "median": 104.3765,
+          "p95": 105.359
+        },
+        "restore_ms": {
+          "median": 15.2364,
+          "p95": 15.6443
+        },
+        "prepare_ms": {
+          "median": 0.07575000000000001,
+          "p95": 0.0863
+        },
+        "forward_ms": {
+          "median": 15.160499999999999,
+          "p95": 15.5601
+        }
+      },
+      "replay": {
+        "trials": 20,
+        "host_ms": {
+          "median": 118.3851,
+          "p95": 119.9141
+        },
+        "same_next_as_native": 20,
+        "prefill_ms": {
+          "median": 104.5195,
+          "p95": 105.74
+        },
+        "restore_ms": {
+          "median": 118.328,
+          "p95": 119.875
+        },
+        "prepare_ms": {
+          "median": 0.07685,
+          "p95": 0.0986
+        },
+        "forward_ms": {
+          "median": 118.245,
+          "p95": 119.789
+        },
+        "minus_native_ms": {
+          "median": 103.29075,
+          "ci95": [
+            102.7166,
+            103.69784999999999
+          ],
+          "positive": 20
+        }
+      }
+    }
+  }
+}

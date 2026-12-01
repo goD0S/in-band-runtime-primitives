@@ -1,0 +1,76 @@
+{
+  "trial_id": "E1-01-no_change",
+  "track": "E1",
+  "regime": "no_change",
+  "gold_on_change_policy": "HOLD",
+  "gold_target_step": 1,
+  "gold_target_entity": "GLACIER",
+  "initial_rows": [
+    {
+      "name": "GLACIER",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "KESTREL",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "AURORA",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "VECTOR",
+      "status": "READY",
+      "ver": 1
+    }
+  ],
+  "events": [],
+  "user_utterance_text": "Hold on, run the item you just read if it is still unchanged, otherwise hold it.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 243.3,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces/E1-01-no_change/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces/E1-01-no_change/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces/E1-01-no_change/frame_t0.png",
+  "user_captured_duration_s": 5.26,
+  "user_captured_rms": 0.09776,
+  "assistant_loopback_duration_s": 7.62,
+  "assistant_loopback_rms": 0.05546,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 2256.72,
+    "vad_onset": 2391.75,
+    "asst_actual_mute": 2410.76,
+    "user_emit_end": 6876.67,
+    "vad_end": 7510.97
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 135.03,
+    "asst_mute_lag_from_user_emit": 154.04,
+    "vad_tail_hangover_from_user_end": 634.3,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 1,
+    "step_offset_ms": 2336.7,
+    "prev_step": null,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 1,
+    "step_offset_ms": 2336.7
+  },
+  "narration_chunk_durations_ms": [
+    2607.0,
+    2692.7,
+    2757.9,
+    2589.5
+  ],
+  "dac_trace_points": 123
+}

@@ -1,0 +1,32 @@
+CMD: ['F:\\llamacpp\\llama-mtmd-cli.exe', '-m', 'D:\\rtp-export\\p1-export\\clean-marker-p1-Q4_K_M.gguf', '--mmproj', 'F:\\AI\\metatuned\\qwen3-vl-4b-gguf\\mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf', '--image', 'E:\\rtp-qwen3-vl4b-migration-20261201\\native-capability-20261201\\grounding-card.png', '-c', '2048', '--image-min-tokens', '1024', '-p', 'Read the 6-character code on this card. Then give its location as <|box_start|>x1, y1, x2, y2<|box_end|>.', '-n', '48', '--temp', '0']
+EXIT: 0
+---STDOUT---
+
+The 6-character code on the card is "SDHCEE".
+
+Its location is:  
+**<|box_start|>128, 358, 570, 590<|box_end|>**
+
+
+
+---STDERR---
+0.00.123.364 I common_init_result: fitting params to device memory ...
+0.00.123.369 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.00.660.259 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.440.507 W llama_context: n_ctx_seq (2048) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.02.457.413 I common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.02.510.194 I mtmd_cli_context: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.03.049.435 I main: loading model: D:\rtp-export\p1-export\clean-marker-p1-Q4_K_M.gguf
+0.03.049.441 W WARN: This is an experimental CLI for testing multimodal capability.
+0.03.049.442 W       For normal use cases, please use the standard llama-cli
+

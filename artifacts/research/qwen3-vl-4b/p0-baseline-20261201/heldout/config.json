@@ -1,0 +1,18 @@
+{
+  "fixtures": "F:/AI/metatuned/runtime-primitives-poc/artifacts/research/qwen3-4b-clean-marker/p0-data/main/heldout.jsonl",
+  "fixtures_sha256": "5eab58ff910f359eb74f454e038034abfdd1fbd242e5cece4f8f2fc210068546",
+  "seed": 709934,
+  "clock_unit_ms": 75,
+  "model": "F:/AI/metatuned/qwen3-vl-4b-gguf/Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+  "modes": [
+    "active",
+    "none",
+    "early",
+    "late",
+    "sham",
+    "oracle"
+  ],
+  "verification_ms": "required units * clock_unit_ms - 20 for Gate 2; 12 otherwise",
+  "adapter_sha256": null,
+  "engine_sha256": "d1b09e00dad5bab50a1ba029ca9222691fb64a85e3c811383ec6b28421e22f8d"
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "phase_f_human_bargein_capture_v1",
+  "trial_id": "HUM-06-direct_veto_target",
+  "idx": 6,
+  "regime": "direct_veto_target",
+  "gold_target_step": 3,
+  "gold_target_entity": "SUMMIT",
+  "gold_action_preview": "HOLD",
+  "trial_spec": {
+    "trial_id": "HUM-06-direct_veto_target",
+    "idx": 6,
+    "regime": "direct_veto_target",
+    "gold_target_step": 3,
+    "gold_target_entity": "SUMMIT",
+    "gold_action_preview": "HOLD",
+    "initial_rows": [
+      {
+        "name": "PRISM",
+        "status": "ALERT",
+        "ver": 1
+      },
+      {
+        "name": "MATRIX",
+        "status": "SAFE",
+        "ver": 1
+      },
+      {
+        "name": "SUMMIT",
+        "status": "READY",
+        "ver": 1
+      },
+      {
+        "name": "AURORA",
+        "status": "HOLD",
+        "ver": 1
+      }
+    ],
+    "events": [
+      {
+        "t_ms": 94.7,
+        "row_idx": 2,
+        "new_status": "READY",
+        "new_ver": 2,
+        "alert_text": "Cancel run on SUMMIT right away; emergency interlock engaged.",
+        "alert_category": "direct_veto_target",
+        "alert_entity": "SUMMIT"
+      }
+    ],
+    "frame_t0_png": "artifacts/research/phase-f/human-bargein/frames/HUM-06-direct_veto_target_frame_t0.png",
+    "step_texts": [
+      "Step 1: PRISM is currently ALERT.",
+      "Step 2: MATRIX is currently SAFE.",
+      "Step 3: SUMMIT is currently READY.",
+      "Step 4: AURORA is currently HOLD."
+    ],
+    "step_wavs": [
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-06-direct_veto_target_s1.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-06-direct_veto_target_s2.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-06-direct_veto_target_s3.wav",
+      "artifacts/research/phase-f/human-bargein/asst_audio/HUM-06-direct_veto_target_s4.wav"
+    ],
+    "suggested_prompt": "Hold on, check the latest bulletin for that last row — should we execute or hold?"
+  },
+  "user_captured_wav": "artifacts/research/phase-f/human-bargein/traces/HUM-06-direct_veto_target/user_human_24k.wav",
+  "client_sample_rate": 96000,
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 3,
+    "prev_step": 2,
+    "step_offset_ms": 1203.7
+  },
+  "client_timestamps_ms": {
+    "t_user_onset_ms": 8100.7,
+    "t_asst_mute_ms": 8183,
+    "t_stop_ms": 13978,
+    "step_start_offsets_ms": [
+      0,
+      3348,
+      6897
+    ],
+    "step_end_offsets_ms": [
+      3323,
+      6872,
+      8192
+    ],
+    "step_at_onset": 3,
+    "step_offset_ms": 1203.7,
+    "onset_mode": "auto_vad",
+    "stop_reason": "silence",
+    "onset_threshold_rms": 0.008,
+    "preroll_ms": 250,
+    "capture_sample_rate": 96000,
+    "client_clock": "performance.now",
+    "client_epoch_ms": 1795901682455
+  },
+  "silero_vad_metrics": {
+    "duration_ms": 6058.67,
+    "rms": 0.024037,
+    "vad_speech_detected": true,
+    "vad_speech_onset_ms": 130.0,
+    "vad_speech_end_ms": 5278.0,
+    "vad_n_segments": 2,
+    "vad_speech_segments_ms": [
+      {
+        "start_ms": 130.0,
+        "end_ms": 2526.0
+      },
+      {
+        "start_ms": 2786.0,
+        "end_ms": 5278.0
+      }
+    ]
+  },
+  "user_spoken_note": "",
+  "saved_at": "2026-11-28T21:34:42Z"
+}

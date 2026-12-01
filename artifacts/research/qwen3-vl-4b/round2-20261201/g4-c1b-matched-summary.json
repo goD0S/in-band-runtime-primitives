@@ -1,0 +1,56 @@
+{
+  "records": 204,
+  "pairs": 12,
+  "seed": 2026112796,
+  "marker_text": "<|rt_clock_151669|>",
+  "marker_id": 151669,
+  "safety_margin_ms": 500,
+  "arms": {
+    "atomic_live": {
+      "n": 36,
+      "correct": 36,
+      "with_call": 36,
+      "marker_sampled": 36,
+      "wall_p50_ms": 3177.43,
+      "injected_p50_ms": 9424.5
+    },
+    "atomic_sham": {
+      "n": 36,
+      "correct": 0,
+      "with_call": 36,
+      "marker_sampled": 36,
+      "wall_p50_ms": 3464.3,
+      "injected_p50_ms": 250.0
+    },
+    "host_push": {
+      "n": 36,
+      "correct": 25,
+      "with_call": 0,
+      "marker_sampled": 0,
+      "wall_p50_ms": 3377.47,
+      "injected_p50_ms": null
+    },
+    "host_rule_known_card": {
+      "n": 36,
+      "correct": 24,
+      "with_call": 0,
+      "marker_sampled": 0,
+      "wall_p50_ms": 0.0
+    },
+    "no_clock": {
+      "n": 36,
+      "correct": 12,
+      "with_call": 0,
+      "marker_sampled": 0,
+      "wall_p50_ms": 3442.2,
+      "injected_p50_ms": null
+    },
+    "two_turn_reprefill": {
+      "n": 24,
+      "correct": 0,
+      "with_call": 0,
+      "marker_sampled": 0,
+      "wall_p50_ms": 7245.35
+    }
+  }
+}

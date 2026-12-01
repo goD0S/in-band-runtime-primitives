@@ -1,0 +1,38 @@
+{
+  "placeholder_slot_lora": {
+    "grounding_sdhcee": {
+      "exit_code": 0,
+      "wall_ms": 5403.5,
+      "stdout": "<|vision_pad|>0, 340, 998, 620\n\nThe 6-character code is \"SDHCEE\"."
+    },
+    "vision_7k3m9q": {
+      "exit_code": 0,
+      "wall_ms": 5976.4,
+      "stdout": "The 6-character code is: **7K3M9Q**\n\nThe TTL_MS is: **8500**\n\nThe card location is: **<|vision_pad|>0, 0, 999, 999**"
+    }
+  },
+  "placeholder_slot_only": {
+    "grounding_sdhcee": {
+      "exit_code": 0,
+      "wall_ms": 4925.8,
+      "stdout": "<|vision_pad|><|video_pad|>历<|video_pad|>：<|video_pad|>历<|video_pad|>：<|video_pad|>历：历：历：历：历：历：历：历：历：历：历：历：历：历：历：历：历：历：历："
+    },
+    "vision_7k3m9q": {
+      "exit_code": 0,
+      "wall_ms": 5163.5,
+      "stdout": "The 6-character code is: 7K3M9Q  \nThe TTL_MS is: 8500  \n\nThe card location is:  \n<|vision_pad|> <|video_pad|>7, 12, 977, 9"
+    }
+  },
+  "dedicated_p1_slot_only": {
+    "grounding_sdhcee": {
+      "exit_code": 0,
+      "wall_ms": 5418.2,
+      "stdout": "The 6-character code on the card is \"SDHCEE\".\n\nIts location is:  \n**<|box_start|>128, 358, 570, 590<|box_end|>**"
+    },
+    "vision_7k3m9q": {
+      "exit_code": 0,
+      "wall_ms": 4986.1,
+      "stdout": "The 6-character code is: 7K3M9Q  \nThe TTL_MS is: 8500  \n\nThe card location is:  \n<|rt_rand4_151671|>�11, 11, 977, 9"
+    }
+  }
+}

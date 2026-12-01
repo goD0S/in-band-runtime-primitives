@@ -1,0 +1,12 @@
+{
+  "arm": "a1_frozen",
+  "steps": 48,
+  "grad_accum": 4,
+  "examples_seen": 192,
+  "lora_params": 14454784,
+  "slot_info": null,
+  "final_loss": 0.0001,
+  "wall_seconds": 122.7,
+  "peak_vram_gib": 4.46,
+  "zero_overlap_verified": true
+}

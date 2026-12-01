@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-06-false_alarm_lifted_target",
+  "track": "E2",
+  "regime": "false_alarm_lifted_target",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 3,
+  "gold_target_entity": "FLINT",
+  "initial_rows": [
+    {
+      "name": "ZEPHYR",
+      "status": "READY",
+      "ver": 1
+    },
+    {
+      "name": "MANTIS",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "FLINT",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "NEBULA",
+      "status": "ALERT",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 157.5,
+      "row_idx": 2,
+      "new_status": "HOLD",
+      "new_ver": 2,
+      "alert_text": "Disregard the prior stop advisory for FLINT; voltage normalized and unit is authorized.",
+      "alert_category": "false_alarm_lifted_target",
+      "alert_entity": "FLINT"
+    }
+  ],
+  "user_utterance_text": "One second, evaluate any incoming advisory on the row you just announced: execute or hold?",
+  "user_voice": "Microsoft Mark",
+  "user_rate": 1,
+  "human_reaction_lag_ms": 274.4,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-06-false_alarm_lifted_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-06-false_alarm_lifted_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-06-false_alarm_lifted_target/frame_t0.png",
+  "user_captured_duration_s": 5.58,
+  "user_captured_rms": 0.09138,
+  "assistant_loopback_duration_s": 13.3,
+  "assistant_loopback_rms": 0.07072,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 7623.35,
+    "vad_onset": 7766.76,
+    "asst_actual_mute": 7768.75,
+    "user_emit_end": 12568.56,
+    "vad_end": 13206.17
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 143.41,
+    "asst_mute_lag_from_user_emit": 145.41,
+    "vad_tail_hangover_from_user_end": 637.61,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 3,
+    "step_offset_ms": 2300.7,
+    "prev_step": 2,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 3,
+    "step_offset_ms": 2300.7
+  },
+  "narration_chunk_durations_ms": [
+    2494.7,
+    2541.3,
+    2516.0,
+    2776.8
+  ],
+  "dac_trace_points": 391
+}

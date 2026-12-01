@@ -1,0 +1,200 @@
+{
+  "model": "F:\\AI\\metatuned\\lfm3-omni-2b",
+  "embed_key": "model.language_model.embed_tokens.weight",
+  "shape": [
+    128000,
+    2048
+  ],
+  "tie_word_embeddings": true,
+  "tokens": {
+    "124893": {
+      "token": "<|pad|>",
+      "norm": 0.1891,
+      "max_cos": 0.8539,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124894": {
+      "token": "<|startoftext|>",
+      "norm": 0.6926,
+      "max_cos": 0.1488,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124895": {
+      "token": "<|endoftext|>",
+      "norm": 1.4127,
+      "max_cos": 0.5325,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124896": {
+      "token": "<|fim_pre|>",
+      "norm": 0.1762,
+      "max_cos": 0.9992,
+      "near_dupes_gt_0.999": 4,
+      "status": "DEAD/COLLAPSED"
+    },
+    "124897": {
+      "token": "<|fim_mid|>",
+      "norm": 0.1747,
+      "max_cos": 0.9988,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124898": {
+      "token": "<|fim_suf|>",
+      "norm": 0.1739,
+      "max_cos": 0.9993,
+      "near_dupes_gt_0.999": 4,
+      "status": "DEAD/COLLAPSED"
+    },
+    "124899": {
+      "token": "<|im_start|>",
+      "norm": 0.5337,
+      "max_cos": 0.1643,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124900": {
+      "token": "<|im_end|>",
+      "norm": 1.312,
+      "max_cos": 0.5325,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124901": {
+      "token": "<think>",
+      "norm": 0.8961,
+      "max_cos": 0.3097,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124902": {
+      "token": "</think>",
+      "norm": 1.0541,
+      "max_cos": 0.4324,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124903": {
+      "token": "<|tool_list_start|>",
+      "norm": 0.1761,
+      "max_cos": 0.9989,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124904": {
+      "token": "<|tool_list_end|>",
+      "norm": 0.1758,
+      "max_cos": 0.9988,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124905": {
+      "token": "<|tool_call_start|>",
+      "norm": 0.9668,
+      "max_cos": 0.201,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124906": {
+      "token": "<|tool_call_end|>",
+      "norm": 0.9704,
+      "max_cos": 0.2888,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "124907": {
+      "token": "<image>",
+      "norm": 1.0195,
+      "max_cos": 0.1535,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "125012": {
+      "token": "<|audio_start|>",
+      "norm": 0.535,
+      "max_cos": 0.3232,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "125017": {
+      "token": "<tools>",
+      "norm": 1.0454,
+      "max_cos": 0.1393,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "125018": {
+      "token": "</tools>",
+      "norm": 1.0431,
+      "max_cos": 0.1572,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "125019": {
+      "token": "<tool_call>",
+      "norm": 0.8496,
+      "max_cos": 0.2839,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "125020": {
+      "token": "</tool_call>",
+      "norm": 1.0475,
+      "max_cos": 0.2374,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "125025": {
+      "token": "<tool_response>",
+      "norm": 0.9592,
+      "max_cos": 0.2175,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "125026": {
+      "token": "</tool_response>",
+      "norm": 0.8535,
+      "max_cos": 0.2001,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "125027": {
+      "token": "<additional_tools>",
+      "norm": 0.2286,
+      "max_cos": 0.6077,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "125028": {
+      "token": "</additional_tools>",
+      "norm": 0.2719,
+      "max_cos": 0.4982,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "125029": {
+      "token": "<|video|>",
+      "norm": 0.1746,
+      "max_cos": 0.9962,
+      "near_dupes_gt_0.999": 0,
+      "status": "ALIVE"
+    },
+    "125031": {
+      "token": "<|audio|>",
+      "norm": 0.1744,
+      "max_cos": 0.9992,
+      "near_dupes_gt_0.999": 9,
+      "status": "DEAD/COLLAPSED"
+    },
+    "125032": {
+      "token": "<|audio_out|>",
+      "norm": 0.1752,
+      "max_cos": 0.9996,
+      "near_dupes_gt_0.999": 32,
+      "status": "DEAD/COLLAPSED"
+    }
+  }
+}

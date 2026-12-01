@@ -1,0 +1,73 @@
+{
+  "version": "qwen3.5-4b-p2-cot-v2-pilot-run-v1",
+  "run_date_local": "2026-11-30",
+  "result_dir": "E:\\qwen35-pilot-eval\\eval",
+  "copied_to": "artifacts/research/qwen3.5-4b/p2-cot-v2-pilot/eval-20261130",
+  "launcher": "F:\\AI\\metatuned\\runtime-primitives-poc\\.opencode\\bridge\\tsk_mx2xyrmc3864df\\runs\\run_mx2xyrmdbe4d\\p2_matched_launch.ps1",
+  "invocation": "-Arm all -OutDir E:\\qwen35-pilot-eval\\eval (no -DryRun, no -Limit)",
+  "runtime": {
+    "binary": "out/build/Release/rtp_cli.exe (rtp_cli session mode, JSONL on stdin)",
+    "llamacpp": "b9460 Windows DLLs, F:\\llamacpp",
+    "gpu": "NVIDIA GeForce RTX 3070, 8192 MiB, driver 610.88",
+    "n_gpu_layers": "99 (default, ModelConfig in src/model_runner.h:17; no --ngl)",
+    "n_ctx": 1024,
+    "temperature": 0,
+    "max_steps": 96,
+    "post_steps": 64,
+    "atomic_clock_id": 248077,
+    "python": "3.14.9"
+  },
+  "models": {
+    "base": {
+      "path": "E:\\qwen35-pilot-eval\\qwen3.5-4b-p2-pristine-Q8_0-verified.gguf",
+      "size_bytes": 2862762240
+    },
+    "trained": {
+      "path": "E:\\qwen35-pilot-eval\\qwen3.5-4b-p2-clock-Q4_K_M-Q8_0.gguf",
+      "size_bytes": 2862762240
+    },
+    "adapter": null
+  },
+  "case_set": {
+    "path": "artifacts/research/qwen3.5-4b/p2-cot-v2-clock-token/heldout-cases.jsonl",
+    "rows": 80,
+    "cot_clock": 60,
+    "direct_evidence": 20
+  },
+  "summaries": {
+    "base": {
+      "cot_clock": {"total": 60, "triggered": 0, "valid_triggered": 0, "correct": 0, "false_calls": 0},
+      "direct_evidence": {"total": 20, "triggered": 0, "valid_triggered": 0, "correct": 11, "false_calls": 0}
+    },
+    "trained": {
+      "cot_clock": {"total": 60, "triggered": 60, "valid_triggered": 60, "correct": 59, "false_calls": 0, "trigger_ids": {"248077": 60}},
+      "direct_evidence": {"total": 20, "triggered": 0, "valid_triggered": 0, "correct": 20, "false_calls": 0}
+    }
+  },
+  "gates": {
+    "strict_compare_ok": true,
+    "integrity_ok": true,
+    "capability_ok": true,
+    "all_gates_true": true
+  },
+  "separate_runtime_smoke": {
+    "modeltest_trained": {"technical_pass": true, "display_logits_equal": true, "capacity_rejection": true},
+    "native_fim_trained": {
+      "prompt": "<|fim_prefix|>def add(a, b):\\n    <|fim_suffix|>\\n\\nprint(add(2, 3))<|fim_middle|>\\n",
+      "prompt_tokens": 21,
+      "native_fim_id_hits": {"248060": 1, "248061": 1, "248062": 1},
+      "clock_248077_in_prompt": 0,
+      "generated": "    return a + b\\n",
+      "sampled_tokens": 6,
+      "invariants_ok": true,
+      "runtime": "rtp_cli run --trigger none --n-ctx 512 --max-steps 24 --temperature 0"
+    }
+  },
+  "operational_incident": {
+    "symptom": "P2Session startup exceeded its fixed 90 s ready timeout on the first cold read of each distinct GGUF from E:",
+    "measured_cold_load_s": 139.2,
+    "measured_warm_load_s": 2.4,
+    "trained_arm_rerun": "after warming the GGUF into the OS page cache, load 2.4 s; -Arm trained only, base.json left untouched",
+    "harness_change": "none (no src or script edits)"
+  }
+}

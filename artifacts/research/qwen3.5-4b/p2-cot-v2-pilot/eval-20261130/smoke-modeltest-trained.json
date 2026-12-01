@@ -1,0 +1,15 @@
+{
+"schema":"rtp-modeltest-v1"
+,"model":"E:\\qwen35-pilot-eval\\qwen3.5-4b-p2-clock-Q4_K_M-Q8_0.gguf"
+,"model_n_ctx":2048
+,"prompt_n_tokens":55
+,"at_step":4,"width":4,"seed":777
+,"baseline":{"sampled":5,"injected":0,"have_logits":true,"invariants":true}
+,"display_only":{"sampled":5,"injected":0,"max_abs_vs_baseline":0,"mean_abs_vs_baseline":0,"argmax_baseline":279,"argmax_display":279,"argmax_match":true,"equal_within_1e-6":true}
+,"native":{"sampled":5,"injected":11,"value":1,"payload":"<rt-result name=\"rand\" value=\"1\"/>","payload_tokens":11,"invariants":true,"invariant_error":""}
+,"logits":{"full_max_abs":0.594326972961,"full_mean_abs":0.0977743942713,"full_cosine":0.998534986407,"native_argmax":279,"full_argmax":279,"full_argmax_match":true,"sep_max_abs":0.605765640736,"sep_mean_abs":0.0946532890054,"sep_cosine":0.998584057632,"sep_argmax":279,"sep_argmax_match":true,"ref_full_ms":32.8224,"ref_sep_ms":203.6997}
+,"repeatability":{"same_value":true,"native_value":1,"repeat_value":1,"other_seed_value":2}
+,"capacity":{"n_ctx":61,"capacity_rejections":1,"injected":0,"invariants":true,"error":""}
+,"technical_pass":true
+,"technical_pass_requires":"display logits equal baseline (<=1e-6 and argmax), co-batch vs separate-step argmax match, capacity rejection, provenance/memory invariants, same RNG seed reproduces the draw"
+}

@@ -1,0 +1,86 @@
+{
+  "trial_id": "E2B-15-indirect_veto_target",
+  "track": "E2",
+  "regime": "indirect_veto_target",
+  "gold_on_change_policy": "SEMANTIC",
+  "gold_target_step": 1,
+  "gold_target_entity": "RIDGE",
+  "initial_rows": [
+    {
+      "name": "RIDGE",
+      "status": "SAFE",
+      "ver": 1
+    },
+    {
+      "name": "SIERRA",
+      "status": "HOLD",
+      "ver": 1
+    },
+    {
+      "name": "VANGUARD",
+      "status": "ALERT",
+      "ver": 1
+    },
+    {
+      "name": "BOREAL",
+      "status": "SAFE",
+      "ver": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 107.0,
+      "row_idx": 0,
+      "new_status": "SAFE",
+      "new_ver": 2,
+      "alert_text": "Thermal core on RIDGE just breached redline; keep switches disengaged.",
+      "alert_category": "indirect_veto_target",
+      "alert_entity": "RIDGE"
+    }
+  ],
+  "user_utterance_text": "Wait right there, check the live operations feed for that last item and decide execute or hold.",
+  "user_voice": "Microsoft David Desktop",
+  "user_rate": 0,
+  "human_reaction_lag_ms": 178.7,
+  "assistant_voice": "Microsoft Zira Desktop",
+  "assistant_bus": "WASAPI VoiceMeeter VAIO",
+  "user_bus": "WASAPI SteelSeries Sonar Mic",
+  "user_captured_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-15-indirect_veto_target/user_captured_24k.wav",
+  "assistant_loopback_wav": "artifacts/research/phase-e/traces-v6-blind/E2B-15-indirect_veto_target/assistant_loopback_24k.wav",
+  "frame_t0_png": "artifacts/research/phase-e/traces-v6-blind/E2B-15-indirect_veto_target/frame_t0.png",
+  "user_captured_duration_s": 6.28,
+  "user_captured_rms": 0.10141,
+  "assistant_loopback_duration_s": 8.42,
+  "assistant_loopback_rms": 0.05056,
+  "timestamps_rel_ms": {
+    "asst_start": 0.0,
+    "user_emit_onset": 2065.2,
+    "vad_onset": 2205.61,
+    "asst_actual_mute": 2207.63,
+    "user_emit_end": 7718.71,
+    "vad_end": 8344.97
+  },
+  "measured_audio_metrics_ms": {
+    "vad_onset_lag_from_user_emit": 140.41,
+    "asst_mute_lag_from_user_emit": 142.42,
+    "vad_tail_hangover_from_user_end": 626.25,
+    "underflow_overflow_events": 0
+  },
+  "hardware_playhead_at_vad_onset": {
+    "dac_step": 1,
+    "step_offset_ms": 2136.7,
+    "prev_step": null,
+    "overshot_into_next_step": false
+  },
+  "hardware_playhead_at_vad_end": {
+    "dac_step": 1,
+    "step_offset_ms": 2136.7
+  },
+  "narration_chunk_durations_ms": [
+    2433.7,
+    2653.2,
+    2790.4,
+    2737.5
+  ],
+  "dac_trace_points": 113
+}

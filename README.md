@@ -1,9 +1,13 @@
 # In-Band Runtime Primitives for Time-Sensitive Autoregressive Inference
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24721087.svg)](https://doi.org/10.5281/zenodo.24721087)
+
 > **Archive Notice:** This repository is a **completed, archived research snapshot** accompanying the technical report *"In-Band Runtime Primitives for Time-Sensitive Autoregressive Inference: State Acquisition, Dispatch Cost, and Deadline-Constrained Decisions"* (December 2026). It is preserved in read-only form for reproducibility and reference; no active maintenance, issues, or pull requests are planned.
 
+- **Preprint DOI (Zenodo):** [10.5281/zenodo.24721087](https://doi.org/10.5281/zenodo.24721087)
 - **Paper (English PDF, 23 pages):** [`paper/main.pdf`](paper/main.pdf)
 - **Paper LaTeX Source:** [`paper/main.tex`](paper/main.tex) · [`paper/references.bib`](paper/references.bib)
+- **Latest Trained LoRA Adapters & Slot Vectors (`v1.0` Release):** [`in-band-runtime-primitives-latest-lora-slots.zip`](https://github.com/goD0S/in-band-runtime-primitives/releases/tag/v1.0) (`Qwen3-VL-4B` Visual-TTL slot `151669` + `LFM3-Omni-2B` flagship `a5_rpi` slot `125033`, 215.6 MB)
 - **Licenses:** Code & scripts under [MIT](LICENSE); paper, figures, and audit tables under [CC BY 4.0](LICENSE-PAPER).
 
 ---
@@ -93,6 +97,10 @@ See [`CITATION.cff`](CITATION.cff) or cite:
   title        = {In-Band Runtime Primitives for Time-Sensitive Autoregressive Inference: State Acquisition, Dispatch Cost, and Deadline-Constrained Decisions},
   year         = {2026},
   month        = dec,
+  publisher    = {Zenodo},
+  version      = {1.0},
+  doi          = {10.5281/zenodo.24721087},
+  url          = {https://doi.org/10.5281/zenodo.24721087},
   howpublished = {\url{https://github.com/goD0S/in-band-runtime-primitives}},
 }
 ```

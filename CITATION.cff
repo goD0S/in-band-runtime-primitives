@@ -4,7 +4,10 @@ message: "If you use this work, code, or empirical audit ledgers, please cite it
 type: software
 authors:
   - alias: goD0S
+doi: "10.5281/zenodo.24721087"
 repository-code: "https://github.com/goD0S/in-band-runtime-primitives"
+url: "https://doi.org/10.5281/zenodo.24721087"
+version: "1.0"
 license: MIT
 date-released: "2026-12-01"
 keywords:
